@@ -46,14 +46,39 @@ struct alignas(0x01) FEditorDataStorageColumn
 #pragma pack(pop)
 DUMPER7_ASSERTS_FEditorDataStorageColumn;
 
-// ScriptStruct TypedElementFramework.TypedElementLabelColumn
+// ScriptStruct TypedElementFramework.TypedElementChildAlertColumn
 // 0x0010 (0x0010 - 0x0000)
-struct FTypedElementLabelColumn final : public FEditorDataStorageColumn
+struct alignas(0x08) FTypedElementChildAlertColumn final : public FEditorDataStorageColumn
 {
 public:
-	class FString                                 label;                                             // 0x0000(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FTypedElementLabelColumn;
+DUMPER7_ASSERTS_FTypedElementChildAlertColumn;
+
+// ScriptStruct TypedElementFramework.TypedElementWidgetConstructor
+// 0x0028 (0x0028 - 0x0000)
+struct alignas(0x08) FTypedElementWidgetConstructor
+{
+public:
+	uint8                                         Pad_0[0x28];                                       // 0x0000(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FTypedElementWidgetConstructor;
+
+// ScriptStruct TypedElementFramework.SimpleWidgetConstructor
+// 0x0000 (0x0028 - 0x0028)
+struct FSimpleWidgetConstructor final : public FTypedElementWidgetConstructor
+{
+};
+DUMPER7_ASSERTS_FSimpleWidgetConstructor;
+
+// ScriptStruct TypedElementFramework.TypedElementViewportOutlineColorColumn
+// 0x0001 (0x0001 - 0x0000)
+struct FTypedElementViewportOutlineColorColumn final : public FEditorDataStorageColumn
+{
+public:
+	uint8                                         SelectionOutlineColorIndex;                        // 0x0000(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FTypedElementViewportOutlineColorColumn;
 
 // ScriptStruct TypedElementFramework.ScriptTypedElementHandle
 // 0x0008 (0x0008 - 0x0000)
@@ -75,15 +100,6 @@ public:
 	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FTypedElementAlertColumn;
-
-// ScriptStruct TypedElementFramework.TypedElementChildAlertColumn
-// 0x0010 (0x0010 - 0x0000)
-struct alignas(0x08) FTypedElementChildAlertColumn final : public FEditorDataStorageColumn
-{
-public:
-	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FTypedElementChildAlertColumn;
 
 // ScriptStruct TypedElementFramework.TypedElementAlertActionColumn
 // 0x0040 (0x0040 - 0x0000)
@@ -204,22 +220,6 @@ public:
 };
 DUMPER7_ASSERTS_FTest_PingPongPostPhys;
 
-// ScriptStruct TypedElementFramework.TypedElementWidgetConstructor
-// 0x0028 (0x0028 - 0x0000)
-struct alignas(0x08) FTypedElementWidgetConstructor
-{
-public:
-	uint8                                         Pad_0[0x28];                                       // 0x0000(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FTypedElementWidgetConstructor;
-
-// ScriptStruct TypedElementFramework.SimpleWidgetConstructor
-// 0x0000 (0x0028 - 0x0028)
-struct FSimpleWidgetConstructor final : public FTypedElementWidgetConstructor
-{
-};
-DUMPER7_ASSERTS_FSimpleWidgetConstructor;
-
 // ScriptStruct TypedElementFramework.FolderTag
 // 0x0000 (0x0001 - 0x0001)
 struct FFolderTag final : public FEditorDataStorageTag
@@ -262,6 +262,15 @@ public:
 	class FName                                   IconName;                                          // 0x0000(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FTypedElementIconOverrideColumn;
+
+// ScriptStruct TypedElementFramework.TypedElementLabelColumn
+// 0x0010 (0x0010 - 0x0000)
+struct FTypedElementLabelColumn final : public FEditorDataStorageColumn
+{
+public:
+	class FString                                 label;                                             // 0x0000(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FTypedElementLabelColumn;
 
 // ScriptStruct TypedElementFramework.TypedElementLabelHashColumn
 // 0x0008 (0x0008 - 0x0000)
@@ -739,15 +748,6 @@ public:
 	float                                         Value;                                             // 0x0000(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FTypedElementFloatValueCacheColumn;
-
-// ScriptStruct TypedElementFramework.TypedElementViewportOutlineColorColumn
-// 0x0001 (0x0001 - 0x0000)
-struct FTypedElementViewportOutlineColorColumn final : public FEditorDataStorageColumn
-{
-public:
-	uint8                                         SelectionOutlineColorIndex;                        // 0x0000(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FTypedElementViewportOutlineColorColumn;
 
 // ScriptStruct TypedElementFramework.TypedElementViewportOverlayColorColumn
 // 0x0004 (0x0004 - 0x0000)

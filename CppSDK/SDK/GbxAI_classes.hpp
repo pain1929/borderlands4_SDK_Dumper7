@@ -10,18 +10,18 @@
 
 #include "Basic.hpp"
 
+#include "AIModule_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
 #include "GbxNav_classes.hpp"
-#include "GbxAI_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
-#include "AIModule_structs.hpp"
+#include "GbxSpawn_structs.hpp"
+#include "GbxSpawn_classes.hpp"
+#include "GbxAI_structs.hpp"
 #include "GameplayTags_structs.hpp"
 #include "GbxEngine_structs.hpp"
 #include "GbxEngine_classes.hpp"
-#include "GbxSpawn_structs.hpp"
-#include "GbxSpawn_classes.hpp"
 
 
 namespace SDK
@@ -148,6 +148,38 @@ public:
 };
 DUMPER7_ASSERTS_UCoverSlotComponent;
 
+// Class GbxAI.GbxBrainFunctionLibrary
+// 0x0000 (0x0028 - 0x0028)
+class UGbxBrainFunctionLibrary final : public UBlueprintFunctionLibrary
+{
+public:
+	static void AbortScriptedBrainTask(class AActor* AIActor, bool bStopImmediately);
+	static void AIReplaceDefaultTask(class AActor* AIActor, class UGbxBrainTaskData* Task);
+	static void AIResetDefaultTask(class AActor* AIActor);
+	static void AIScriptedLook(class AActor* AIActor, class AActor* TargetActor, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo);
+	static void AIScriptedMove(class AActor* AIActor, class AActor* GoalActor, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo);
+	static void AIScriptedTask(class AActor* AIActor, class UGbxBrainTaskData* Task);
+	static void AIScriptedTeleport(class AActor* AIActor, const struct FVector& GoalLocation, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo);
+	static void AIScriptedWait(class AActor* AIActor);
+	static void LockThinking(class AActor* AIActor, class FName reason, bool Block, bool bAbort);
+	static void UnlockThinking(class AActor* AIActor, class FName reason);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxBrainFunctionLibrary")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxBrainFunctionLibrary")
+	}
+	static class UGbxBrainFunctionLibrary* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxBrainFunctionLibrary>();
+	}
+};
+DUMPER7_ASSERTS_UGbxBrainFunctionLibrary;
+
 // Class GbxAI.CoverSlotData
 // 0x0080 (0x00B0 - 0x0030)
 class UCoverSlotData final : public UDataAsset
@@ -183,29 +215,6 @@ public:
 };
 DUMPER7_ASSERTS_UCoverSlotData;
 
-// Class GbxAI.GbxBrainTaskData
-// 0x0008 (0x0058 - 0x0050)
-class UGbxBrainTaskData : public UGbxGraphAsset
-{
-public:
-	uint8                                         Pad_50[0x8];                                       // 0x0050(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxBrainTaskData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxBrainTaskData")
-	}
-	static class UGbxBrainTaskData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxBrainTaskData>();
-	}
-};
-DUMPER7_ASSERTS_UGbxBrainTaskData;
-
 // Class GbxAI.CoverStatics
 // 0x0000 (0x0028 - 0x0028)
 class UCoverStatics final : public UBlueprintFunctionLibrary
@@ -228,42 +237,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCoverStatics;
-
-// Class GbxAI.CoverStyleData
-// 0x00E0 (0x0110 - 0x0030)
-class UCoverStyleData final : public UDataAsset
-{
-public:
-	ECoverStyleAnimType                           AnimType;                                          // 0x0030(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_31[0x3];                                       // 0x0031(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGameplayTag                           StyleActionTag;                                    // 0x0034(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCoverViewData*                         View;                                              // 0x0040(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoClear, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUseTicketSettings;                                // 0x0048(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_49[0x7];                                       // 0x0049(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxAITicketUseData                    TicketSettings;                                    // 0x0050(0x00B8)(Edit, NativeAccessSpecifierPublic)
-	bool                                          bAllowLookAts;                                     // 0x0108(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bAllowAimOffsets;                                  // 0x0109(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bForceFiring;                                      // 0x010A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bFireExitCoverRequiresAnimation;                   // 0x010B(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bExitFromFiringPosition;                           // 0x010C(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_10D[0x3];                                      // 0x010D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CoverStyleData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CoverStyleData")
-	}
-	static class UCoverStyleData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCoverStyleData>();
-	}
-};
-DUMPER7_ASSERTS_UCoverStyleData;
 
 // Class GbxAI.GbxChildActorComponent
 // 0x00A0 (0x0350 - 0x02B0)
@@ -320,39 +293,41 @@ public:
 #pragma pack(pop)
 DUMPER7_ASSERTS_UGbxChildActorComponent;
 
-// Class GbxAI.GbxAIHeldActorComponent
-// 0x0060 (0x03B0 - 0x0350)
-#pragma pack(push, 0x1)
-class alignas(0x10) UGbxAIHeldActorComponent : public UGbxChildActorComponent
+// Class GbxAI.CoverStyleData
+// 0x00E0 (0x0110 - 0x0030)
+class UCoverStyleData final : public UDataAsset
 {
 public:
-	bool                                          bDisableCollisionWhileHeld;                        // 0x0348(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_349[0x3];                                      // 0x0349(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	class FName                                   Identifier;                                        // 0x034C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_354[0x4];                                      // 0x0354(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxParam                              RequestingKey;                                     // 0x0358(0x0038)(Edit, Protected, NativeAccessSpecifierProtected)
-	uint8                                         bHideHeldActorOnSpawn : 1;                         // 0x0390(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected))
-	uint8                                         Pad_391[0x17];                                     // 0x0391(0x0017)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void OnHeldActorSpawned(class AActor* NewHeldActor);
+	ECoverStyleAnimType                           AnimType;                                          // 0x0030(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_31[0x3];                                       // 0x0031(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGameplayTag                           StyleActionTag;                                    // 0x0034(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCoverViewData*                         View;                                              // 0x0040(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoClear, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUseTicketSettings;                                // 0x0048(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_49[0x7];                                       // 0x0049(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxAITicketUseData                    TicketSettings;                                    // 0x0050(0x00B8)(Edit, NativeAccessSpecifierPublic)
+	bool                                          bAllowLookAts;                                     // 0x0108(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bAllowAimOffsets;                                  // 0x0109(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bForceFiring;                                      // 0x010A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bFireExitCoverRequiresAnimation;                   // 0x010B(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bExitFromFiringPosition;                           // 0x010C(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_10D[0x3];                                      // 0x010D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxAIHeldActorComponent")
+		STATIC_CLASS_IMPL("CoverStyleData")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxAIHeldActorComponent")
+		STATIC_NAME_IMPL(L"CoverStyleData")
 	}
-	static class UGbxAIHeldActorComponent* GetDefaultObj()
+	static class UCoverStyleData* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxAIHeldActorComponent>();
+		return GetDefaultObjImpl<UCoverStyleData>();
 	}
 };
-#pragma pack(pop)
-DUMPER7_ASSERTS_UGbxAIHeldActorComponent;
+DUMPER7_ASSERTS_UCoverStyleData;
 
 // Class GbxAI.CoverUser
 // 0x0000 (0x0000 - 0x0000)
@@ -448,6 +423,31 @@ public:
 };
 DUMPER7_ASSERTS_UCoverViewData;
 
+// Class GbxAI.GbxAttachableActorLibrary
+// 0x0000 (0x0028 - 0x0028)
+class UGbxAttachableActorLibrary final : public UBlueprintFunctionLibrary
+{
+public:
+	static void AttachActorToActor(class AActor* ChildActor, class AActor* ParentActor, class FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies);
+	static void AttachActorToComponent(class AActor* ChildActor, class USceneComponent* Parent, class FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies);
+	static void DetachActor(class AActor* ChildActor, EDetachmentRule LocationRule, EDetachmentRule RotationRule, EDetachmentRule ScaleRule);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxAttachableActorLibrary")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxAttachableActorLibrary")
+	}
+	static class UGbxAttachableActorLibrary* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxAttachableActorLibrary>();
+	}
+};
+DUMPER7_ASSERTS_UGbxAttachableActorLibrary;
+
 // Class GbxAI.GbxAggroInterface
 // 0x0000 (0x0000 - 0x0000)
 class IGbxAggroInterface final
@@ -477,47 +477,18 @@ public:
 };
 DUMPER7_ASSERTS_IGbxAggroInterface;
 
-// Class GbxAI.GbxAttachableActor
-// 0x0000 (0x0000 - 0x0000)
-class IGbxAttachableActor final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxAttachableActor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxAttachableActor")
-	}
-	static class IGbxAttachableActor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IGbxAttachableActor>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IGbxAttachableActor;
-
 // Class GbxAI.GbxAICharacter
-// 0x07A0 (0x0FF0 - 0x0850)
+// 0x0840 (0x10A0 - 0x0860)
 class AGbxAICharacter : public AGbxNavCharacter
 {
 public:
-	uint8                                         Pad_850[0x18];                                     // 0x0850(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	TMulticastInlineDelegate<void(class AActor* NewTarget)> TargetChangedEvent;                      // 0x0868(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_878[0x68];                                     // 0x0878(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxTargetableState                    TargetableState;                                   // 0x08E0(0x01C8)(NativeAccessSpecifierPublic)
-	struct FGbxTargeterState                      TargetingState;                                    // 0x0AA8(0x0318)(NativeAccessSpecifierPublic)
-	struct FGbxPerceiverState                     PerceiverState;                                    // 0x0DC0(0x0128)(NativeAccessSpecifierPublic)
-	struct FGbxAggroState                         AggroState;                                        // 0x0EE8(0x0108)(NativeAccessSpecifierPublic)
+	uint8                                         Pad_860[0x20];                                     // 0x0860(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void(class AActor* NewTarget)> TargetChangedEvent;                      // 0x0880(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_890[0x68];                                     // 0x0890(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxTargetableState                    TargetableState;                                   // 0x08F8(0x01C8)(NativeAccessSpecifierPublic)
+	struct FGbxTargeterState                      TargetingState;                                    // 0x0AC0(0x03B0)(NativeAccessSpecifierPublic)
+	struct FGbxPerceiverState                     PerceiverState;                                    // 0x0E70(0x0128)(NativeAccessSpecifierPublic)
+	struct FGbxAggroState                         AggroState;                                        // 0x0F98(0x0108)(NativeAccessSpecifierPublic)
 
 public:
 	static class UClass* StaticClass()
@@ -561,6 +532,40 @@ public:
 	}
 };
 DUMPER7_ASSERTS_AGbxAIDebugDataReplicator;
+
+// Class GbxAI.GbxAIHeldActorComponent
+// 0x0060 (0x03B0 - 0x0350)
+#pragma pack(push, 0x1)
+class alignas(0x10) UGbxAIHeldActorComponent : public UGbxChildActorComponent
+{
+public:
+	bool                                          bDisableCollisionWhileHeld;                        // 0x0348(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_349[0x3];                                      // 0x0349(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	class FName                                   Identifier;                                        // 0x034C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_354[0x4];                                      // 0x0354(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxParam                              RequestingKey;                                     // 0x0358(0x0038)(Edit, Protected, NativeAccessSpecifierProtected)
+	uint8                                         bHideHeldActorOnSpawn : 1;                         // 0x0390(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected))
+	uint8                                         Pad_391[0x17];                                     // 0x0391(0x0017)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void OnHeldActorSpawned(class AActor* NewHeldActor);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxAIHeldActorComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxAIHeldActorComponent")
+	}
+	static class UGbxAIHeldActorComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxAIHeldActorComponent>();
+	}
+};
+#pragma pack(pop)
+DUMPER7_ASSERTS_UGbxAIHeldActorComponent;
 
 // Class GbxAI.GbxAIHeldActorFunctionLibrary
 // 0x0000 (0x0028 - 0x0028)
@@ -620,62 +625,57 @@ public:
 };
 DUMPER7_ASSERTS_UGbxAITicketData;
 
-// Class GbxAI.GbxAttachableActorLibrary
-// 0x0000 (0x0028 - 0x0028)
-class UGbxAttachableActorLibrary final : public UBlueprintFunctionLibrary
+// Class GbxAI.GbxAttachableActor
+// 0x0000 (0x0000 - 0x0000)
+class IGbxAttachableActor final
 {
 public:
-	static void AttachActorToActor(class AActor* ChildActor, class AActor* ParentActor, class FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies);
-	static void AttachActorToComponent(class AActor* ChildActor, class USceneComponent* Parent, class FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies);
-	static void DetachActor(class AActor* ChildActor, EDetachmentRule LocationRule, EDetachmentRule RotationRule, EDetachmentRule ScaleRule);
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxAttachableActor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxAttachableActor")
+	}
+	static class IGbxAttachableActor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IGbxAttachableActor>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IGbxAttachableActor;
+
+// Class GbxAI.GbxBrainTaskData
+// 0x0008 (0x0058 - 0x0050)
+class UGbxBrainTaskData : public UGbxGraphAsset
+{
+public:
+	uint8                                         Pad_50[0x8];                                       // 0x0050(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxAttachableActorLibrary")
+		STATIC_CLASS_IMPL("GbxBrainTaskData")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxAttachableActorLibrary")
+		STATIC_NAME_IMPL(L"GbxBrainTaskData")
 	}
-	static class UGbxAttachableActorLibrary* GetDefaultObj()
+	static class UGbxBrainTaskData* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxAttachableActorLibrary>();
+		return GetDefaultObjImpl<UGbxBrainTaskData>();
 	}
 };
-DUMPER7_ASSERTS_UGbxAttachableActorLibrary;
-
-// Class GbxAI.GbxBrainFunctionLibrary
-// 0x0000 (0x0028 - 0x0028)
-class UGbxBrainFunctionLibrary final : public UBlueprintFunctionLibrary
-{
-public:
-	static void AbortScriptedBrainTask(class AActor* AIActor, bool bStopImmediately);
-	static void AIReplaceDefaultTask(class AActor* AIActor, class UGbxBrainTaskData* Task);
-	static void AIResetDefaultTask(class AActor* AIActor);
-	static void AIScriptedLook(class AActor* AIActor, class AActor* TargetActor, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo);
-	static void AIScriptedMove(class AActor* AIActor, class AActor* GoalActor, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo);
-	static void AIScriptedTask(class AActor* AIActor, class UGbxBrainTaskData* Task);
-	static void AIScriptedTeleport(class AActor* AIActor, const struct FVector& GoalLocation, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo);
-	static void AIScriptedWait(class AActor* AIActor);
-	static void LockThinking(class AActor* AIActor, class FName reason, bool Block, bool bAbort);
-	static void UnlockThinking(class AActor* AIActor, class FName reason);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxBrainFunctionLibrary")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxBrainFunctionLibrary")
-	}
-	static class UGbxBrainFunctionLibrary* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxBrainFunctionLibrary>();
-	}
-};
-DUMPER7_ASSERTS_UGbxBrainFunctionLibrary;
+DUMPER7_ASSERTS_UGbxBrainTaskData;
 
 // Class GbxAI.GbxBrainTaskData_AITree
 // 0x0000 (0x0058 - 0x0058)
@@ -1294,13 +1294,13 @@ public:
 DUMPER7_ASSERTS_UGpsQueryAsset;
 
 // Class GbxAI.GpsTestActor
-// 0x0468 (0x07F8 - 0x0390)
+// 0x0500 (0x0890 - 0x0390)
 class AGpsTestActor final : public AActor
 {
 public:
 	uint8                                         Pad_390[0x28];                                     // 0x0390(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxTargeterState                      TargeterState;                                     // 0x03B8(0x0318)(NativeAccessSpecifierPublic)
-	struct FGbxPerceiverState                     PerceiverState;                                    // 0x06D0(0x0128)(NativeAccessSpecifierPublic)
+	struct FGbxTargeterState                      TargeterState;                                     // 0x03B8(0x03B0)(NativeAccessSpecifierPublic)
+	struct FGbxPerceiverState                     PerceiverState;                                    // 0x0768(0x0128)(NativeAccessSpecifierPublic)
 
 public:
 	static class UClass* StaticClass()
@@ -1319,7 +1319,7 @@ public:
 DUMPER7_ASSERTS_AGpsTestActor;
 
 // Class GbxAI.GpsTestComponent
-// 0x0280 (0x08A0 - 0x0620)
+// 0x0320 (0x0940 - 0x0620)
 class UGpsTestComponent final : public UPrimitiveComponent
 {
 public:
@@ -1328,14 +1328,14 @@ public:
 	bool                                          bGetQueryDataFromBrainGraph;                       // 0x0648(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	uint8                                         Pad_649[0x7];                                      // 0x0649(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
 	class FString                                 BrainGraphAspect;                                  // 0x0650(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FGpsQueryRunData                       QueryData;                                         // 0x0660(0x01E0)(Edit, NativeAccessSpecifierPrivate)
-	TMap<class FName, struct FGbxParam>           contexts;                                          // 0x0840(0x0050)(Edit, NativeAccessSpecifierPrivate)
-	int32                                         GeneratorIdx;                                      // 0x0890(0x0004)(Edit, ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bDebugGenerator;                                   // 0x0894(0x0001)(Edit, ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_895[0x3];                                      // 0x0895(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         TestIdx;                                           // 0x0898(0x0004)(Edit, ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bDebugTest;                                        // 0x089C(0x0001)(Edit, ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_89D[0x3];                                      // 0x089D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGpsQueryRunData                       QueryData;                                         // 0x0660(0x0278)(Edit, NativeAccessSpecifierPrivate)
+	TMap<class FName, struct FGbxParam>           contexts;                                          // 0x08D8(0x0050)(Edit, NativeAccessSpecifierPrivate)
+	int32                                         GeneratorIdx;                                      // 0x0928(0x0004)(Edit, ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bDebugGenerator;                                   // 0x092C(0x0001)(Edit, ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_92D[0x3];                                      // 0x092D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         TestIdx;                                           // 0x0930(0x0004)(Edit, ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bDebugTest;                                        // 0x0934(0x0001)(Edit, ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_935[0xB];                                      // 0x0935(0x000B)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void RefreshContexts();

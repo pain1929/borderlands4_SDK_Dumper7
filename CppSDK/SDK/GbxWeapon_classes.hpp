@@ -10,8 +10,6 @@
 
 #include "Basic.hpp"
 
-#include "GbxAI_structs.hpp"
-#include "GbxAI_classes.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
 #include "GbxGame_structs.hpp"
@@ -21,6 +19,8 @@
 #include "GbxEngine_classes.hpp"
 #include "GameplayTags_structs.hpp"
 #include "GbxCore_structs.hpp"
+#include "GbxAI_structs.hpp"
+#include "GbxAI_classes.hpp"
 
 
 namespace SDK
@@ -211,6 +211,7 @@ public:
 
 public:
 	void SpawnWeaponDelayed();
+	void SpawnWeaponNextFrame();
 
 public:
 	static class UClass* StaticClass()

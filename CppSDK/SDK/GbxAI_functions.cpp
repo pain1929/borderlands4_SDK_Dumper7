@@ -92,6 +92,294 @@ bool UCoverSlotComponent::IsEnabled() const
 }
 
 
+// Function GbxAI.GbxBrainFunctionLibrary.AbortScriptedBrainTask
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bStopImmediately                                       (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::AbortScriptedBrainTask(class AActor* AIActor, bool bStopImmediately)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AbortScriptedBrainTask");
+
+	Params::GbxBrainFunctionLibrary_AbortScriptedBrainTask Parms{};
+
+	Parms.AIActor = AIActor;
+	Parms.bStopImmediately = bStopImmediately;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIReplaceDefaultTask
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UGbxBrainTaskData*                Task                                                   (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::AIReplaceDefaultTask(class AActor* AIActor, class UGbxBrainTaskData* Task)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIReplaceDefaultTask");
+
+	Params::GbxBrainFunctionLibrary_AIReplaceDefaultTask Parms{};
+
+	Parms.AIActor = AIActor;
+	Parms.Task = Task;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIResetDefaultTask
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::AIResetDefaultTask(class AActor* AIActor)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIResetDefaultTask");
+
+	Params::GbxBrainFunctionLibrary_AIResetDefaultTask Parms{};
+
+	Parms.AIActor = AIActor;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedLook
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class AActor*                           TargetActor                                            (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EGbxBrainExec*                          Exec                                                   (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FLatentActionInfo&         LatentInfo                                             (Parm, NoDestructor, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::AIScriptedLook(class AActor* AIActor, class AActor* TargetActor, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedLook");
+
+	Params::GbxBrainFunctionLibrary_AIScriptedLook Parms{};
+
+	Parms.AIActor = AIActor;
+	Parms.TargetActor = TargetActor;
+	Parms.LatentInfo = std::move(LatentInfo);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (Exec != nullptr)
+		*Exec = Parms.Exec;
+}
+
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedMove
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class AActor*                           GoalActor                                              (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EGbxBrainExec*                          Exec                                                   (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FLatentActionInfo&         LatentInfo                                             (Parm, NoDestructor, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::AIScriptedMove(class AActor* AIActor, class AActor* GoalActor, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedMove");
+
+	Params::GbxBrainFunctionLibrary_AIScriptedMove Parms{};
+
+	Parms.AIActor = AIActor;
+	Parms.GoalActor = GoalActor;
+	Parms.LatentInfo = std::move(LatentInfo);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (Exec != nullptr)
+		*Exec = Parms.Exec;
+}
+
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedTask
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UGbxBrainTaskData*                Task                                                   (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::AIScriptedTask(class AActor* AIActor, class UGbxBrainTaskData* Task)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedTask");
+
+	Params::GbxBrainFunctionLibrary_AIScriptedTask Parms{};
+
+	Parms.AIActor = AIActor;
+	Parms.Task = Task;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedTeleport
+// (Final, Native, Static, Public, HasOutParams, HasDefaults, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FVector&                   GoalLocation                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EGbxBrainExec*                          Exec                                                   (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FLatentActionInfo&         LatentInfo                                             (Parm, NoDestructor, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::AIScriptedTeleport(class AActor* AIActor, const struct FVector& GoalLocation, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedTeleport");
+
+	Params::GbxBrainFunctionLibrary_AIScriptedTeleport Parms{};
+
+	Parms.AIActor = AIActor;
+	Parms.GoalLocation = std::move(GoalLocation);
+	Parms.LatentInfo = std::move(LatentInfo);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (Exec != nullptr)
+		*Exec = Parms.Exec;
+}
+
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedWait
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::AIScriptedWait(class AActor* AIActor)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedWait");
+
+	Params::GbxBrainFunctionLibrary_AIScriptedWait Parms{};
+
+	Parms.AIActor = AIActor;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxAI.GbxBrainFunctionLibrary.LockThinking
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FName                             reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    Block                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bAbort                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::LockThinking(class AActor* AIActor, class FName reason, bool Block, bool bAbort)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "LockThinking");
+
+	Params::GbxBrainFunctionLibrary_LockThinking Parms{};
+
+	Parms.AIActor = AIActor;
+	Parms.reason = reason;
+	Parms.Block = Block;
+	Parms.bAbort = bAbort;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxAI.GbxBrainFunctionLibrary.UnlockThinking
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FName                             reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxBrainFunctionLibrary::UnlockThinking(class AActor* AIActor, class FName reason)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "UnlockThinking");
+
+	Params::GbxBrainFunctionLibrary_UnlockThinking Parms{};
+
+	Parms.AIActor = AIActor;
+	Parms.reason = reason;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function GbxAI.CoverStatics.AIScriptedCover
 // (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
 // Parameters:
@@ -276,26 +564,106 @@ class AActor* UGbxChildActorComponent::GetChildActor() const
 }
 
 
-// Function GbxAI.GbxAIHeldActorComponent.OnHeldActorSpawned
-// (Native, Public)
+// Function GbxAI.GbxAttachableActorLibrary.AttachActorToActor
+// (Final, Native, Static, Public, BlueprintCallable)
 // Parameters:
-// class AActor*                           NewHeldActor                                           (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class AActor*                           ChildActor                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class AActor*                           ParentActor                                            (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FName                             SocketName                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EAttachmentRule                         LocationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EAttachmentRule                         RotationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EAttachmentRule                         ScaleRule                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bWeldSimulatedBodies                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UGbxAIHeldActorComponent::OnHeldActorSpawned(class AActor* NewHeldActor)
+void UGbxAttachableActorLibrary::AttachActorToActor(class AActor* ChildActor, class AActor* ParentActor, class FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("GbxAIHeldActorComponent", "OnHeldActorSpawned");
+		Func = StaticClass()->GetFunction("GbxAttachableActorLibrary", "AttachActorToActor");
 
-	Params::GbxAIHeldActorComponent_OnHeldActorSpawned Parms{};
+	Params::GbxAttachableActorLibrary_AttachActorToActor Parms{};
 
-	Parms.NewHeldActor = NewHeldActor;
+	Parms.ChildActor = ChildActor;
+	Parms.ParentActor = ParentActor;
+	Parms.SocketName = SocketName;
+	Parms.LocationRule = LocationRule;
+	Parms.RotationRule = RotationRule;
+	Parms.ScaleRule = ScaleRule;
+	Parms.bWeldSimulatedBodies = bWeldSimulatedBodies;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	UObject::ProcessEvent(Func, &Parms);
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxAI.GbxAttachableActorLibrary.AttachActorToComponent
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class AActor*                           ChildActor                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class USceneComponent*                  Parent                                                 (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class FName                             SocketName                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EAttachmentRule                         LocationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EAttachmentRule                         RotationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EAttachmentRule                         ScaleRule                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bWeldSimulatedBodies                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxAttachableActorLibrary::AttachActorToComponent(class AActor* ChildActor, class USceneComponent* Parent, class FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxAttachableActorLibrary", "AttachActorToComponent");
+
+	Params::GbxAttachableActorLibrary_AttachActorToComponent Parms{};
+
+	Parms.ChildActor = ChildActor;
+	Parms.Parent = Parent;
+	Parms.SocketName = SocketName;
+	Parms.LocationRule = LocationRule;
+	Parms.RotationRule = RotationRule;
+	Parms.ScaleRule = ScaleRule;
+	Parms.bWeldSimulatedBodies = bWeldSimulatedBodies;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxAI.GbxAttachableActorLibrary.DetachActor
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class AActor*                           ChildActor                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EDetachmentRule                         LocationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EDetachmentRule                         RotationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EDetachmentRule                         ScaleRule                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxAttachableActorLibrary::DetachActor(class AActor* ChildActor, EDetachmentRule LocationRule, EDetachmentRule RotationRule, EDetachmentRule ScaleRule)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxAttachableActorLibrary", "DetachActor");
+
+	Params::GbxAttachableActorLibrary_DetachActor Parms{};
+
+	Parms.ChildActor = ChildActor;
+	Parms.LocationRule = LocationRule;
+	Parms.RotationRule = RotationRule;
+	Parms.ScaleRule = ScaleRule;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }
@@ -337,6 +705,31 @@ void AGbxAIDebugDataReplicator::ServerSetClientListening(const class APlayerCont
 
 	Parms.ClientPC = ClientPC;
 	Parms.bListening = bListening;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxAI.GbxAIHeldActorComponent.OnHeldActorSpawned
+// (Native, Public)
+// Parameters:
+// class AActor*                           NewHeldActor                                           (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxAIHeldActorComponent::OnHeldActorSpawned(class AActor* NewHeldActor)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxAIHeldActorComponent", "OnHeldActorSpawned");
+
+	Params::GbxAIHeldActorComponent_OnHeldActorSpawned Parms{};
+
+	Parms.NewHeldActor = NewHeldActor;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -662,399 +1055,6 @@ void UGbxAIHeldActorFunctionLibrary::AIHeldActor_ThrowHeldActorAtLocation(class 
 	Parms.bSpawnIfDoesNotExist = bSpawnIfDoesNotExist;
 	Parms.ID = ID;
 	Parms.FilterType = FilterType;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxAttachableActorLibrary.AttachActorToActor
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           ChildActor                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class AActor*                           ParentActor                                            (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FName                             SocketName                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EAttachmentRule                         LocationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EAttachmentRule                         RotationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EAttachmentRule                         ScaleRule                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bWeldSimulatedBodies                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxAttachableActorLibrary::AttachActorToActor(class AActor* ChildActor, class AActor* ParentActor, class FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxAttachableActorLibrary", "AttachActorToActor");
-
-	Params::GbxAttachableActorLibrary_AttachActorToActor Parms{};
-
-	Parms.ChildActor = ChildActor;
-	Parms.ParentActor = ParentActor;
-	Parms.SocketName = SocketName;
-	Parms.LocationRule = LocationRule;
-	Parms.RotationRule = RotationRule;
-	Parms.ScaleRule = ScaleRule;
-	Parms.bWeldSimulatedBodies = bWeldSimulatedBodies;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxAttachableActorLibrary.AttachActorToComponent
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           ChildActor                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class USceneComponent*                  Parent                                                 (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FName                             SocketName                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EAttachmentRule                         LocationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EAttachmentRule                         RotationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EAttachmentRule                         ScaleRule                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bWeldSimulatedBodies                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxAttachableActorLibrary::AttachActorToComponent(class AActor* ChildActor, class USceneComponent* Parent, class FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxAttachableActorLibrary", "AttachActorToComponent");
-
-	Params::GbxAttachableActorLibrary_AttachActorToComponent Parms{};
-
-	Parms.ChildActor = ChildActor;
-	Parms.Parent = Parent;
-	Parms.SocketName = SocketName;
-	Parms.LocationRule = LocationRule;
-	Parms.RotationRule = RotationRule;
-	Parms.ScaleRule = ScaleRule;
-	Parms.bWeldSimulatedBodies = bWeldSimulatedBodies;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxAttachableActorLibrary.DetachActor
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           ChildActor                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EDetachmentRule                         LocationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EDetachmentRule                         RotationRule                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EDetachmentRule                         ScaleRule                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxAttachableActorLibrary::DetachActor(class AActor* ChildActor, EDetachmentRule LocationRule, EDetachmentRule RotationRule, EDetachmentRule ScaleRule)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxAttachableActorLibrary", "DetachActor");
-
-	Params::GbxAttachableActorLibrary_DetachActor Parms{};
-
-	Parms.ChildActor = ChildActor;
-	Parms.LocationRule = LocationRule;
-	Parms.RotationRule = RotationRule;
-	Parms.ScaleRule = ScaleRule;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.AbortScriptedBrainTask
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bStopImmediately                                       (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::AbortScriptedBrainTask(class AActor* AIActor, bool bStopImmediately)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AbortScriptedBrainTask");
-
-	Params::GbxBrainFunctionLibrary_AbortScriptedBrainTask Parms{};
-
-	Parms.AIActor = AIActor;
-	Parms.bStopImmediately = bStopImmediately;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIReplaceDefaultTask
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UGbxBrainTaskData*                Task                                                   (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::AIReplaceDefaultTask(class AActor* AIActor, class UGbxBrainTaskData* Task)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIReplaceDefaultTask");
-
-	Params::GbxBrainFunctionLibrary_AIReplaceDefaultTask Parms{};
-
-	Parms.AIActor = AIActor;
-	Parms.Task = Task;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIResetDefaultTask
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::AIResetDefaultTask(class AActor* AIActor)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIResetDefaultTask");
-
-	Params::GbxBrainFunctionLibrary_AIResetDefaultTask Parms{};
-
-	Parms.AIActor = AIActor;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedLook
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class AActor*                           TargetActor                                            (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EGbxBrainExec*                          Exec                                                   (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FLatentActionInfo&         LatentInfo                                             (Parm, NoDestructor, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::AIScriptedLook(class AActor* AIActor, class AActor* TargetActor, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedLook");
-
-	Params::GbxBrainFunctionLibrary_AIScriptedLook Parms{};
-
-	Parms.AIActor = AIActor;
-	Parms.TargetActor = TargetActor;
-	Parms.LatentInfo = std::move(LatentInfo);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (Exec != nullptr)
-		*Exec = Parms.Exec;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedMove
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class AActor*                           GoalActor                                              (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EGbxBrainExec*                          Exec                                                   (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FLatentActionInfo&         LatentInfo                                             (Parm, NoDestructor, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::AIScriptedMove(class AActor* AIActor, class AActor* GoalActor, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedMove");
-
-	Params::GbxBrainFunctionLibrary_AIScriptedMove Parms{};
-
-	Parms.AIActor = AIActor;
-	Parms.GoalActor = GoalActor;
-	Parms.LatentInfo = std::move(LatentInfo);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (Exec != nullptr)
-		*Exec = Parms.Exec;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedTask
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UGbxBrainTaskData*                Task                                                   (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::AIScriptedTask(class AActor* AIActor, class UGbxBrainTaskData* Task)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedTask");
-
-	Params::GbxBrainFunctionLibrary_AIScriptedTask Parms{};
-
-	Parms.AIActor = AIActor;
-	Parms.Task = Task;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedTeleport
-// (Final, Native, Static, Public, HasOutParams, HasDefaults, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FVector&                   GoalLocation                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EGbxBrainExec*                          Exec                                                   (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FLatentActionInfo&         LatentInfo                                             (Parm, NoDestructor, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::AIScriptedTeleport(class AActor* AIActor, const struct FVector& GoalLocation, EGbxBrainExec* Exec, const struct FLatentActionInfo& LatentInfo)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedTeleport");
-
-	Params::GbxBrainFunctionLibrary_AIScriptedTeleport Parms{};
-
-	Parms.AIActor = AIActor;
-	Parms.GoalLocation = std::move(GoalLocation);
-	Parms.LatentInfo = std::move(LatentInfo);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (Exec != nullptr)
-		*Exec = Parms.Exec;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedWait
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::AIScriptedWait(class AActor* AIActor)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "AIScriptedWait");
-
-	Params::GbxBrainFunctionLibrary_AIScriptedWait Parms{};
-
-	Parms.AIActor = AIActor;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.LockThinking
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FName                             reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    Block                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bAbort                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::LockThinking(class AActor* AIActor, class FName reason, bool Block, bool bAbort)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "LockThinking");
-
-	Params::GbxBrainFunctionLibrary_LockThinking Parms{};
-
-	Parms.AIActor = AIActor;
-	Parms.reason = reason;
-	Parms.Block = Block;
-	Parms.bAbort = bAbort;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxAI.GbxBrainFunctionLibrary.UnlockThinking
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class AActor*                           AIActor                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class FName                             reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxBrainFunctionLibrary::UnlockThinking(class AActor* AIActor, class FName reason)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxBrainFunctionLibrary", "UnlockThinking");
-
-	Params::GbxBrainFunctionLibrary_UnlockThinking Parms{};
-
-	Parms.AIActor = AIActor;
-	Parms.reason = reason;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;

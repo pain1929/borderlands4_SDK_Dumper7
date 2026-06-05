@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "Hdr10PlusGpuApi_structs.hpp"
 #include "CoreUObject_classes.hpp"
+#include "Hdr10PlusGpuApi_structs.hpp"
 #include "Engine_classes.hpp"
 
 

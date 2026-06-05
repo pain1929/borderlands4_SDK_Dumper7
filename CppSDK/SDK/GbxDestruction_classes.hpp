@@ -15,10 +15,10 @@
 #include "DeveloperSettings_classes.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
-#include "GeometryCollectionEngine_classes.hpp"
 #include "GbxDestruction_structs.hpp"
 #include "ChaosSolverEngine_classes.hpp"
 #include "Chaos_structs.hpp"
+#include "GeometryCollectionEngine_classes.hpp"
 
 
 namespace SDK

@@ -21,8 +21,8 @@
 #include "Chaos_structs.hpp"
 #include "UniversalObjectLocator_structs.hpp"
 #include "AudioExtensions_structs.hpp"
-#include "TypedElementFramework_structs.hpp"
 #include "RenderCore_structs.hpp"
+#include "TypedElementFramework_structs.hpp"
 #include "SlateCore_structs.hpp"
 #include "Slate_structs.hpp"
 

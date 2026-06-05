@@ -162,16 +162,16 @@ public:
 };
 DUMPER7_ASSERTS_TimeOfDayVolume_EnumerateBaseLayerNames;
 
-// Function GbxTimeOfDay.TimeOfDayWeatherOverrideVolume.OnBrushComponentPhysicsStateChanged
+// Function GbxTimeOfDay.BasicTimeOfDayWeatherOverrideVolume.OnBrushComponentPhysicsStateChanged
 // 0x0010 (0x0010 - 0x0000)
-struct TimeOfDayWeatherOverrideVolume_OnBrushComponentPhysicsStateChanged final
+struct BasicTimeOfDayWeatherOverrideVolume_OnBrushComponentPhysicsStateChanged final
 {
 public:
 	class UPrimitiveComponent*                    ChangedComponent;                                  // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	EComponentPhysicsStateChange                  StateChange;                                       // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_TimeOfDayWeatherOverrideVolume_OnBrushComponentPhysicsStateChanged;
+DUMPER7_ASSERTS_BasicTimeOfDayWeatherOverrideVolume_OnBrushComponentPhysicsStateChanged;
 
 // Function GbxTimeOfDay.WorldTimeOfDayActor.OnRep_CycleCount
 // 0x0004 (0x0004 - 0x0000)

@@ -145,25 +145,6 @@ public:
 };
 DUMPER7_ASSERTS_FMVVMViewClass_SourceCreator;
 
-// ScriptStruct ModelViewViewModel.MVVMViewClass_ConditionKey
-// 0x0004 (0x0004 - 0x0000)
-struct FMVVMViewClass_ConditionKey final
-{
-public:
-	int32                                         Index;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FMVVMViewClass_ConditionKey;
-
-// ScriptStruct ModelViewViewModel.MVVMViewClass_SourceCondition
-// 0x000C (0x000C - 0x0000)
-struct FMVVMViewClass_SourceCondition final
-{
-public:
-	struct FFieldNotificationId                   FieldId;                                           // 0x0000(0x0008)(Edit, EditConst, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FMVVMViewClass_ConditionKey            ConditionKey;                                      // 0x0008(0x0004)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FMVVMViewClass_SourceCondition;
-
 // ScriptStruct ModelViewViewModel.MVVMVCompiledBinding
 // 0x000E (0x000E - 0x0000)
 struct FMVVMVCompiledBinding final
@@ -204,56 +185,6 @@ public:
 };
 DUMPER7_ASSERTS_FMVVMViewClass_CompiledEvent;
 
-// ScriptStruct ModelViewViewModel.MVVMViewClass_FieldId
-// 0x000C (0x000C - 0x0000)
-struct FMVVMViewClass_FieldId final
-{
-public:
-	class FName                                   FieldName;                                         // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_8[0x4];                                        // 0x0008(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMVVMViewClass_FieldId;
-
-// ScriptStruct ModelViewViewModel.MVVMViewClass_BindingKey
-// 0x0004 (0x0004 - 0x0000)
-struct FMVVMViewClass_BindingKey final
-{
-public:
-	int32                                         Index;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FMVVMViewClass_BindingKey;
-
-// ScriptStruct ModelViewViewModel.MVVMViewClass_SourceBinding
-// 0x0010 (0x0010 - 0x0000)
-struct FMVVMViewClass_SourceBinding final
-{
-public:
-	struct FFieldNotificationId                   FieldId;                                           // 0x0000(0x0008)(Edit, EditConst, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FMVVMViewClass_BindingKey              BindingKey;                                        // 0x0008(0x0004)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPrivate)
-	uint8                                         Flags;                                             // 0x000C(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_D[0x3];                                        // 0x000D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMVVMViewClass_SourceBinding;
-
-// ScriptStruct ModelViewViewModel.MVVMViewClass_Source
-// 0x0068 (0x0068 - 0x0000)
-struct FMVVMViewClass_Source final
-{
-public:
-	TSubclassOf<class UObject>                    ExpectedSourceType;                                // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UMVVMViewModelContextResolver*          Resolver;                                          // 0x0008(0x0008)(Edit, ExportObject, ZeroConstructor, EditConst, InstancedReference, NoDestructor, PersistentInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FMVVMViewModelContext                  GlobalViewModelInstance;                           // 0x0010(0x0010)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FMVVMVCompiledFieldPath                FieldPath;                                         // 0x0020(0x0004)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPrivate)
-	class FName                                   PropertyName;                                      // 0x0024(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FMVVMViewClass_FieldId>         FieldToRegisterTo;                                 // 0x0030(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
-	TArray<struct FMVVMViewClass_SourceBinding>   Bindings;                                          // 0x0040(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
-	TArray<struct FMVVMViewClass_SourceCondition> Conditions;                                        // 0x0050(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
-	uint16                                        Flags;                                             // 0x0060(0x0002)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_62[0x6];                                       // 0x0062(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMVVMViewClass_Source;
-
 // ScriptStruct ModelViewViewModel.MVVMViewModelContextInstance
 // 0x0018 (0x0018 - 0x0000)
 struct FMVVMViewModelContextInstance final
@@ -264,6 +195,16 @@ public:
 };
 DUMPER7_ASSERTS_FMVVMViewModelContextInstance;
 
+// ScriptStruct ModelViewViewModel.MVVMViewClass_FieldId
+// 0x000C (0x000C - 0x0000)
+struct FMVVMViewClass_FieldId final
+{
+public:
+	class FName                                   FieldName;                                         // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_8[0x4];                                        // 0x0008(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMVVMViewClass_FieldId;
+
 // ScriptStruct ModelViewViewModel.MVVMViewClass_SourceKey
 // 0x0004 (0x0004 - 0x0000)
 struct FMVVMViewClass_SourceKey final
@@ -272,6 +213,15 @@ public:
 	int32                                         Index;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FMVVMViewClass_SourceKey;
+
+// ScriptStruct ModelViewViewModel.MVVMViewClass_BindingKey
+// 0x0004 (0x0004 - 0x0000)
+struct FMVVMViewClass_BindingKey final
+{
+public:
+	int32                                         Index;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FMVVMViewClass_BindingKey;
 
 // ScriptStruct ModelViewViewModel.MVVMViewClass_EvaluateBindingKey
 // 0x0004 (0x0004 - 0x0000)
@@ -291,17 +241,14 @@ public:
 };
 DUMPER7_ASSERTS_FMVVMViewClass_EventKey;
 
-// ScriptStruct ModelViewViewModel.MVVMViewClass_Event
-// 0x0018 (0x0018 - 0x0000)
-struct FMVVMViewClass_Event final
+// ScriptStruct ModelViewViewModel.MVVMViewClass_ConditionKey
+// 0x0004 (0x0004 - 0x0000)
+struct FMVVMViewClass_ConditionKey final
 {
 public:
-	struct FMVVMVCompiledFieldPath                FieldPath;                                         // 0x0000(0x0004)(NoDestructor, NativeAccessSpecifierPrivate)
-	class FName                                   UserWidgetFunctionName;                            // 0x0004(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FMVVMViewClass_SourceKey               SourceToReevaluate;                                // 0x000C(0x0004)(NoDestructor, NativeAccessSpecifierPrivate)
-	uint64                                        SourceBitField;                                    // 0x0010(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	int32                                         Index;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 };
-DUMPER7_ASSERTS_FMVVMViewClass_Event;
+DUMPER7_ASSERTS_FMVVMViewClass_ConditionKey;
 
 // ScriptStruct ModelViewViewModel.MVVMView_SourceKey
 // 0x0004 (0x0004 - 0x0000)
@@ -376,6 +323,28 @@ public:
 };
 DUMPER7_ASSERTS_FMVVMView_Source;
 
+// ScriptStruct ModelViewViewModel.MVVMViewClass_SourceBinding
+// 0x0010 (0x0010 - 0x0000)
+struct FMVVMViewClass_SourceBinding final
+{
+public:
+	struct FFieldNotificationId                   FieldId;                                           // 0x0000(0x0008)(Edit, EditConst, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FMVVMViewClass_BindingKey              BindingKey;                                        // 0x0008(0x0004)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPrivate)
+	uint8                                         Flags;                                             // 0x000C(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_D[0x3];                                        // 0x000D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMVVMViewClass_SourceBinding;
+
+// ScriptStruct ModelViewViewModel.MVVMViewClass_SourceCondition
+// 0x000C (0x000C - 0x0000)
+struct FMVVMViewClass_SourceCondition final
+{
+public:
+	struct FFieldNotificationId                   FieldId;                                           // 0x0000(0x0008)(Edit, EditConst, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FMVVMViewClass_ConditionKey            ConditionKey;                                      // 0x0008(0x0004)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FMVVMViewClass_SourceCondition;
+
 // ScriptStruct ModelViewViewModel.MVVMViewClass_Binding
 // 0x0018 (0x0018 - 0x0000)
 struct FMVVMViewClass_Binding final
@@ -398,6 +367,37 @@ public:
 	struct FMVVMViewClass_SourceKey               ToEvaluate;                                        // 0x000C(0x0004)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FMVVMViewClass_EvaluateSource;
+
+// ScriptStruct ModelViewViewModel.MVVMViewClass_Source
+// 0x0068 (0x0068 - 0x0000)
+struct FMVVMViewClass_Source final
+{
+public:
+	TSubclassOf<class UObject>                    ExpectedSourceType;                                // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UMVVMViewModelContextResolver*          Resolver;                                          // 0x0008(0x0008)(Edit, ExportObject, ZeroConstructor, EditConst, InstancedReference, NoDestructor, PersistentInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FMVVMViewModelContext                  GlobalViewModelInstance;                           // 0x0010(0x0010)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FMVVMVCompiledFieldPath                FieldPath;                                         // 0x0020(0x0004)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPrivate)
+	class FName                                   PropertyName;                                      // 0x0024(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FMVVMViewClass_FieldId>         FieldToRegisterTo;                                 // 0x0030(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
+	TArray<struct FMVVMViewClass_SourceBinding>   Bindings;                                          // 0x0040(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
+	TArray<struct FMVVMViewClass_SourceCondition> Conditions;                                        // 0x0050(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
+	uint16                                        Flags;                                             // 0x0060(0x0002)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_62[0x6];                                       // 0x0062(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMVVMViewClass_Source;
+
+// ScriptStruct ModelViewViewModel.MVVMViewClass_Event
+// 0x0018 (0x0018 - 0x0000)
+struct FMVVMViewClass_Event final
+{
+public:
+	struct FMVVMVCompiledFieldPath                FieldPath;                                         // 0x0000(0x0004)(NoDestructor, NativeAccessSpecifierPrivate)
+	class FName                                   UserWidgetFunctionName;                            // 0x0004(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FMVVMViewClass_SourceKey               SourceToReevaluate;                                // 0x000C(0x0004)(NoDestructor, NativeAccessSpecifierPrivate)
+	uint64                                        SourceBitField;                                    // 0x0010(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FMVVMViewClass_Event;
 
 // ScriptStruct ModelViewViewModel.MVVMViewClass_Condition
 // 0x0018 (0x0018 - 0x0000)

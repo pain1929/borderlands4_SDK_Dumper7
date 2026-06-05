@@ -33,11 +33,11 @@ using namespace UC;
 */
 namespace Offsets
 {
-	constexpr int32 GObjects          = 0x0C7E5A08;
-	constexpr int32 AppendString      = 0x0017E09A;
-	constexpr int32 GNames            = 0x0C6FFD40;
+	constexpr int32 GObjects          = 0x0C84DA88;
+	constexpr int32 AppendString      = 0x00035042;
+	constexpr int32 GNames            = 0x0C767DC0;
 	constexpr int32 GWorld            = 0x00000000;
-	constexpr int32 ProcessEvent      = 0x000D4F42;
+	constexpr int32 ProcessEvent      = 0x000D4C8A;
 	constexpr int32 ProcessEventIdx   = 0x00000049;
 }
 
@@ -571,7 +571,8 @@ public:
 namespace FakeSoftObjectPtr
 {
 
-
+	// ScriptStruct CoreUObject.TopLevelAssetPath
+	// 0x0010 (0x0010 - 0x0000)
 	struct FTopLevelAssetPath final
 	{
 	public:
@@ -1114,9 +1115,9 @@ public:
 	uint64                                        Id;                                                // 0x0008(0x0008)(NOT AUTO-GENERATED PROPERTY)
 	uint8                                         Pad_10[0x8];                                       // 0x0010(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	uint64                                        CastFlags;                                         // 0x0018(0x0008)(NOT AUTO-GENERATED PROPERTY)
-	//EClassFlags                                   ClassFlags;                                        // 0x0018(0x0004)(NOT AUTO-GENERATED PROPERTY)
+	EClassFlags                                   ClassFlags;                                        // 0x0018(0x0004)(NOT AUTO-GENERATED PROPERTY)
 	//uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class FFieldClass*                            SuperClass;                                        // 0x0020(0x0008)(NOT AUTO-GENERATED PROPERTY)
+	//class FFieldClass*                            SuperClass;                                        // 0x0020(0x0008)(NOT AUTO-GENERATED PROPERTY)
 };
 //DUMPER7_ASSERTS_FFieldClass;
 

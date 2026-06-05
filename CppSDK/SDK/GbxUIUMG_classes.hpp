@@ -10,22 +10,22 @@
 
 #include "Basic.hpp"
 
-#include "GbxGame_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
+#include "GbxUIUMG_structs.hpp"
+#include "CommonUI_classes.hpp"
+#include "GbxGame_structs.hpp"
 #include "InputCore_structs.hpp"
-#include "CommonInput_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
-#include "CommonUI_classes.hpp"
-#include "GbxUIUMG_structs.hpp"
+#include "CommonInput_structs.hpp"
 #include "UMG_classes.hpp"
 #include "DeveloperSettings_classes.hpp"
 #include "SlateCore_structs.hpp"
+#include "AdvancedWidgets_classes.hpp"
 #include "GbxEngine_classes.hpp"
 #include "GameplayTags_structs.hpp"
 #include "ModelViewViewModel_classes.hpp"
-#include "AdvancedWidgets_classes.hpp"
 #include "MovieScene_structs.hpp"
 #include "MovieScene_classes.hpp"
 #include "MovieSceneTracks_classes.hpp"
@@ -34,65 +34,25 @@
 namespace SDK
 {
 
-// Class GbxUIUMG.GbxUIUMGButtonBase
-// 0x0020 (0x13D0 - 0x13B0)
-#pragma pack(push, 0x1)
-class alignas(0x10) UGbxUIUMGButtonBase : public UCommonButtonBase
+// Class GbxUIUMG.GbxUIUMGScaleBox
+// 0x0000 (0x01A0 - 0x01A0)
+class UGbxUIUMGScaleBox final : public UScaleBox
 {
-public:
-	uint8                                         bOverride_ButtonText : 1;                          // 0x13B0(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate))
-	uint8                                         Pad_13B1[0x7];                                     // 0x13B1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FText                                   ButtonText;                                        // 0x13B8(0x0010)(Edit, NativeAccessSpecifierPrivate)
-
-public:
-	void SetButtonText(const class FText& InText);
-	void UpdateButtonStyle();
-	void UpdateButtonText(const class FText& InText);
-
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGButtonBase")
+		STATIC_CLASS_IMPL("GbxUIUMGScaleBox")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGButtonBase")
+		STATIC_NAME_IMPL(L"GbxUIUMGScaleBox")
 	}
-	static class UGbxUIUMGButtonBase* GetDefaultObj()
+	static class UGbxUIUMGScaleBox* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGButtonBase>();
+		return GetDefaultObjImpl<UGbxUIUMGScaleBox>();
 	}
 };
-#pragma pack(pop)
-DUMPER7_ASSERTS_UGbxUIUMGButtonBase;
-
-// Class GbxUIUMG.GbxUIUMGTabButtonBase
-// 0x0010 (0x13E0 - 0x13D0)
-class UGbxUIUMGTabButtonBase final : public UGbxUIUMGButtonBase
-{
-public:
-	uint8                                         Pad_13C8[0x8];                                     // 0x13C8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCommonLazyImage*                       LazyImage_Icon;                                    // 0x13D0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_13D8[0x8];                                     // 0x13D8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetTabLabelInfo_Implementation(const struct FGbxUIUMGTabDescriptor& TabLabelInfo);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGTabButtonBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGTabButtonBase")
-	}
-	static class UGbxUIUMGTabButtonBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxUIUMGTabButtonBase>();
-	}
-};
-DUMPER7_ASSERTS_UGbxUIUMGTabButtonBase;
+DUMPER7_ASSERTS_UGbxUIUMGScaleBox;
 
 // Class GbxUIUMG.AsyncAction_CreateWidgetAsync
 // 0x0070 (0x00A0 - 0x0030)
@@ -148,6 +108,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UAsyncAction_PushContentToLayerForPlayer;
+
+// Class GbxUIUMG.GbxUIUMGMultiLineEditableTextBox
+// 0x0000 (0x0E80 - 0x0E80)
+class UGbxUIUMGMultiLineEditableTextBox final : public UMultiLineEditableTextBox
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGMultiLineEditableTextBox")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGMultiLineEditableTextBox")
+	}
+	static class UGbxUIUMGMultiLineEditableTextBox* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGMultiLineEditableTextBox>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGMultiLineEditableTextBox;
 
 // Class GbxUIUMG.CommonLocalPlayer
 // 0x0000 (0x0000 - 0x0000)
@@ -209,29 +189,37 @@ public:
 };
 DUMPER7_ASSERTS_UCommonUIExtensions;
 
-// Class GbxUIUMG.GbxUIUMGWidgetStateSettings
-// 0x0020 (0x0048 - 0x0028)
-class UGbxUIUMGWidgetStateSettings final : public UObject
+// Class GbxUIUMG.GbxUIUMGTabButtonInterface
+// 0x0000 (0x0000 - 0x0000)
+class IGbxUIUMGTabButtonInterface final
 {
 public:
-	TArray<class UGbxUIUMGWidgetStateDef*>        UIStatesDef;                                       // 0x0028(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_38[0x10];                                      // 0x0038(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	void SetTabLabelInfo(const struct FGbxUIUMGTabDescriptor& TabDescriptor);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGWidgetStateSettings")
+		STATIC_CLASS_IMPL("GbxUIUMGTabButtonInterface")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGWidgetStateSettings")
+		STATIC_NAME_IMPL(L"GbxUIUMGTabButtonInterface")
 	}
-	static class UGbxUIUMGWidgetStateSettings* GetDefaultObj()
+	static class IGbxUIUMGTabButtonInterface* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGWidgetStateSettings>();
+		return GetDefaultObjImpl<IGbxUIUMGTabButtonInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGWidgetStateSettings;
+DUMPER7_ASSERTS_IGbxUIUMGTabButtonInterface;
 
 // Class GbxUIUMG.GbxExtensionPointWidgetInterface
 // 0x0000 (0x0000 - 0x0000)
@@ -291,32 +279,15 @@ public:
 };
 DUMPER7_ASSERTS_IGbxNexusWidgetInterface;
 
-// Class GbxUIUMG.GbxUIUMGNumericTextBlock
-// 0x0000 (0x03F0 - 0x03F0)
-class UGbxUIUMGNumericTextBlock final : public UCommonNumericTextBlock
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGNumericTextBlock")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGNumericTextBlock")
-	}
-	static class UGbxUIUMGNumericTextBlock* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxUIUMGNumericTextBlock>();
-	}
-};
-DUMPER7_ASSERTS_UGbxUIUMGNumericTextBlock;
-
 // Class GbxUIUMG.GbxUIFunctionLibrary
 // 0x0000 (0x0028 - 0x0028)
 class UGbxUIFunctionLibrary final : public UBlueprintFunctionLibrary
 {
 public:
+	static struct FGbxUIDisplayText Conv_TextToUIDisplayText(const class FText& InText);
 	static struct FLinearColor GetColorFromColorBlindMode(const struct FGbxUIColor& InUIColor, EColorBlindMode InColorBlindMode);
+	static FGbxDefPtrProperty_ GetWidgetDef(const class UUserWidget* Widget);
+	static struct FGbxAudioPlaybackInstance PostUIAudioEvent(class UObject* WorldContextObject, const struct FGameplayTag& EventTag, const FGbxDefPtrProperty_& WidgetDef, const class UWidget* TargetElement, const struct FVector2D& position, bool bOverridePosition, const class FString& DebugName);
 
 public:
 	static class UClass* StaticClass()
@@ -353,31 +324,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGActionRouterBase;
-
-// Class GbxUIUMG.GbxUIUMGUserWidget
-// 0x0058 (0x0328 - 0x02D0)
-class UGbxUIUMGUserWidget final : public UUserWidget
-{
-public:
-	uint8                                         Pad_2D0[0x50];                                     // 0x02D0(0x0050)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxUIUMGTickWidgetSettings            TickSettings;                                      // 0x0320(0x0003)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_323[0x5];                                      // 0x0323(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGUserWidget")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGUserWidget")
-	}
-	static class UGbxUIUMGUserWidget* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxUIUMGUserWidget>();
-	}
-};
-DUMPER7_ASSERTS_UGbxUIUMGUserWidget;
 
 // Class GbxUIUMG.GbxUIUMGActionWidget
 // 0x0000 (0x0430 - 0x0430)
@@ -446,6 +392,29 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGActivatableWidget;
 
+// Class GbxUIUMG.GbxUIUMGViewModelRepoResolver
+// 0x0008 (0x0030 - 0x0028)
+class UGbxUIUMGViewModelRepoResolver final : public UMVVMViewModelContextResolver
+{
+public:
+	struct FGameplayTag                           ViewModelTag;                                      // 0x0028(0x0008)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGViewModelRepoResolver")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGViewModelRepoResolver")
+	}
+	static class UGbxUIUMGViewModelRepoResolver* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGViewModelRepoResolver>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGViewModelRepoResolver;
+
 // Class GbxUIUMG.GbxUIUMGActivatableWidgetQueue
 // 0x0000 (0x0290 - 0x0290)
 class UGbxUIUMGActivatableWidgetQueue final : public UCommonActivatableWidgetQueue
@@ -485,6 +454,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGActivatableWidgetStack;
+
+// Class GbxUIUMG.GbxUIUMGVerticalBox
+// 0x0000 (0x0190 - 0x0190)
+class UGbxUIUMGVerticalBox final : public UVerticalBox
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGVerticalBox")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGVerticalBox")
+	}
+	static class UGbxUIUMGVerticalBox* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGVerticalBox>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGVerticalBox;
 
 // Class GbxUIUMG.GbxUIUMGActivatableWidgetSwitcher
 // 0x0000 (0x0230 - 0x0230)
@@ -526,25 +515,88 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGAnalogSlider;
 
-// Class GbxUIUMG.GbxUIUMGRadialSlider
-// 0x0000 (0x0730 - 0x0730)
-class UGbxUIUMGRadialSlider final : public URadialSlider
+// Class GbxUIUMG.GbxUIUMGTextBlock
+// 0x0130 (0x0480 - 0x0350)
+class UGbxUIUMGTextBlock : public UCommonTextBlock
+{
+public:
+	bool                                          bTextFromDef;                                      // 0x0350(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_351[0x7];                                      // 0x0351(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	FGbxDefPtrProperty_                           TextDef;                                           // 0x0358(0x0018)(Edit, BlueprintVisible, BlueprintReadOnly, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bLegacyStyle;                                      // 0x0370(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_371[0x7];                                      // 0x0371(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxUITextStylePtr                     GbxStyle;                                          // 0x0378(0x0018)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          bOverrideTextColor;                                // 0x0390(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_391[0x3];                                      // 0x0391(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxUIColorSelect                      TextColor;                                         // 0x0394(0x0020)(Edit, BlueprintVisible, Interp, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideTextOutlineSize;                          // 0x03B4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3B5[0x3];                                      // 0x03B5(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         TextOutlineSize;                                   // 0x03B8(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, Interp, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideTextOutlineColor;                         // 0x03BC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3BD[0x3];                                      // 0x03BD(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxUIColorSelect                      TextOutlineColor;                                  // 0x03C0(0x0020)(Edit, BlueprintVisible, Interp, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideFontMaterial;                             // 0x03E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3E1[0x7];                                      // 0x03E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UObject*                                FontMaterial;                                      // 0x03E8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideOutlineMaterial;                          // 0x03F0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3F1[0x7];                                      // 0x03F1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UObject*                                OutlineMaterial;                                   // 0x03F8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideShadowOffset;                             // 0x0400(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_401[0x7];                                      // 0x0401(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector2D                              OverrideShadowOffset;                              // 0x0408(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideShadowColorAndOpacity;                    // 0x0418(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_419[0x3];                                      // 0x0419(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxUIColorSelect                      OVerrideShadowColor;                               // 0x041C(0x0020)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_43C[0x1C];                                     // 0x043C(0x001C)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   TextFromDef;                                       // 0x0458(0x0010)(Transient, Protected, NativeAccessSpecifierProtected)
+	TDelegate<void()>                             TextFromDefDelegate;                               // 0x0468(0x0010)(ZeroConstructor, InstancedReference, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_478[0x8];                                      // 0x0478(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetGbxStyle(FGbxDefPtrProperty_ InGbxStyle);
+	void SetTextColor(const struct FGbxUIColorSelect& InColorSelect);
+	void SetTextOutlineColor(const struct FGbxUIColorSelect& InColorSelect);
+	void SetTextOutlineSize(int32 InOutlineSize);
+
+	struct FGbxUIColorSelect GetTextColor() const;
+	struct FGbxUIColorSelect GetTextOutlineColor() const;
+	int32 GetTextOutlineSize() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGTextBlock")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGTextBlock")
+	}
+	static class UGbxUIUMGTextBlock* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGTextBlock>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGTextBlock;
+
+// Class GbxUIUMG.GbxUIUMGStyledTextBlock
+// 0x0000 (0x0480 - 0x0480)
+class UGbxUIUMGStyledTextBlock final : public UGbxUIUMGTextBlock
 {
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGRadialSlider")
+		STATIC_CLASS_IMPL("GbxUIUMGStyledTextBlock")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGRadialSlider")
+		STATIC_NAME_IMPL(L"GbxUIUMGStyledTextBlock")
 	}
-	static class UGbxUIUMGRadialSlider* GetDefaultObj()
+	static class UGbxUIUMGStyledTextBlock* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGRadialSlider>();
+		return GetDefaultObjImpl<UGbxUIUMGStyledTextBlock>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGRadialSlider;
+DUMPER7_ASSERTS_UGbxUIUMGStyledTextBlock;
 
 // Class GbxUIUMG.GbxUIUMGAnimatedSwitcher
 // 0x0000 (0x0220 - 0x0220)
@@ -585,26 +637,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGBackgroundBlur;
-
-// Class GbxUIUMG.GbxUIUMGWidgetCarousel
-// 0x0000 (0x01C8 - 0x01C8)
-class UGbxUIUMGWidgetCarousel final : public UCommonWidgetCarousel
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGWidgetCarousel")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGWidgetCarousel")
-	}
-	static class UGbxUIUMGWidgetCarousel* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxUIUMGWidgetCarousel>();
-	}
-};
-DUMPER7_ASSERTS_UGbxUIUMGWidgetCarousel;
 
 // Class GbxUIUMG.GbxUIUMGBorder
 // 0x0000 (0x0330 - 0x0330)
@@ -652,31 +684,6 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGBoundActionBar;
 
-// Class GbxUIUMG.GbxUIUMGTreeView
-// 0x0060 (0x0C00 - 0x0BA0)
-class UGbxUIUMGTreeView final : public UCommonTreeView
-{
-public:
-	TArray<class UGbxUIUMGWidgetFactory*>         FactoryRules;                                      // 0x0B98(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-	TSubclassOf<class UObject>                    DefaultViewModelClass;                             // 0x0BA8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_BB0[0x50];                                     // 0x0BB0(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGTreeView")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGTreeView")
-	}
-	static class UGbxUIUMGTreeView* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxUIUMGTreeView>();
-	}
-};
-DUMPER7_ASSERTS_UGbxUIUMGTreeView;
-
 // Class GbxUIUMG.GbxUIUMGBoundActionButton
 // 0x0000 (0x13D0 - 0x13D0)
 class UGbxUIUMGBoundActionButton final : public UCommonBoundActionButton
@@ -716,6 +723,38 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGButton;
+
+// Class GbxUIUMG.GbxUIUMGButtonBase
+// 0x0020 (0x13D0 - 0x13B0)
+#pragma pack(push, 0x1)
+class alignas(0x10) UGbxUIUMGButtonBase : public UCommonButtonBase
+{
+public:
+	uint8                                         bOverride_ButtonText : 1;                          // 0x13B0(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate))
+	uint8                                         Pad_13B1[0x7];                                     // 0x13B1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   ButtonText;                                        // 0x13B8(0x0010)(Edit, NativeAccessSpecifierPrivate)
+
+public:
+	void SetButtonText(const class FText& InText);
+	void UpdateButtonStyle();
+	void UpdateButtonText(const class FText& InText);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGButtonBase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGButtonBase")
+	}
+	static class UGbxUIUMGButtonBase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGButtonBase>();
+	}
+};
+#pragma pack(pop)
+DUMPER7_ASSERTS_UGbxUIUMGButtonBase;
 
 // Class GbxUIUMG.GbxUIUMGRemappingIcon
 // 0x0000 (0x13D0 - 0x13D0)
@@ -866,6 +905,32 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGComboBoxString;
 
+// Class GbxUIUMG.MovieSceneGbxUIColorSelectSection
+// 0x0440 (0x0538 - 0x00F8)
+class UMovieSceneGbxUIColorSelectSection final : public UMovieSceneSection
+{
+public:
+	struct FMovieSceneFloatChannel                RedChannel;                                        // 0x00F8(0x0110)(NativeAccessSpecifierPublic)
+	struct FMovieSceneFloatChannel                GreenChannel;                                      // 0x0208(0x0110)(NativeAccessSpecifierPublic)
+	struct FMovieSceneFloatChannel                BlueChannel;                                       // 0x0318(0x0110)(NativeAccessSpecifierPublic)
+	struct FMovieSceneFloatChannel                AlphaChannel;                                      // 0x0428(0x0110)(NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MovieSceneGbxUIColorSelectSection")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MovieSceneGbxUIColorSelectSection")
+	}
+	static class UMovieSceneGbxUIColorSelectSection* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMovieSceneGbxUIColorSelectSection>();
+	}
+};
+DUMPER7_ASSERTS_UMovieSceneGbxUIColorSelectSection;
+
 // Class GbxUIUMG.GbxUIUMGCommonWidget
 // 0x0058 (0x0350 - 0x02F8)
 class UGbxUIUMGCommonWidget : public UCommonUserWidget
@@ -892,7 +957,7 @@ public:
 DUMPER7_ASSERTS_UGbxUIUMGCommonWidget;
 
 // Class GbxUIUMG.GbxUIUMGConfig
-// 0x0238 (0x0270 - 0x0038)
+// 0x02E0 (0x0318 - 0x0038)
 class UGbxUIUMGConfig final : public UDeveloperSettings
 {
 public:
@@ -911,7 +976,15 @@ public:
 	TArray<struct FGbxUIUMGCheatsAndDebugPlatformTrait> CheatsAndDebugPlatformTraits;                // 0x01E8(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPrivate)
 	FGbxDefPtrProperty_                           ColorsTable;                                       // 0x01F8(0x0018)(Edit, Config, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	struct FGbxUIColorPaletteSettings             ColorPaletteSettings;                              // 0x0210(0x0050)(Edit, Config, NativeAccessSpecifierPrivate)
-	TArray<class FName>                           FontFaceNames;                                     // 0x0260(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPrivate)
+	TSoftObjectPtr<class UMaterialInterface>      GlyphMaterial;                                     // 0x0260(0x0028)(Edit, Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSoftObjectPtr<class UMaterialInterface>      GlyphProgressMaterial;                             // 0x0288(0x0028)(Edit, Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TArray<class FName>                           FontFaceNames;                                     // 0x02B0(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPrivate)
+	struct FGbxUITextStylePtr                     DefaultGbxTextStyle;                               // 0x02C0(0x0018)(Edit, NoDestructor, NativeAccessSpecifierPrivate)
+	EFontDPI                                      GbxTextStyleDPI;                                   // 0x02D8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bDefaultToLegacyStyle;                             // 0x02D9(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_2DA[0x6];                                      // 0x02DA(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<TSubclassOf<class URichTextBlockDecorator>> DefaultDecorators;                            // 0x02E0(0x0010)(Edit, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate)
+	TSoftClassPtr<class UClass>                   PreviewWidget;                                     // 0x02F0(0x0028)(Edit, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 
 public:
 	static class UClass* StaticClass()
@@ -971,30 +1044,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGDataAssetRepo;
-
-// Class GbxUIUMG.UIExtensionHandleFunctions
-// 0x0000 (0x0028 - 0x0028)
-class UUIExtensionHandleFunctions final : public UBlueprintFunctionLibrary
-{
-public:
-	static bool IsValid(struct FUIExtensionHandle& Handle);
-	static void Unregister(struct FUIExtensionHandle& Handle);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIExtensionHandleFunctions")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIExtensionHandleFunctions")
-	}
-	static class UUIExtensionHandleFunctions* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIExtensionHandleFunctions>();
-	}
-};
-DUMPER7_ASSERTS_UUIExtensionHandleFunctions;
 
 // Class GbxUIUMG.GbxUIUMGDateTimeTextBlock
 // 0x0000 (0x03C0 - 0x03C0)
@@ -1075,6 +1124,38 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGEditableTextBox;
+
+// Class GbxUIUMG.UIExtensionSubsystem
+// 0x00A0 (0x00D0 - 0x0030)
+class UUIExtensionSubsystem final : public UWorldSubsystem
+{
+public:
+	uint8                                         Pad_30[0xA0];                                      // 0x0030(0x00A0)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	struct FUIExtensionHandle K2_RegisterExtensionAsData(const struct FGameplayTag& ExtensionPointTag, class UObject* data, int32 priority);
+	struct FUIExtensionHandle K2_RegisterExtensionAsDataForContext(const struct FGameplayTag& ExtensionPointTag, class UObject* ContextObject, class UObject* data, int32 priority);
+	struct FUIExtensionHandle K2_RegisterExtensionAsWidget(const struct FGameplayTag& ExtensionPointTag, TSubclassOf<class UUserWidget> WidgetClass, int32 priority);
+	struct FUIExtensionHandle K2_RegisterExtensionAsWidgetForContext(const struct FGameplayTag& ExtensionPointTag, TSubclassOf<class UUserWidget> WidgetClass, class UObject* ContextObject, int32 priority);
+	struct FUIExtensionPointHandle K2_RegisterExtensionPoint(const struct FGameplayTag& ExtensionPointTag, EUIExtensionPointMatch ExtensionPointTagMatchType, const TArray<class UClass*>& AllowedDataClasses, TDelegate<void(EUIExtensionAction Action, const struct FUIExtensionRequest& ExtensionRequest)> ExtensionCallback);
+	void UnregisterExtension(const struct FUIExtensionHandle& ExtensionHandle);
+	void UnregisterExtensionPoint(const struct FUIExtensionPointHandle& ExtensionPointHandle);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UIExtensionSubsystem")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UIExtensionSubsystem")
+	}
+	static class UUIExtensionSubsystem* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUIExtensionSubsystem>();
+	}
+};
+DUMPER7_ASSERTS_UUIExtensionSubsystem;
 
 // Class GbxUIUMG.GbxUIUMGEnhancedInput_ActionWidget
 // 0x02B8 (0x0420 - 0x0168)
@@ -1355,6 +1436,26 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGExtensionPointWidget;
 
+// Class GbxUIUMG.NexusConfigStoreUIUMGWidgetDefs
+// 0x0000 (0x0390 - 0x0390)
+class UNexusConfigStoreUIUMGWidgetDefs final : public UNexusConfigStoreBasic
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NexusConfigStoreUIUMGWidgetDefs")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NexusConfigStoreUIUMGWidgetDefs")
+	}
+	static class UNexusConfigStoreUIUMGWidgetDefs* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UNexusConfigStoreUIUMGWidgetDefs>();
+	}
+};
+DUMPER7_ASSERTS_UNexusConfigStoreUIUMGWidgetDefs;
+
 // Class GbxUIUMG.GbxUIUMGExtensionPointWidgetInterface
 // 0x0000 (0x0000 - 0x0000)
 class IGbxUIUMGExtensionPointWidgetInterface final
@@ -1416,17 +1517,42 @@ public:
 };
 DUMPER7_ASSERTS_IGbxUIUMGExtensionPreConstructInterface;
 
+// Class GbxUIUMG.GbxUIUMGIndicatorLayer
+// 0x00C8 (0x0230 - 0x0168)
+class UGbxUIUMGIndicatorLayer final : public UWidget
+{
+public:
+	uint8                                         Pad_168[0x8];                                      // 0x0168(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSlateBrush                            ArrowBrush;                                        // 0x0170(0x00B0)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
+	uint8                                         Pad_220[0x10];                                     // 0x0220(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGIndicatorLayer")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGIndicatorLayer")
+	}
+	static class UGbxUIUMGIndicatorLayer* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGIndicatorLayer>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGIndicatorLayer;
+
 // Class GbxUIUMG.GbxUIUMGSubsystem
-// 0x0070 (0x00A0 - 0x0030)
+// 0x0080 (0x00B0 - 0x0030)
 class UGbxUIUMGSubsystem : public UGameInstanceSubsystem
 {
 public:
-	uint8                                         Pad_30[0x10];                                      // 0x0030(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class UGbxUIUMGDataAssetRepo*                 DataAssetRepo;                                     // 0x0040(0x0008)(ZeroConstructor, Transient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_48[0x40];                                      // 0x0048(0x0040)(Fixing Size After Last Property [ Dumper-7 ])
-	class UGbxUIEventDispatcher*                  EventDispatcher;                                   // 0x0088(0x0008)(ZeroConstructor, Transient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UGbxUIUMGGameUIPolicy*                  CurrentPolicy;                                     // 0x0090(0x0008)(ZeroConstructor, Transient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UGbxUIUMGGameUIPolicy>      DefaultUIPolicyClass;                              // 0x0098(0x0008)(Edit, ZeroConstructor, Config, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_30[0x20];                                      // 0x0030(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	class UGbxUIUMGDataAssetRepo*                 DataAssetRepo;                                     // 0x0050(0x0008)(ZeroConstructor, Transient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_58[0x40];                                      // 0x0058(0x0040)(Fixing Size After Last Property [ Dumper-7 ])
+	class UGbxUIEventDispatcher*                  EventDispatcher;                                   // 0x0098(0x0008)(ZeroConstructor, Transient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UGbxUIUMGGameUIPolicy*                  CurrentPolicy;                                     // 0x00A0(0x0008)(ZeroConstructor, Transient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UGbxUIUMGGameUIPolicy>      DefaultUIPolicyClass;                              // 0x00A8(0x0008)(Edit, ZeroConstructor, Config, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 
 public:
 	static class UClass* StaticClass()
@@ -1509,6 +1635,53 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGHardwareVisibilityBorder;
 
+// Class GbxUIUMG.GbxUIUMGRichTextInlineWidget_Base
+// 0x0000 (0x02D0 - 0x02D0)
+class UGbxUIUMGRichTextInlineWidget_Base : public UUserWidget
+{
+public:
+	void BP_OnInlineWidgetCreated();
+	void BP_OnWidgetSetSize(float WantedSize, float WidthOverride, float HeightOverride);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGRichTextInlineWidget_Base")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGRichTextInlineWidget_Base")
+	}
+	static class UGbxUIUMGRichTextInlineWidget_Base* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGRichTextInlineWidget_Base>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidget_Base;
+
+// Class GbxUIUMG.GbxUIUMGRichTextInlineWidget_UIAction
+// 0x0008 (0x02D8 - 0x02D0)
+class UGbxUIUMGRichTextInlineWidget_UIAction final : public UGbxUIUMGRichTextInlineWidget_Base
+{
+public:
+	class UGbxUIUMGActionWidget*                  ActionWidget;                                      // 0x02D0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGRichTextInlineWidget_UIAction")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGRichTextInlineWidget_UIAction")
+	}
+	static class UGbxUIUMGRichTextInlineWidget_UIAction* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGRichTextInlineWidget_UIAction>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidget_UIAction;
+
 // Class GbxUIUMG.GbxUIUMGHorizontalBox
 // 0x0000 (0x0190 - 0x0190)
 class UGbxUIUMGHorizontalBox final : public UHorizontalBox
@@ -1554,6 +1727,26 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGWidgetStateDef;
 
+// Class GbxUIUMG.GbxUIUMGRadialSlider
+// 0x0000 (0x0730 - 0x0730)
+class UGbxUIUMGRadialSlider final : public URadialSlider
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGRadialSlider")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGRadialSlider")
+	}
+	static class UGbxUIUMGRadialSlider* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGRadialSlider>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGRadialSlider;
+
 // Class GbxUIUMG.GbxUIUMGHUDDef
 // 0x0030 (0x00C0 - 0x0090)
 class UGbxUIUMGHUDDef final : public UGbxUIUMGWidgetStateDef
@@ -1597,26 +1790,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGImage;
-
-// Class GbxUIUMG.GbxUIUMGSizeBox
-// 0x0000 (0x01B8 - 0x01B8)
-class UGbxUIUMGSizeBox final : public USizeBox
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGSizeBox")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGSizeBox")
-	}
-	static class UGbxUIUMGSizeBox* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxUIUMGSizeBox>();
-	}
-};
-DUMPER7_ASSERTS_UGbxUIUMGSizeBox;
 
 // Class GbxUIUMG.GbxUIUMGIndicatorManager
 // 0x0078 (0x00A8 - 0x0030)
@@ -1681,26 +1854,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_IGbxUIUMGIndicatorWidget;
-
-// Class GbxUIUMG.GbxUIUMGRichTextInlineWidgetDecorator_Base
-// 0x0000 (0x0028 - 0x0028)
-class UGbxUIUMGRichTextInlineWidgetDecorator_Base : public URichTextBlockDecorator
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGRichTextInlineWidgetDecorator_Base")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGRichTextInlineWidgetDecorator_Base")
-	}
-	static class UGbxUIUMGRichTextInlineWidgetDecorator_Base* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxUIUMGRichTextInlineWidgetDecorator_Base>();
-	}
-};
-DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidgetDecorator_Base;
 
 // Class GbxUIUMG.GbxUIUMGInputKeySelector
 // 0x0000 (0x0860 - 0x0860)
@@ -1781,6 +1934,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGLazyWidget;
+
+// Class GbxUIUMG.GbxUIUMGRichTextInlineWidgetDecorator_Image
+// 0x0000 (0x0028 - 0x0028)
+class UGbxUIUMGRichTextInlineWidgetDecorator_Image final : public URichTextBlockDecorator
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGRichTextInlineWidgetDecorator_Image")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGRichTextInlineWidgetDecorator_Image")
+	}
+	static class UGbxUIUMGRichTextInlineWidgetDecorator_Image* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGRichTextInlineWidgetDecorator_Image>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidgetDecorator_Image;
 
 // Class GbxUIUMG.GbxUIUMGListView
 // 0x0070 (0x0BB0 - 0x0B40)
@@ -1907,25 +2080,25 @@ public:
 };
 DUMPER7_ASSERTS_IGbxUIUMGListView_ViewModel;
 
-// Class GbxUIUMG.GbxUIUMGScrollBox
-// 0x0000 (0x0B50 - 0x0B50)
-class UGbxUIUMGScrollBox final : public UScrollBox
+// Class GbxUIUMG.NexusConfigStoreUIDataDefs
+// 0x0000 (0x0390 - 0x0390)
+class UNexusConfigStoreUIDataDefs final : public UNexusConfigStoreBasic
 {
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGScrollBox")
+		STATIC_CLASS_IMPL("NexusConfigStoreUIDataDefs")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGScrollBox")
+		STATIC_NAME_IMPL(L"NexusConfigStoreUIDataDefs")
 	}
-	static class UGbxUIUMGScrollBox* GetDefaultObj()
+	static class UNexusConfigStoreUIDataDefs* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGScrollBox>();
+		return GetDefaultObjImpl<UNexusConfigStoreUIDataDefs>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGScrollBox;
+DUMPER7_ASSERTS_UNexusConfigStoreUIDataDefs;
 
 // Class GbxUIUMG.GbxUIUMGLoadGuard
 // 0x0000 (0x02C0 - 0x02C0)
@@ -2012,99 +2185,31 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGMenuManagerAction;
 
-// Class GbxUIUMG.GbxUIUMGIndicatorDescriptor
-// 0x0110 (0x0138 - 0x0028)
-class UGbxUIUMGIndicatorDescriptor final : public UObject
+// Class GbxUIUMG.GbxUIUMGScrollBoxText
+// 0x0030 (0x0B80 - 0x0B50)
+class UGbxUIUMGScrollBoxText final : public UScrollBox
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bVisible;                                          // 0x0030(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bClampToScreen;                                    // 0x0031(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bShowClampToScreenArrow;                           // 0x0032(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bAutoRemoveWhenIndicatorComponentIsNull;           // 0x0033(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bIsInRangeVisible;                                 // 0x0034(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	EIndicatorCanvasProjectionMode                ProjectionMode;                                    // 0x0035(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	EHorizontalAlignment                          HAlignment;                                        // 0x0036(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	EVerticalAlignment                            VAlignment;                                        // 0x0037(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	int32                                         priority;                                          // 0x0038(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector                                BoundingBoxAnchor;                                 // 0x0040(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FVector2D                              ScreenSpaceOffset;                                 // 0x0058(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FVector                                WorldPositionOffset;                               // 0x0068(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FVector                                position;                                          // 0x0080(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         DistanceFromOwningPlayer;                          // 0x0098(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         MinVisibilityRange;                                // 0x009C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         MaxVisibilityRange;                                // 0x00A0(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         DistanceRatio;                                     // 0x00A4(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UObject*                                DataObject;                                        // 0x00A8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class USceneComponent*                        Component;                                         // 0x00B0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class FName                                   ComponentSocketName;                               // 0x00B8(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSoftClassPtr<class UClass>                   IndicatorWidgetClass;                              // 0x00C0(0x0028)(UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSoftObjectPtr<class ULocalPlayer>            LocalPlayer;                                       // 0x00E8(0x0028)(UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_110[0x28];                                     // 0x0110(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetAutoRemoveWhenIndicatorComponentIsNull(bool CanAutomaticallyRemove);
-	void SetBoundingBoxAnchor(const struct FVector& InBoundingBoxAnchor);
-	void SetClampToScreen(bool bValue);
-	void SetComponentSocketName(class FName SocketName);
-	void SetDataObject(class UObject* InDataObject);
-	void SetDesiredVisibility(bool InVisible);
-	void SetDistanceFromOwningPlayer(float InDistanceFromOwningPlayer);
-	void SetDistanceRatio(float InDistanceRatio);
-	void SetHAlign(EHorizontalAlignment InHAlignment);
-	void SetIndicatorClass(TSoftClassPtr<class UClass> InIndicatorWidgetClass);
-	void SetIsInRangeVisible(bool bInRangeVisible);
-	void SetLocalPlayer(class ULocalPlayer* InLocalPlayer);
-	void SetMaxVisibilityRange(float InMaxVisibilityRange);
-	void SetMinVisibilityRange(float InMinVisibilityRange);
-	void SetPosition(const struct FVector& InPosition);
-	void SetPriority(int32 InPriority);
-	void SetProjectionMode(EIndicatorCanvasProjectionMode InProjectionMode);
-	void SetSceneComponent(class USceneComponent* InComponent);
-	void SetScreenSpaceOffset(const struct FVector2D& Offset);
-	void SetShowClampToScreenArrow(bool bValue);
-	void SetVAlign(EVerticalAlignment InVAlignment);
-	void SetWorldPositionOffset(const struct FVector& Offset);
-
-	bool GetAutoRemoveWhenIndicatorComponentIsNull() const;
-	struct FVector GetBoundingBoxAnchor() const;
-	bool GetClampToScreen() const;
-	class FName GetComponentSocketName() const;
-	class UObject* GetDataObject() const;
-	float GetDistanceFromOwningPlayer() const;
-	float GetDistanceRatio() const;
-	EHorizontalAlignment GetHAlign() const;
-	TSoftClassPtr<class UClass> GetIndicatorClass() const;
-	bool GetIsInRangeVisible() const;
-	bool GetIsVisible() const;
-	class ULocalPlayer* GetLocalPlayer() const;
-	float GetMaxVisibilityRange() const;
-	float GetMinVisibilityRange() const;
-	struct FVector GetPosition() const;
-	int32 GetPriority() const;
-	EIndicatorCanvasProjectionMode GetProjectionMode() const;
-	class USceneComponent* GetSceneComponent() const;
-	struct FVector2D GetScreenSpaceOffset() const;
-	bool GetShowClampToScreenArrow() const;
-	EVerticalAlignment GetVAlign() const;
-	struct FVector GetWorldPositionOffset() const;
+	TArray<struct FKey>                           UpKeys;                                            // 0x0B48(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	TArray<struct FKey>                           DownKeys;                                          // 0x0B58(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	TArray<struct FKey>                           AnalogKeys;                                        // 0x0B68(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_B78[0x8];                                      // 0x0B78(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGIndicatorDescriptor")
+		STATIC_CLASS_IMPL("GbxUIUMGScrollBoxText")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGIndicatorDescriptor")
+		STATIC_NAME_IMPL(L"GbxUIUMGScrollBoxText")
 	}
-	static class UGbxUIUMGIndicatorDescriptor* GetDefaultObj()
+	static class UGbxUIUMGScrollBoxText* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGIndicatorDescriptor>();
+		return GetDefaultObjImpl<UGbxUIUMGScrollBoxText>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGIndicatorDescriptor;
+DUMPER7_ASSERTS_UGbxUIUMGScrollBoxText;
 
 // Class GbxUIUMG.GbxUIUMGMenuManagerFlowCondition
 // 0x0000 (0x0028 - 0x0028)
@@ -2203,25 +2308,29 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGMenuManagerPlatformTraitCondition;
 
-// Class GbxUIUMG.GbxUIUMGTextBlock
-// 0x0000 (0x0350 - 0x0350)
-class UGbxUIUMGTextBlock : public UCommonTextBlock
+// Class GbxUIUMG.UIExtensionPointHandleFunctions
+// 0x0000 (0x0028 - 0x0028)
+class UUIExtensionPointHandleFunctions final : public UBlueprintFunctionLibrary
 {
+public:
+	static bool IsValid(struct FUIExtensionPointHandle& Handle);
+	static void Unregister(struct FUIExtensionPointHandle& Handle);
+
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGTextBlock")
+		STATIC_CLASS_IMPL("UIExtensionPointHandleFunctions")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGTextBlock")
+		STATIC_NAME_IMPL(L"UIExtensionPointHandleFunctions")
 	}
-	static class UGbxUIUMGTextBlock* GetDefaultObj()
+	static class UUIExtensionPointHandleFunctions* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGTextBlock>();
+		return GetDefaultObjImpl<UUIExtensionPointHandleFunctions>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGTextBlock;
+DUMPER7_ASSERTS_UUIExtensionPointHandleFunctions;
 
 // Class GbxUIUMG.GbxUIUMGMenuManagerFlowStep
 // 0x0080 (0x00A8 - 0x0028)
@@ -2442,26 +2551,6 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGMultiLineEditableText;
 
-// Class GbxUIUMG.GbxUIUMGMultiLineEditableTextBox
-// 0x0000 (0x0E80 - 0x0E80)
-class UGbxUIUMGMultiLineEditableTextBox final : public UMultiLineEditableTextBox
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGMultiLineEditableTextBox")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGMultiLineEditableTextBox")
-	}
-	static class UGbxUIUMGMultiLineEditableTextBox* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxUIUMGMultiLineEditableTextBox>();
-	}
-};
-DUMPER7_ASSERTS_UGbxUIUMGMultiLineEditableTextBox;
-
 // Class GbxUIUMG.GbxUIUMGNamedSlot
 // 0x0000 (0x0190 - 0x0190)
 class UGbxUIUMGNamedSlot final : public UNamedSlot
@@ -2530,6 +2619,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_IGbxUIUMGNexusWidgetInterface;
+
+// Class GbxUIUMG.GbxUIUMGNumericTextBlock
+// 0x0000 (0x03F0 - 0x03F0)
+class UGbxUIUMGNumericTextBlock final : public UCommonNumericTextBlock
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGNumericTextBlock")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGNumericTextBlock")
+	}
+	static class UGbxUIUMGNumericTextBlock* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGNumericTextBlock>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGNumericTextBlock;
 
 // Class GbxUIUMG.GbxUIUMGOverlay
 // 0x0000 (0x0190 - 0x0190)
@@ -2615,29 +2724,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGPlayerViewModelRepo;
-
-// Class GbxUIUMG.GbxUIUMGViewModelRepoResolver
-// 0x0008 (0x0030 - 0x0028)
-class UGbxUIUMGViewModelRepoResolver final : public UMVVMViewModelContextResolver
-{
-public:
-	struct FGameplayTag                           ViewModelTag;                                      // 0x0028(0x0008)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGViewModelRepoResolver")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGViewModelRepoResolver")
-	}
-	static class UGbxUIUMGViewModelRepoResolver* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGbxUIUMGViewModelRepoResolver>();
-	}
-};
-DUMPER7_ASSERTS_UGbxUIUMGViewModelRepoResolver;
 
 // Class GbxUIUMG.GbxUIUMGPostBufferUpdate
 // 0x0020 (0x0188 - 0x0168)
@@ -2727,9 +2813,16 @@ public:
 DUMPER7_ASSERTS_UGbxUIUMGRetainerBox;
 
 // Class GbxUIUMG.GbxUIUMGRichTextBlock
-// 0x0000 (0x07E0 - 0x07E0)
+// 0x0030 (0x0810 - 0x07E0)
 class UGbxUIUMGRichTextBlock final : public UCommonRichTextBlock
 {
+public:
+	bool                                          bLegacyStyle;                                      // 0x07E0(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_7E1[0x7];                                      // 0x07E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxUITextStylePtr                     GbxStyle;                                          // 0x07E8(0x0018)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	class UCommonTextStyle*                       GbxCommonStyle;                                    // 0x0800(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class FName                                   CurrentGbxStyleSource;                             // 0x0808(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -2746,29 +2839,25 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGRichTextBlock;
 
-// Class GbxUIUMG.GbxUIUMGRichTextInlineWidget_Base
-// 0x0000 (0x02D0 - 0x02D0)
-class UGbxUIUMGRichTextInlineWidget_Base : public UUserWidget
+// Class GbxUIUMG.GbxUIUMGRichTextInlineWidgetDecorator_Base
+// 0x0000 (0x0028 - 0x0028)
+class UGbxUIUMGRichTextInlineWidgetDecorator_Base : public URichTextBlockDecorator
 {
-public:
-	void BP_OnInlineWidgetCreated();
-	void BP_OnWidgetSetSize(float WantedSize, float WidthOverride, float HeightOverride);
-
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGRichTextInlineWidget_Base")
+		STATIC_CLASS_IMPL("GbxUIUMGRichTextInlineWidgetDecorator_Base")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGRichTextInlineWidget_Base")
+		STATIC_NAME_IMPL(L"GbxUIUMGRichTextInlineWidgetDecorator_Base")
 	}
-	static class UGbxUIUMGRichTextInlineWidget_Base* GetDefaultObj()
+	static class UGbxUIUMGRichTextInlineWidgetDecorator_Base* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGRichTextInlineWidget_Base>();
+		return GetDefaultObjImpl<UGbxUIUMGRichTextInlineWidgetDecorator_Base>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidget_Base;
+DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidgetDecorator_Base;
 
 // Class GbxUIUMG.GbxUIUMGRichTextInlineWidget_EnhancedInputAction
 // 0x0008 (0x02D8 - 0x02D0)
@@ -2816,28 +2905,51 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidgetDecorator_EnhancedInputAction;
 
-// Class GbxUIUMG.GbxUIUMGRichTextInlineWidget_UIAction
-// 0x0008 (0x02D8 - 0x02D0)
-class UGbxUIUMGRichTextInlineWidget_UIAction final : public UGbxUIUMGRichTextInlineWidget_Base
+// Class GbxUIUMG.GbxUIUMGRichTextInlineWidgetDecorator_Glyph
+// 0x00A0 (0x00C8 - 0x0028)
+class UGbxUIUMGRichTextInlineWidgetDecorator_Glyph final : public URichTextBlockDecorator
 {
 public:
-	class UGbxUIUMGActionWidget*                  ActionWidget;                                      // 0x02D0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_28[0xA0];                                      // 0x0028(0x00A0)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void HandleControlMappingRebuilt();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGRichTextInlineWidget_UIAction")
+		STATIC_CLASS_IMPL("GbxUIUMGRichTextInlineWidgetDecorator_Glyph")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGRichTextInlineWidget_UIAction")
+		STATIC_NAME_IMPL(L"GbxUIUMGRichTextInlineWidgetDecorator_Glyph")
 	}
-	static class UGbxUIUMGRichTextInlineWidget_UIAction* GetDefaultObj()
+	static class UGbxUIUMGRichTextInlineWidgetDecorator_Glyph* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGRichTextInlineWidget_UIAction>();
+		return GetDefaultObjImpl<UGbxUIUMGRichTextInlineWidgetDecorator_Glyph>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidget_UIAction;
+DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidgetDecorator_Glyph;
+
+// Class GbxUIUMG.GbxUIUMGRichTextInlineWidgetDecorator_MarkupStyle
+// 0x0000 (0x0028 - 0x0028)
+class UGbxUIUMGRichTextInlineWidgetDecorator_MarkupStyle final : public URichTextBlockDecorator
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGRichTextInlineWidgetDecorator_MarkupStyle")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGRichTextInlineWidgetDecorator_MarkupStyle")
+	}
+	static class UGbxUIUMGRichTextInlineWidgetDecorator_MarkupStyle* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGRichTextInlineWidgetDecorator_MarkupStyle>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGRichTextInlineWidgetDecorator_MarkupStyle;
 
 // Class GbxUIUMG.GbxUIUMGRichTextInlineWidgetDecorator_UIAction
 // 0x0008 (0x0030 - 0x0028)
@@ -2905,51 +3017,45 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGSafeZone;
 
-// Class GbxUIUMG.GbxUIUMGScaleBox
-// 0x0000 (0x01A0 - 0x01A0)
-class UGbxUIUMGScaleBox final : public UScaleBox
+// Class GbxUIUMG.GbxUIUMGScrollBox
+// 0x0000 (0x0B50 - 0x0B50)
+class UGbxUIUMGScrollBox final : public UScrollBox
 {
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGScaleBox")
+		STATIC_CLASS_IMPL("GbxUIUMGScrollBox")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGScaleBox")
+		STATIC_NAME_IMPL(L"GbxUIUMGScrollBox")
 	}
-	static class UGbxUIUMGScaleBox* GetDefaultObj()
+	static class UGbxUIUMGScrollBox* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGScaleBox>();
+		return GetDefaultObjImpl<UGbxUIUMGScrollBox>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGScaleBox;
+DUMPER7_ASSERTS_UGbxUIUMGScrollBox;
 
-// Class GbxUIUMG.GbxUIUMGScrollBoxText
-// 0x0030 (0x0B80 - 0x0B50)
-class UGbxUIUMGScrollBoxText final : public UScrollBox
+// Class GbxUIUMG.GbxUIUMGSizeBox
+// 0x0000 (0x01B8 - 0x01B8)
+class UGbxUIUMGSizeBox final : public USizeBox
 {
-public:
-	TArray<struct FKey>                           UpKeys;                                            // 0x0B48(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	TArray<struct FKey>                           DownKeys;                                          // 0x0B58(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	TArray<struct FKey>                           AnalogKeys;                                        // 0x0B68(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_B78[0x8];                                      // 0x0B78(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGScrollBoxText")
+		STATIC_CLASS_IMPL("GbxUIUMGSizeBox")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGScrollBoxText")
+		STATIC_NAME_IMPL(L"GbxUIUMGSizeBox")
 	}
-	static class UGbxUIUMGScrollBoxText* GetDefaultObj()
+	static class UGbxUIUMGSizeBox* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGScrollBoxText>();
+		return GetDefaultObjImpl<UGbxUIUMGSizeBox>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGScrollBoxText;
+DUMPER7_ASSERTS_UGbxUIUMGSizeBox;
 
 // Class GbxUIUMG.GbxUIUMGSpacer
 // 0x0000 (0x0188 - 0x0188)
@@ -3018,6 +3124,30 @@ public:
 };
 DUMPER7_ASSERTS_UGbxGameplayTagStateDef;
 
+// Class GbxUIUMG.GbxUIUMGWidgetStateSettings
+// 0x0020 (0x0048 - 0x0028)
+class UGbxUIUMGWidgetStateSettings final : public UObject
+{
+public:
+	TArray<class UGbxUIUMGWidgetStateDef*>        UIStatesDef;                                       // 0x0028(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_38[0x10];                                      // 0x0038(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGWidgetStateSettings")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGWidgetStateSettings")
+	}
+	static class UGbxUIUMGWidgetStateSettings* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGWidgetStateSettings>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGWidgetStateSettings;
+
 // Class GbxUIUMG.GbxUIUMGTagStateSettings
 // 0x0020 (0x0048 - 0x0028)
 class UGbxUIUMGTagStateSettings final : public UObject
@@ -3042,78 +3172,33 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGTagStateSettings;
 
-// Class GbxUIUMG.GbxUIUMGStyledTextBlock
-// 0x00D0 (0x0420 - 0x0350)
-class UGbxUIUMGStyledTextBlock final : public UGbxUIUMGTextBlock
+// Class GbxUIUMG.GbxUIUMGTabButtonBase
+// 0x0010 (0x13E0 - 0x13D0)
+class UGbxUIUMGTabButtonBase final : public UGbxUIUMGButtonBase
 {
 public:
-	struct FGbxUIDisplayText                      UIText;                                            // 0x0350(0x0038)(Edit, BlueprintVisible, ExposeOnSpawn, NativeAccessSpecifierPublic)
-	struct FGbxUITextStylePtr                     GbxStyle;                                          // 0x0388(0x0018)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FGbxUIColorSelect                      TextColor;                                         // 0x03A0(0x0020)(Edit, BlueprintVisible, Interp, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGbxUINullableInt                      TextOutlineSize;                                   // 0x03C0(0x0008)(Edit, BlueprintVisible, Interp, NoDestructor, ExposeOnSpawn, NativeAccessSpecifierPublic)
-	struct FGbxUIColorSelect                      TextOutlineColor;                                  // 0x03C8(0x0020)(Edit, BlueprintVisible, Interp, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FText                                   DebugText;                                         // 0x03E8(0x0010)(Protected, NativeAccessSpecifierProtected)
-	TDelegate<void()>                             DebugTextDelegate;                                 // 0x03F8(0x0010)(ZeroConstructor, InstancedReference, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_408[0x18];                                     // 0x0408(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_13C8[0x8];                                     // 0x13C8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCommonLazyImage*                       LazyImage_Icon;                                    // 0x13D0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_13D8[0x8];                                     // 0x13D8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void SetTextColor(const struct FGbxUIColorSelect& InColorSelect);
-	void SetTextOutlineColor(const struct FGbxUIColorSelect& InColorSelect);
-	void SetTextOutlineSize(const struct FGbxUINullableInt& InOutlineSize);
-	void SetUIText(const struct FGbxUIDisplayText& InText);
-
-	struct FGbxUIColorSelect GetTextColor() const;
-	struct FGbxUIColorSelect GetTextOutlineColor() const;
-	struct FGbxUINullableInt GetTextOutlineSize() const;
-	const struct FGbxUIDisplayText GetUIText() const;
+	void SetTabLabelInfo_Implementation(const struct FGbxUIUMGTabDescriptor& TabLabelInfo);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGStyledTextBlock")
+		STATIC_CLASS_IMPL("GbxUIUMGTabButtonBase")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGStyledTextBlock")
+		STATIC_NAME_IMPL(L"GbxUIUMGTabButtonBase")
 	}
-	static class UGbxUIUMGStyledTextBlock* GetDefaultObj()
+	static class UGbxUIUMGTabButtonBase* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGStyledTextBlock>();
+		return GetDefaultObjImpl<UGbxUIUMGTabButtonBase>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGStyledTextBlock;
-
-// Class GbxUIUMG.GbxUIUMGTabButtonInterface
-// 0x0000 (0x0000 - 0x0000)
-class IGbxUIUMGTabButtonInterface final
-{
-public:
-	void SetTabLabelInfo(const struct FGbxUIUMGTabDescriptor& TabDescriptor);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxUIUMGTabButtonInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxUIUMGTabButtonInterface")
-	}
-	static class IGbxUIUMGTabButtonInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IGbxUIUMGTabButtonInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IGbxUIUMGTabButtonInterface;
+DUMPER7_ASSERTS_UGbxUIUMGTabButtonBase;
 
 // Class GbxUIUMG.GbxUIUMGTabListWidgetBase
 // 0x0088 (0x0500 - 0x0478)
@@ -3228,6 +3313,31 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGTileView;
 
+// Class GbxUIUMG.GbxUIUMGTreeView
+// 0x0060 (0x0C00 - 0x0BA0)
+class UGbxUIUMGTreeView final : public UCommonTreeView
+{
+public:
+	TArray<class UGbxUIUMGWidgetFactory*>         FactoryRules;                                      // 0x0B98(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
+	TSubclassOf<class UObject>                    DefaultViewModelClass;                             // 0x0BA8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_BB0[0x50];                                     // 0x0BB0(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGTreeView")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGTreeView")
+	}
+	static class UGbxUIUMGTreeView* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGTreeView>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGTreeView;
+
 // Class GbxUIUMG.GbxUIUMUniformGridPanel
 // 0x0000 (0x01A8 - 0x01A8)
 class UGbxUIUMUniformGridPanel final : public UUniformGridPanel
@@ -3248,25 +3358,30 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMUniformGridPanel;
 
-// Class GbxUIUMG.GbxUIUMGVerticalBox
-// 0x0000 (0x0190 - 0x0190)
-class UGbxUIUMGVerticalBox final : public UVerticalBox
+// Class GbxUIUMG.GbxUIUMGUserWidget
+// 0x0058 (0x0328 - 0x02D0)
+class UGbxUIUMGUserWidget final : public UUserWidget
 {
+public:
+	uint8                                         Pad_2D0[0x50];                                     // 0x02D0(0x0050)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxUIUMGTickWidgetSettings            TickSettings;                                      // 0x0320(0x0003)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_323[0x5];                                      // 0x0323(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGVerticalBox")
+		STATIC_CLASS_IMPL("GbxUIUMGUserWidget")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGVerticalBox")
+		STATIC_NAME_IMPL(L"GbxUIUMGUserWidget")
 	}
-	static class UGbxUIUMGVerticalBox* GetDefaultObj()
+	static class UGbxUIUMGUserWidget* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGVerticalBox>();
+		return GetDefaultObjImpl<UGbxUIUMGUserWidget>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGVerticalBox;
+DUMPER7_ASSERTS_UGbxUIUMGUserWidget;
 
 // Class GbxUIUMG.GbxUIUMGVideoPlayer
 // 0x0000 (0x02B0 - 0x02B0)
@@ -3404,6 +3519,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxUIUMGVisualAttachment;
+
+// Class GbxUIUMG.GbxUIUMGWidgetCarousel
+// 0x0000 (0x01C8 - 0x01C8)
+class UGbxUIUMGWidgetCarousel final : public UCommonWidgetCarousel
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxUIUMGWidgetCarousel")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxUIUMGWidgetCarousel")
+	}
+	static class UGbxUIUMGWidgetCarousel* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxUIUMGWidgetCarousel>();
+	}
+};
+DUMPER7_ASSERTS_UGbxUIUMGWidgetCarousel;
 
 // Class GbxUIUMG.GbxUIUMGWidgetCarouselNavBar
 // 0x0000 (0x01B0 - 0x01B0)
@@ -3607,32 +3742,6 @@ public:
 };
 DUMPER7_ASSERTS_UGbxUIUMGWrapBox;
 
-// Class GbxUIUMG.MovieSceneGbxUIColorSelectSection
-// 0x0440 (0x0538 - 0x00F8)
-class UMovieSceneGbxUIColorSelectSection final : public UMovieSceneSection
-{
-public:
-	struct FMovieSceneFloatChannel                RedChannel;                                        // 0x00F8(0x0110)(NativeAccessSpecifierPublic)
-	struct FMovieSceneFloatChannel                GreenChannel;                                      // 0x0208(0x0110)(NativeAccessSpecifierPublic)
-	struct FMovieSceneFloatChannel                BlueChannel;                                       // 0x0318(0x0110)(NativeAccessSpecifierPublic)
-	struct FMovieSceneFloatChannel                AlphaChannel;                                      // 0x0428(0x0110)(NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MovieSceneGbxUIColorSelectSection")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MovieSceneGbxUIColorSelectSection")
-	}
-	static class UMovieSceneGbxUIColorSelectSection* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMovieSceneGbxUIColorSelectSection>();
-	}
-};
-DUMPER7_ASSERTS_UMovieSceneGbxUIColorSelectSection;
-
 // Class GbxUIUMG.MovieSceneGbxUIColorSelectTrack
 // 0x0008 (0x0130 - 0x0128)
 class UMovieSceneGbxUIColorSelectTrack final : public UMovieScenePropertyTrack
@@ -3656,25 +3765,45 @@ public:
 };
 DUMPER7_ASSERTS_UMovieSceneGbxUIColorSelectTrack;
 
-// Class GbxUIUMG.NexusConfigStoreUIDataDefs
+// Class GbxUIUMG.NexusConfigStoreUIMarkupImage
 // 0x0000 (0x0390 - 0x0390)
-class UNexusConfigStoreUIDataDefs final : public UNexusConfigStoreBasic
+class UNexusConfigStoreUIMarkupImage final : public UNexusConfigStoreBasic
 {
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("NexusConfigStoreUIDataDefs")
+		STATIC_CLASS_IMPL("NexusConfigStoreUIMarkupImage")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"NexusConfigStoreUIDataDefs")
+		STATIC_NAME_IMPL(L"NexusConfigStoreUIMarkupImage")
 	}
-	static class UNexusConfigStoreUIDataDefs* GetDefaultObj()
+	static class UNexusConfigStoreUIMarkupImage* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UNexusConfigStoreUIDataDefs>();
+		return GetDefaultObjImpl<UNexusConfigStoreUIMarkupImage>();
 	}
 };
-DUMPER7_ASSERTS_UNexusConfigStoreUIDataDefs;
+DUMPER7_ASSERTS_UNexusConfigStoreUIMarkupImage;
+
+// Class GbxUIUMG.NexusConfigStoreUIMarkupTextStyles
+// 0x0000 (0x0390 - 0x0390)
+class UNexusConfigStoreUIMarkupTextStyles final : public UNexusConfigStoreBasic
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NexusConfigStoreUIMarkupTextStyles")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NexusConfigStoreUIMarkupTextStyles")
+	}
+	static class UNexusConfigStoreUIMarkupTextStyles* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UNexusConfigStoreUIMarkupTextStyles>();
+	}
+};
+DUMPER7_ASSERTS_UNexusConfigStoreUIMarkupTextStyles;
 
 // Class GbxUIUMG.NexusConfigStoreUITextStyles
 // 0x0000 (0x0390 - 0x0390)
@@ -3698,26 +3827,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UNexusConfigStoreUITextStyles;
-
-// Class GbxUIUMG.NexusConfigStoreUIUMGWidgetDefs
-// 0x0000 (0x0390 - 0x0390)
-class UNexusConfigStoreUIUMGWidgetDefs final : public UNexusConfigStoreBasic
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("NexusConfigStoreUIUMGWidgetDefs")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"NexusConfigStoreUIUMGWidgetDefs")
-	}
-	static class UNexusConfigStoreUIUMGWidgetDefs* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UNexusConfigStoreUIUMGWidgetDefs>();
-	}
-};
-DUMPER7_ASSERTS_UNexusConfigStoreUIUMGWidgetDefs;
 
 // Class GbxUIUMG.PrimaryGameLayout
 // 0x0068 (0x0360 - 0x02F8)
@@ -3746,86 +3855,123 @@ public:
 };
 DUMPER7_ASSERTS_UPrimaryGameLayout;
 
-// Class GbxUIUMG.UIExtensionSubsystem
-// 0x00A0 (0x00D0 - 0x0030)
-class UUIExtensionSubsystem final : public UWorldSubsystem
-{
-public:
-	uint8                                         Pad_30[0xA0];                                      // 0x0030(0x00A0)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	struct FUIExtensionHandle K2_RegisterExtensionAsData(const struct FGameplayTag& ExtensionPointTag, class UObject* data, int32 priority);
-	struct FUIExtensionHandle K2_RegisterExtensionAsDataForContext(const struct FGameplayTag& ExtensionPointTag, class UObject* ContextObject, class UObject* data, int32 priority);
-	struct FUIExtensionHandle K2_RegisterExtensionAsWidget(const struct FGameplayTag& ExtensionPointTag, TSubclassOf<class UUserWidget> WidgetClass, int32 priority);
-	struct FUIExtensionHandle K2_RegisterExtensionAsWidgetForContext(const struct FGameplayTag& ExtensionPointTag, TSubclassOf<class UUserWidget> WidgetClass, class UObject* ContextObject, int32 priority);
-	struct FUIExtensionPointHandle K2_RegisterExtensionPoint(const struct FGameplayTag& ExtensionPointTag, EUIExtensionPointMatch ExtensionPointTagMatchType, const TArray<class UClass*>& AllowedDataClasses, TDelegate<void(EUIExtensionAction Action, const struct FUIExtensionRequest& ExtensionRequest)> ExtensionCallback);
-	void UnregisterExtension(const struct FUIExtensionHandle& ExtensionHandle);
-	void UnregisterExtensionPoint(const struct FUIExtensionPointHandle& ExtensionPointHandle);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UIExtensionSubsystem")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UIExtensionSubsystem")
-	}
-	static class UUIExtensionSubsystem* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUIExtensionSubsystem>();
-	}
-};
-DUMPER7_ASSERTS_UUIExtensionSubsystem;
-
-// Class GbxUIUMG.UIExtensionPointHandleFunctions
+// Class GbxUIUMG.UIExtensionHandleFunctions
 // 0x0000 (0x0028 - 0x0028)
-class UUIExtensionPointHandleFunctions final : public UBlueprintFunctionLibrary
+class UUIExtensionHandleFunctions final : public UBlueprintFunctionLibrary
 {
 public:
-	static bool IsValid(struct FUIExtensionPointHandle& Handle);
-	static void Unregister(struct FUIExtensionPointHandle& Handle);
+	static bool IsValid(struct FUIExtensionHandle& Handle);
+	static void Unregister(struct FUIExtensionHandle& Handle);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UIExtensionPointHandleFunctions")
+		STATIC_CLASS_IMPL("UIExtensionHandleFunctions")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UIExtensionPointHandleFunctions")
+		STATIC_NAME_IMPL(L"UIExtensionHandleFunctions")
 	}
-	static class UUIExtensionPointHandleFunctions* GetDefaultObj()
+	static class UUIExtensionHandleFunctions* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UUIExtensionPointHandleFunctions>();
+		return GetDefaultObjImpl<UUIExtensionHandleFunctions>();
 	}
 };
-DUMPER7_ASSERTS_UUIExtensionPointHandleFunctions;
+DUMPER7_ASSERTS_UUIExtensionHandleFunctions;
 
-// Class GbxUIUMG.GbxUIUMGIndicatorLayer
-// 0x00C8 (0x0230 - 0x0168)
-class UGbxUIUMGIndicatorLayer final : public UWidget
+// Class GbxUIUMG.GbxUIUMGIndicatorDescriptor
+// 0x0110 (0x0138 - 0x0028)
+class UGbxUIUMGIndicatorDescriptor final : public UObject
 {
 public:
-	uint8                                         Pad_168[0x8];                                      // 0x0168(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSlateBrush                            ArrowBrush;                                        // 0x0170(0x00B0)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
-	uint8                                         Pad_220[0x10];                                     // 0x0220(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bVisible;                                          // 0x0030(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bClampToScreen;                                    // 0x0031(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bShowClampToScreenArrow;                           // 0x0032(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bAutoRemoveWhenIndicatorComponentIsNull;           // 0x0033(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bIsInRangeVisible;                                 // 0x0034(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	EIndicatorCanvasProjectionMode                ProjectionMode;                                    // 0x0035(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	EHorizontalAlignment                          HAlignment;                                        // 0x0036(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	EVerticalAlignment                            VAlignment;                                        // 0x0037(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	int32                                         priority;                                          // 0x0038(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector                                BoundingBoxAnchor;                                 // 0x0040(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FVector2D                              ScreenSpaceOffset;                                 // 0x0058(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FVector                                WorldPositionOffset;                               // 0x0068(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FVector                                position;                                          // 0x0080(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         DistanceFromOwningPlayer;                          // 0x0098(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         MinVisibilityRange;                                // 0x009C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         MaxVisibilityRange;                                // 0x00A0(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         DistanceRatio;                                     // 0x00A4(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UObject*                                DataObject;                                        // 0x00A8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class USceneComponent*                        Component;                                         // 0x00B0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class FName                                   ComponentSocketName;                               // 0x00B8(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSoftClassPtr<class UClass>                   IndicatorWidgetClass;                              // 0x00C0(0x0028)(UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSoftObjectPtr<class ULocalPlayer>            LocalPlayer;                                       // 0x00E8(0x0028)(UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_110[0x28];                                     // 0x0110(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetAutoRemoveWhenIndicatorComponentIsNull(bool CanAutomaticallyRemove);
+	void SetBoundingBoxAnchor(const struct FVector& InBoundingBoxAnchor);
+	void SetClampToScreen(bool bValue);
+	void SetComponentSocketName(class FName SocketName);
+	void SetDataObject(class UObject* InDataObject);
+	void SetDesiredVisibility(bool InVisible);
+	void SetDistanceFromOwningPlayer(float InDistanceFromOwningPlayer);
+	void SetDistanceRatio(float InDistanceRatio);
+	void SetHAlign(EHorizontalAlignment InHAlignment);
+	void SetIndicatorClass(TSoftClassPtr<class UClass> InIndicatorWidgetClass);
+	void SetIsInRangeVisible(bool bInRangeVisible);
+	void SetLocalPlayer(class ULocalPlayer* InLocalPlayer);
+	void SetMaxVisibilityRange(float InMaxVisibilityRange);
+	void SetMinVisibilityRange(float InMinVisibilityRange);
+	void SetPosition(const struct FVector& InPosition);
+	void SetPriority(int32 InPriority);
+	void SetProjectionMode(EIndicatorCanvasProjectionMode InProjectionMode);
+	void SetSceneComponent(class USceneComponent* InComponent);
+	void SetScreenSpaceOffset(const struct FVector2D& Offset);
+	void SetShowClampToScreenArrow(bool bValue);
+	void SetVAlign(EVerticalAlignment InVAlignment);
+	void SetWorldPositionOffset(const struct FVector& Offset);
+
+	bool GetAutoRemoveWhenIndicatorComponentIsNull() const;
+	struct FVector GetBoundingBoxAnchor() const;
+	bool GetClampToScreen() const;
+	class FName GetComponentSocketName() const;
+	class UObject* GetDataObject() const;
+	float GetDistanceFromOwningPlayer() const;
+	float GetDistanceRatio() const;
+	EHorizontalAlignment GetHAlign() const;
+	TSoftClassPtr<class UClass> GetIndicatorClass() const;
+	bool GetIsInRangeVisible() const;
+	bool GetIsVisible() const;
+	class ULocalPlayer* GetLocalPlayer() const;
+	float GetMaxVisibilityRange() const;
+	float GetMinVisibilityRange() const;
+	struct FVector GetPosition() const;
+	int32 GetPriority() const;
+	EIndicatorCanvasProjectionMode GetProjectionMode() const;
+	class USceneComponent* GetSceneComponent() const;
+	struct FVector2D GetScreenSpaceOffset() const;
+	bool GetShowClampToScreenArrow() const;
+	EVerticalAlignment GetVAlign() const;
+	struct FVector GetWorldPositionOffset() const;
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxUIUMGIndicatorLayer")
+		STATIC_CLASS_IMPL("GbxUIUMGIndicatorDescriptor")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxUIUMGIndicatorLayer")
+		STATIC_NAME_IMPL(L"GbxUIUMGIndicatorDescriptor")
 	}
-	static class UGbxUIUMGIndicatorLayer* GetDefaultObj()
+	static class UGbxUIUMGIndicatorDescriptor* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxUIUMGIndicatorLayer>();
+		return GetDefaultObjImpl<UGbxUIUMGIndicatorDescriptor>();
 	}
 };
-DUMPER7_ASSERTS_UGbxUIUMGIndicatorLayer;
+DUMPER7_ASSERTS_UGbxUIUMGIndicatorDescriptor;
 
 }
 

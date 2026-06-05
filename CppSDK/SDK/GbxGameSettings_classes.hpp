@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "CoreUObject_classes.hpp"
 #include "GbxGameSettings_structs.hpp"
-#include "GameSettings_classes.hpp"
 #include "Engine_classes.hpp"
+#include "GameSettings_classes.hpp"
+#include "CoreUObject_classes.hpp"
 
 
 namespace SDK

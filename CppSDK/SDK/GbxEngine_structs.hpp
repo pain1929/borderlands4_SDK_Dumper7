@@ -312,15 +312,26 @@ struct FAttributeValueResolver : public FGbxHasStructType
 };
 DUMPER7_ASSERTS_FAttributeValueResolver;
 
-// ScriptStruct GbxEngine.GbxActorStateMachineKey
-// 0x000C (0x000C - 0x0000)
-struct FGbxActorStateMachineKey final
+// ScriptStruct GbxEngine.SlotWeightValueResolver
+// 0x0008 (0x0010 - 0x0008)
+struct FSlotWeightValueResolver final : public FAttributeValueResolver
 {
 public:
-	class FName                                   Name;                                              // 0x0000(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Index;                                             // 0x0008(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   SlotName;                                          // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 };
-DUMPER7_ASSERTS_FGbxActorStateMachineKey;
+DUMPER7_ASSERTS_FSlotWeightValueResolver;
+
+// ScriptStruct GbxEngine.GbxAnimSetValue
+// 0x0038 (0x0038 - 0x0000)
+struct FGbxAnimSetValue final
+{
+public:
+	TSoftObjectPtr<class UAnimationAsset>         Asset;                                             // 0x0000(0x0028)(Edit, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUseHardRef;                                       // 0x0028(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UAnimationAsset*                        HardRef;                                           // 0x0030(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxAnimSetValue;
 
 // ScriptStruct GbxEngine.GbxActorStateMachineStateKey
 // 0x000C (0x000C - 0x0000)
@@ -332,52 +343,34 @@ public:
 };
 DUMPER7_ASSERTS_FGbxActorStateMachineStateKey;
 
-// ScriptStruct GbxEngine.GbxAttributeEvaluator
-// 0x0038 (0x0038 - 0x0000)
-struct FGbxAttributeEvaluator final
+// ScriptStruct GbxEngine.NumericRange
+// 0x0008 (0x0008 - 0x0000)
+struct FNumericRange final
 {
 public:
-	EGbxAttributeEvaluatorType                    type;                                              // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxInlineStruct                       InlineStruct;                                      // 0x0008(0x0018)(Edit, NativeAccessSpecifierPrivate)
-	FGameDataHandleProperty_                      ExternalAttribute;                                 // 0x0020(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         Value;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Variance;                                          // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FGbxAttributeEvaluator;
+DUMPER7_ASSERTS_FNumericRange;
 
-// ScriptStruct GbxEngine.GbxActorStateMachineAspectSettings
-// 0x0058 (0x0060 - 0x0008)
-struct FGbxActorStateMachineAspectSettings : public FGbxHasStructType
+// ScriptStruct GbxEngine.GbxAnimLoader
+// 0x0078 (0x0078 - 0x0000)
+struct alignas(0x08) FGbxAnimLoader final
 {
 public:
-	struct FGbxActorStateMachineStateKey          State;                                             // 0x0008(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGbxActorStateMachineStateKey          FromState;                                         // 0x0014(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUseFromState;                                     // 0x0020(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxAttributeEvaluator                 Condition;                                         // 0x0028(0x0038)(Edit, NativeAccessSpecifierPublic)
+	uint8                                         Pad_0[0x78];                                       // 0x0000(0x0078)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxActorStateMachineAspectSettings;
+DUMPER7_ASSERTS_FGbxAnimLoader;
 
-// ScriptStruct GbxEngine.GbxActorStateMachineAspectSettings_SetState
-// 0x0018 (0x0078 - 0x0060)
-struct FGbxActorStateMachineAspectSettings_SetState final : public FGbxActorStateMachineAspectSettings
+// ScriptStruct GbxEngine.GbxActorStateMachineKey
+// 0x000C (0x000C - 0x0000)
+struct FGbxActorStateMachineKey final
 {
 public:
-	struct FGbxActorStateMachineKey               StateMachineToSet;                                 // 0x0060(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGbxActorStateMachineStateKey          StateToSet;                                        // 0x006C(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   Name;                                              // 0x0000(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Index;                                             // 0x0008(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, Transient, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FGbxActorStateMachineAspectSettings_SetState;
-
-// ScriptStruct GbxEngine.GbxBindingEditorData
-// 0x0018 (0x0018 - 0x0000)
-struct FGbxBindingEditorData final
-{
-public:
-	bool                                          bAdvanced;                                         // 0x0000(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bAutoExpand;                                       // 0x0001(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2[0x6];                                        // 0x0002(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 ToolTip;                                           // 0x0008(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxBindingEditorData;
+DUMPER7_ASSERTS_FGbxActorStateMachineKey;
 
 // ScriptStruct GbxEngine.GbxParam
 // 0x0038 (0x0038 - 0x0000)
@@ -389,71 +382,57 @@ public:
 DUMPER7_ASSERTS_FGbxParam;
 
 // ScriptStruct GbxEngine.GbxBindingList
-// 0x01D0 (0x01D0 - 0x0000)
+// 0x0268 (0x0268 - 0x0000)
 struct FGbxBindingList final
 {
 public:
 	TMap<class FName, struct FGbxParam>           params;                                            // 0x0000(0x0050)(Edit, EditFixedSize, NativeAccessSpecifierPublic)
 	TMap<class FName, struct FGbxParam>           Defaults;                                          // 0x0050(0x0050)(NativeAccessSpecifierPublic)
-	uint8                                         Pad_A0[0x130];                                     // 0x00A0(0x0130)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_A0[0x1C8];                                     // 0x00A0(0x01C8)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxBindingList;
 
-// ScriptStruct GbxEngine.GbxAnimLoader
-// 0x0078 (0x0078 - 0x0000)
-struct alignas(0x08) FGbxAnimLoader final
+// ScriptStruct GbxEngine.GbxAnimNode_Insertion
+// 0x0028 (0x0040 - 0x0018)
+struct FGbxAnimNode_Insertion final : public FAnimNode_Base
 {
 public:
-	uint8                                         Pad_0[0x78];                                       // 0x0000(0x0078)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGameplayTag                           label;                                             // 0x0018(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FComponentSpacePoseLink                ComponentPose;                                     // 0x0020(0x0010)(Edit, BlueprintVisible, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_30[0x10];                                      // 0x0030(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxAnimLoader;
+DUMPER7_ASSERTS_FGbxAnimNode_Insertion;
 
-// ScriptStruct GbxEngine.NumericRange
-// 0x0008 (0x0008 - 0x0000)
-struct FNumericRange final
+// ScriptStruct GbxEngine.GbxActorStateMachineDefault
+// 0x0018 (0x0018 - 0x0000)
+struct FGbxActorStateMachineDefault final
 {
 public:
-	float                                         Value;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Variance;                                          // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxActorStateMachineKey               StateMachine;                                      // 0x0000(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxActorStateMachineStateKey          DefaultState;                                      // 0x000C(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FNumericRange;
+DUMPER7_ASSERTS_FGbxActorStateMachineDefault;
 
-// ScriptStruct GbxEngine.GbxEasingFunc
-// 0x000C (0x000C - 0x0000)
-struct FGbxEasingFunc final
+// ScriptStruct GbxEngine.GbxActorStateDefaults
+// 0x0010 (0x0010 - 0x0000)
+struct FGbxActorStateDefaults final
 {
 public:
-	EEasingFunc                                   func;                                              // 0x0000(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         BlendExp;                                          // 0x0004(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         steps;                                             // 0x0008(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<struct FGbxActorStateMachineDefault>   StateMachines;                                     // 0x0000(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FGbxEasingFunc;
+DUMPER7_ASSERTS_FGbxActorStateDefaults;
 
-// ScriptStruct GbxEngine.DataTableValueHandle
-// 0x0028 (0x0028 - 0x0000)
-struct alignas(0x08) FDataTableValueHandle final
+// ScriptStruct GbxEngine.GbxActorState
+// 0x0070 (0x0070 - 0x0000)
+struct FGbxActorState final
 {
 public:
-	FGbxDefPtrProperty_                           DataTable;                                         // 0x0000(0x0018)(Edit, BlueprintVisible, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class FName                                   RowName;                                           // 0x0018(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class FName                                   ColumnName;                                        // 0x0020(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxActorStateDefaults                 StateMachineDefaults;                              // 0x0020(0x0010)(Edit, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(const struct FGbxActorStateMachineKey& StateMachine, const struct FGbxActorStateMachineStateKey& NewState, const struct FGbxActorStateMachineStateKey& PreviousState)> ChangedEventBP; // 0x0030(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_40[0x30];                                      // 0x0040(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FDataTableValueHandle;
-
-// ScriptStruct GbxEngine.GbxAttributeInit
-// 0x0050 (0x0050 - 0x0000)
-struct FGbxAttributeInit final
-{
-public:
-	float                                         constant;                                          // 0x0000(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FDataTableValueHandle                  DataTableValue;                                    // 0x0008(0x0028)(Edit, BlueprintVisible, NoDestructor, NativeAccessSpecifierPublic)
-	FGameDataHandleProperty_                      attribute;                                         // 0x0030(0x0018)(Edit, BlueprintVisible, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         PostScale;                                         // 0x0048(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4C[0x4];                                       // 0x004C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxAttributeInit;
+DUMPER7_ASSERTS_FGbxActorState;
 
 // ScriptStruct GbxEngine.GbxBlackboardEntryRef
 // 0x000C (0x000C - 0x0000)
@@ -464,43 +443,6 @@ public:
 	uint8                                         Pad_8[0x4];                                        // 0x0008(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxBlackboardEntryRef;
-
-// ScriptStruct GbxEngine.GbxRelativeRotation
-// 0x0030 (0x0030 - 0x0000)
-struct FGbxRelativeRotation final
-{
-public:
-	EGbxRelativeRotationType                      type;                                              // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGbxRelativeRotationModifier                  Modifier;                                          // 0x0001(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2[0x6];                                        // 0x0002(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FRotator                               Offset;                                            // 0x0008(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-	float                                         ConeAroundDirection;                               // 0x0020(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   socket;                                            // 0x0024(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxRelativeRotation;
-
-// ScriptStruct GbxEngine.GbxBinding
-// 0x0018 (0x0018 - 0x0000)
-struct alignas(0x08) FGbxBinding
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class FName                                   BindName;                                          // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGbxBindSource                                Source;                                            // 0x0010(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxBinding;
-
-// ScriptStruct GbxEngine.GbxBinding_Rotator
-// 0x0048 (0x0060 - 0x0018)
-struct FGbxBinding_Rotator final : public FGbxBinding
-{
-public:
-	struct FRotator                               constant;                                          // 0x0018(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-	struct FGbxRelativeRotation                   relative;                                          // 0x0030(0x0030)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxBinding_Rotator;
 
 // ScriptStruct GbxEngine.GbxConditionValueResolver
 // 0x0008 (0x0010 - 0x0008)
@@ -523,43 +465,20 @@ public:
 };
 DUMPER7_ASSERTS_FGbxBlackboard;
 
-// ScriptStruct GbxEngine.AttributeContextResolver
-// 0x0000 (0x0008 - 0x0008)
-struct FAttributeContextResolver : public FGbxHasStructType
-{
-};
-DUMPER7_ASSERTS_FAttributeContextResolver;
-
-// ScriptStruct GbxEngine.GameStateContextResolver
-// 0x0000 (0x0008 - 0x0008)
-struct FGameStateContextResolver final : public FAttributeContextResolver
-{
-};
-DUMPER7_ASSERTS_FGameStateContextResolver;
-
-// ScriptStruct GbxEngine.GbxAnimAssetRef
-// 0x0018 (0x0018 - 0x0000)
-struct FGbxAnimAssetRef
+// ScriptStruct GbxEngine.GbxRelativeRotation
+// 0x0030 (0x0030 - 0x0000)
+struct FGbxRelativeRotation final
 {
 public:
-	struct FGameplayTag                           AnimSetKey;                                        // 0x0000(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UAnimationAsset*                        Asset;                                             // 0x0008(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGbxAnimAssetRefType                          type;                                              // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	EGbxRelativeRotationType                      type;                                              // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGbxRelativeRotationModifier                  Modifier;                                          // 0x0001(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2[0x6];                                        // 0x0002(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FRotator                               Offset;                                            // 0x0008(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	float                                         ConeAroundDirection;                               // 0x0020(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   socket;                                            // 0x0024(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxAnimAssetRef;
-
-// ScriptStruct GbxEngine.DefSelectorBaseDef
-// 0x0010 (0x0028 - 0x0018)
-struct FDefSelectorBaseDef : public FGbxDef
-{
-public:
-	uint8                                         Pad_18[0x4];                                       // 0x0018(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class FName                                   DefaultState;                                      // 0x001C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bFallbackToSelf;                                   // 0x0024(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_25[0x3];                                       // 0x0025(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FDefSelectorBaseDef;
+DUMPER7_ASSERTS_FGbxRelativeRotation;
 
 // ScriptStruct GbxEngine.GbxBlackboardExtensionSet
 // 0x0004 (0x0004 - 0x0000)
@@ -594,24 +513,29 @@ public:
 };
 DUMPER7_ASSERTS_FGbxBlackboardDefaults;
 
-// ScriptStruct GbxEngine.GbxActorStateValueResolver
-// 0x0018 (0x0028 - 0x0010)
-struct FGbxActorStateValueResolver final : public FGbxConditionValueResolver
+// ScriptStruct GbxEngine.GbxAnimationPerformanceFeatureData
+// 0x0020 (0x0020 - 0x0000)
+struct FGbxAnimationPerformanceFeatureData final
 {
 public:
-	struct FGbxActorStateMachineKey               StateMachine;                                      // 0x0010(0x000C)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FGbxActorStateMachineStateKey          State;                                             // 0x001C(0x000C)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<TSoftObjectPtr<class UScriptStruct>>   NodeTypes;                                         // 0x0000(0x0010)(Edit, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic)
+	EGbxAnimationPerformanceFilterType            FilterType;                                        // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         DisabledScreenSizeSquared;                         // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Hysteresis;                                        // 0x0018(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         LODThreshold;                                      // 0x001C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FGbxActorStateValueResolver;
+DUMPER7_ASSERTS_FGbxAnimationPerformanceFeatureData;
 
-// ScriptStruct GbxEngine.GbxAnimSetProxyState
-// 0x0060 (0x0060 - 0x0000)
-struct alignas(0x08) FGbxAnimSetProxyState final
+// ScriptStruct GbxEngine.GbxAnimationPerformanceGlobals
+// 0x0018 (0x0038 - 0x0020)
+struct FGbxAnimationPerformanceGlobals final : public FGbxGlobalDef
 {
 public:
-	uint8                                         Pad_0[0x60];                                       // 0x0000(0x0060)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	TArray<struct FGbxAnimationPerformanceFeatureData> FeatureSettings;                              // 0x0020(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	uint32                                        TickBudget;                                        // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         RelevancyDistance;                                 // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FGbxAnimSetProxyState;
+DUMPER7_ASSERTS_FGbxAnimationPerformanceGlobals;
 
 // ScriptStruct GbxEngine.GbxGraphState
 // 0x0128 (0x0130 - 0x0008)
@@ -622,13 +546,6 @@ public:
 };
 DUMPER7_ASSERTS_FGbxGraphState;
 
-// ScriptStruct GbxEngine.GbxAnimSetPickerExBase
-// 0x0000 (0x0008 - 0x0008)
-struct FGbxAnimSetPickerExBase : public FGbxHasStructType
-{
-};
-DUMPER7_ASSERTS_FGbxAnimSetPickerExBase;
-
 // ScriptStruct GbxEngine.GbxGraphParamOverrides
 // 0x0080 (0x0080 - 0x0000)
 struct FGbxGraphParamOverrides final
@@ -638,6 +555,86 @@ public:
 	uint8                                         Pad_50[0x30];                                      // 0x0050(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxGraphParamOverrides;
+
+// ScriptStruct GbxEngine.GbxAnimSetProxyState
+// 0x0060 (0x0060 - 0x0000)
+struct alignas(0x08) FGbxAnimSetProxyState final
+{
+public:
+	uint8                                         Pad_0[0x60];                                       // 0x0000(0x0060)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxAnimSetProxyState;
+
+// ScriptStruct GbxEngine.GbxCompactPose
+// 0x0020 (0x0020 - 0x0000)
+struct FGbxCompactPose final
+{
+public:
+	int32                                         NumBones;                                          // 0x0000(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<double>                                Values;                                            // 0x0008(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
+	EGbxPoseOptions                               options;                                           // 0x0018(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxCompactPose;
+
+// ScriptStruct GbxEngine.GbxPoseMatchAnimData
+// 0x0020 (0x0020 - 0x0000)
+struct FGbxPoseMatchAnimData final
+{
+public:
+	class UAnimSequence*                          Anim;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         options;                                           // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FGbxCompactPose>                CachedPoses;                                       // 0x0010(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxPoseMatchAnimData;
+
+// ScriptStruct GbxEngine.GbxAnimFrame
+// 0x0010 (0x0010 - 0x0000)
+struct FGbxAnimFrame
+{
+public:
+	class UAnimSequence*                          Anim;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	int32                                         FrameIdx;                                          // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxAnimFrame;
+
+// ScriptStruct GbxEngine.GbxAnimFrameError
+// 0x0008 (0x0018 - 0x0010)
+struct FGbxAnimFrameError final : public FGbxAnimFrame
+{
+public:
+	float                                         Error;                                             // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxAnimFrameError;
+
+// ScriptStruct GbxEngine.GbxPoseMatchData
+// 0x0208 (0x0208 - 0x0000)
+struct FGbxPoseMatchData final
+{
+public:
+	uint8                                         Pad_0[0x190];                                      // 0x0000(0x0190)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FBoneReference>                 MatchBones;                                        // 0x0190(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	TArray<struct FGbxPoseMatchAnimData>          MatchAnims;                                        // 0x01A0(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	class USkeleton*                              Skeleton;                                          // 0x01B0(0x0008)(Edit, ZeroConstructor, EditConst, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TMap<struct FGbxAnimFrame, struct FGbxAnimFrameError> PoseMap;                                   // 0x01B8(0x0050)(Edit, EditConst, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FGbxPoseMatchData;
+
+// ScriptStruct GbxEngine.DefSelectorBaseDef
+// 0x0010 (0x0028 - 0x0018)
+struct FDefSelectorBaseDef : public FGbxDef
+{
+public:
+	uint8                                         Pad_18[0x4];                                       // 0x0018(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class FName                                   DefaultState;                                      // 0x001C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bFallbackToSelf;                                   // 0x0024(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_25[0x3];                                       // 0x0025(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FDefSelectorBaseDef;
 
 // ScriptStruct GbxEngine.GbxActorStateSchemaSource
 // 0x0050 (0x0050 - 0x0000)
@@ -676,14 +673,21 @@ public:
 };
 DUMPER7_ASSERTS_FGbxActorStateSchema;
 
-// ScriptStruct GbxEngine.GbxDef_GbxDefPtrEngineTest_InvalidStruct
+// ScriptStruct GbxEngine.GbxAnimSetPreview
 // 0x0001 (0x0001 - 0x0000)
-struct FGbxDef_GbxDefPtrEngineTest_InvalidStruct
+struct FGbxAnimSetPreview final
 {
 public:
 	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxDef_GbxDefPtrEngineTest_InvalidStruct;
+DUMPER7_ASSERTS_FGbxAnimSetPreview;
+
+// ScriptStruct GbxEngine.AttributeContextResolver
+// 0x0000 (0x0008 - 0x0008)
+struct FAttributeContextResolver : public FGbxHasStructType
+{
+};
+DUMPER7_ASSERTS_FAttributeContextResolver;
 
 // ScriptStruct GbxEngine.AnimInstanceContextResolver
 // 0x0000 (0x0008 - 0x0008)
@@ -692,39 +696,51 @@ struct FAnimInstanceContextResolver : public FAttributeContextResolver
 };
 DUMPER7_ASSERTS_FAnimInstanceContextResolver;
 
-// ScriptStruct GbxEngine.CharacterAnimInstanceContextResolver
-// 0x0000 (0x0008 - 0x0008)
-struct FCharacterAnimInstanceContextResolver final : public FAnimInstanceContextResolver
-{
-};
-DUMPER7_ASSERTS_FCharacterAnimInstanceContextResolver;
-
-// ScriptStruct GbxEngine.GbxActorStateMachineAspect
-// 0x0048 (0x0050 - 0x0008)
-struct FGbxActorStateMachineAspect : public FGbxHasStructType
+// ScriptStruct GbxEngine.GbxAttributeEvaluator
+// 0x0038 (0x0038 - 0x0000)
+struct FGbxAttributeEvaluator final
 {
 public:
-	uint8                                         Pad_8[0x48];                                       // 0x0008(0x0048)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxActorStateMachineAspect;
-
-// ScriptStruct GbxEngine.GbxActorStateMachineAspect_SetState
-// 0x0000 (0x0050 - 0x0050)
-struct FGbxActorStateMachineAspect_SetState final : public FGbxActorStateMachineAspect
-{
-};
-DUMPER7_ASSERTS_FGbxActorStateMachineAspect_SetState;
-
-// ScriptStruct GbxEngine.GbxAnimSetPair
-// 0x0010 (0x0010 - 0x0000)
-struct FGbxAnimSetPair final
-{
-public:
-	bool                                          bActive;                                           // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGbxAttributeEvaluatorType                    type;                                              // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UGbxAnimSet*                            AnimSet;                                           // 0x0008(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxInlineStruct                       InlineStruct;                                      // 0x0008(0x0018)(Edit, NativeAccessSpecifierPrivate)
+	FGameDataHandleProperty_                      ExternalAttribute;                                 // 0x0020(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 };
-DUMPER7_ASSERTS_FGbxAnimSetPair;
+DUMPER7_ASSERTS_FGbxAttributeEvaluator;
+
+// ScriptStruct GbxEngine.GbxActorStateMachineAspectSettings
+// 0x0058 (0x0060 - 0x0008)
+struct FGbxActorStateMachineAspectSettings : public FGbxHasStructType
+{
+public:
+	struct FGbxActorStateMachineStateKey          State;                                             // 0x0008(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxActorStateMachineStateKey          FromState;                                         // 0x0014(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUseFromState;                                     // 0x0020(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxAttributeEvaluator                 Condition;                                         // 0x0028(0x0038)(Edit, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxActorStateMachineAspectSettings;
+
+// ScriptStruct GbxEngine.InstigatorContextResolver
+// 0x0000 (0x0008 - 0x0008)
+struct FInstigatorContextResolver final : public FAttributeContextResolver
+{
+};
+DUMPER7_ASSERTS_FInstigatorContextResolver;
+
+// ScriptStruct GbxEngine.AttributeDefinedValueRow
+// 0x0000 (0x0008 - 0x0008)
+struct FAttributeDefinedValueRow : public FTableRowBase
+{
+};
+DUMPER7_ASSERTS_FAttributeDefinedValueRow;
+
+// ScriptStruct GbxEngine.GbxBaseMapAutoSaveData
+// 0x0000 (0x0008 - 0x0008)
+struct FGbxBaseMapAutoSaveData : public FGbxHasStructType
+{
+};
+DUMPER7_ASSERTS_FGbxBaseMapAutoSaveData;
 
 // ScriptStruct GbxEngine.GbxAnimPoseRef
 // 0x0010 (0x0010 - 0x0000)
@@ -737,52 +753,39 @@ public:
 };
 DUMPER7_ASSERTS_FGbxAnimPoseRef;
 
-// ScriptStruct GbxEngine.GbxActorStateMachineDefault
-// 0x0018 (0x0018 - 0x0000)
-struct FGbxActorStateMachineDefault final
+// ScriptStruct GbxEngine.GbxManagerTickFunction
+// 0x0010 (0x0038 - 0x0028)
+struct FGbxManagerTickFunction final : public FTickFunction
 {
 public:
-	struct FGbxActorStateMachineKey               StateMachine;                                      // 0x0000(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGbxActorStateMachineStateKey          DefaultState;                                      // 0x000C(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxActorStateMachineDefault;
+DUMPER7_ASSERTS_FGbxManagerTickFunction;
 
-// ScriptStruct GbxEngine.GbxActorStateDefaults
-// 0x0010 (0x0010 - 0x0000)
-struct FGbxActorStateDefaults final
+// ScriptStruct GbxEngine.DataTableValueHandle
+// 0x0028 (0x0028 - 0x0000)
+struct alignas(0x08) FDataTableValueHandle final
 {
 public:
-	TArray<struct FGbxActorStateMachineDefault>   StateMachines;                                     // 0x0000(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	FGbxDefPtrProperty_                           DataTable;                                         // 0x0000(0x0018)(Edit, BlueprintVisible, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class FName                                   RowName;                                           // 0x0018(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class FName                                   ColumnName;                                        // 0x0020(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 };
-DUMPER7_ASSERTS_FGbxActorStateDefaults;
+DUMPER7_ASSERTS_FDataTableValueHandle;
 
-// ScriptStruct GbxEngine.GbxActorState
-// 0x0070 (0x0070 - 0x0000)
-struct FGbxActorState final
+// ScriptStruct GbxEngine.GbxAttributeInit
+// 0x0050 (0x0050 - 0x0000)
+struct FGbxAttributeInit final
 {
 public:
-	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxActorStateDefaults                 StateMachineDefaults;                              // 0x0020(0x0010)(Edit, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(const struct FGbxActorStateMachineKey& StateMachine, const struct FGbxActorStateMachineStateKey& NewState, const struct FGbxActorStateMachineStateKey& PreviousState)> ChangedEventBP; // 0x0030(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_40[0x30];                                      // 0x0040(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	float                                         constant;                                          // 0x0000(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FDataTableValueHandle                  DataTableValue;                                    // 0x0008(0x0028)(Edit, BlueprintVisible, NoDestructor, NativeAccessSpecifierPublic)
+	FGameDataHandleProperty_                      attribute;                                         // 0x0030(0x0018)(Edit, BlueprintVisible, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         PostScale;                                         // 0x0048(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4C[0x4];                                       // 0x004C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxActorState;
-
-// ScriptStruct GbxEngine.ActorContextResolver
-// 0x0000 (0x0008 - 0x0008)
-struct FActorContextResolver final : public FAttributeContextResolver
-{
-};
-DUMPER7_ASSERTS_FActorContextResolver;
-
-// ScriptStruct GbxEngine.DeveloperSettingsDef
-// 0x0028 (0x0040 - 0x0018)
-struct FDeveloperSettingsDef final : public FGbxDef
-{
-public:
-	TSoftClassPtr<class UClass>                   SettingsClass;                                     // 0x0018(0x0028)(Edit, EditConst, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FDeveloperSettingsDef;
+DUMPER7_ASSERTS_FGbxAttributeInit;
 
 // ScriptStruct GbxEngine.GbxAttributeDef
 // 0x0030 (0x0048 - 0x0018)
@@ -794,21 +797,86 @@ public:
 };
 DUMPER7_ASSERTS_FGbxAttributeDef;
 
-// ScriptStruct GbxEngine.GbxActorStateMachine
-// 0x0088 (0x0088 - 0x0000)
-struct alignas(0x08) FGbxActorStateMachine final
+// ScriptStruct GbxEngine.GbxAnimAssetRef
+// 0x0018 (0x0018 - 0x0000)
+struct FGbxAnimAssetRef
 {
 public:
-	uint8                                         Pad_0[0x88];                                       // 0x0000(0x0088)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGameplayTag                           AnimSetKey;                                        // 0x0000(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UAnimationAsset*                        Asset;                                             // 0x0008(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGbxAnimAssetRefType                          type;                                              // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxActorStateMachine;
+DUMPER7_ASSERTS_FGbxAnimAssetRef;
 
-// ScriptStruct GbxEngine.GbxBlackboardOwnerContextResolver
-// 0x0000 (0x0008 - 0x0008)
-struct FGbxBlackboardOwnerContextResolver final : public FAttributeContextResolver
+// ScriptStruct GbxEngine.GbxAnimSeqRef
+// 0x0000 (0x0018 - 0x0018)
+struct FGbxAnimSeqRef final : public FGbxAnimAssetRef
 {
 };
-DUMPER7_ASSERTS_FGbxBlackboardOwnerContextResolver;
+DUMPER7_ASSERTS_FGbxAnimSeqRef;
+
+// ScriptStruct GbxEngine.GbxAnimSetPair
+// 0x0010 (0x0010 - 0x0000)
+struct FGbxAnimSetPair final
+{
+public:
+	bool                                          bActive;                                           // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UGbxAnimSet*                            AnimSet;                                           // 0x0008(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxAnimSetPair;
+
+// ScriptStruct GbxEngine.GaitScalingData
+// 0x0010 (0x0010 - 0x0000)
+struct FGaitScalingData final
+{
+public:
+	struct FBoneReference                         HipBone;                                           // 0x0000(0x0010)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGaitScalingData;
+
+// ScriptStruct GbxEngine.GbxAttributeEffect
+// 0x0070 (0x0070 - 0x0000)
+struct FGbxAttributeEffect final
+{
+public:
+	FGameDataHandleProperty_                      AttributeToModify;                                 // 0x0000(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGbxAttributeModifierType                     ModifierType;                                      // 0x0018(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxAttributeInit                      modifiervalue;                                     // 0x0020(0x0050)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxAttributeEffect;
+
+// ScriptStruct GbxEngine.ContextResolverChain
+// 0x0010 (0x0018 - 0x0008)
+struct FContextResolverChain final : public FAttributeContextResolver
+{
+public:
+	TArray<struct FGbxInlineStruct>               Chain;                                             // 0x0008(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FContextResolverChain;
+
+// ScriptStruct GbxEngine.GbxBinding
+// 0x0018 (0x0018 - 0x0000)
+struct alignas(0x08) FGbxBinding
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class FName                                   BindName;                                          // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGbxBindSource                                Source;                                            // 0x0010(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxBinding;
+
+// ScriptStruct GbxEngine.GbxBinding_NumericRange
+// 0x0008 (0x0020 - 0x0018)
+struct FGbxBinding_NumericRange final : public FGbxBinding
+{
+public:
+	struct FNumericRange                          constant;                                          // 0x0018(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxBinding_NumericRange;
 
 // ScriptStruct GbxEngine.GbxUEDataTableDef
 // 0x0088 (0x00A0 - 0x0018)
@@ -830,6 +898,38 @@ public:
 };
 DUMPER7_ASSERTS_FGbxUEDataTableRowHandle;
 
+// ScriptStruct GbxEngine.GbxEasingFunc
+// 0x000C (0x000C - 0x0000)
+struct FGbxEasingFunc final
+{
+public:
+	EEasingFunc                                   func;                                              // 0x0000(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         BlendExp;                                          // 0x0004(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         steps;                                             // 0x0008(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxEasingFunc;
+
+// ScriptStruct GbxEngine.GbxActorStateMachineSchemaRef
+// 0x0060 (0x0060 - 0x0000)
+struct FGbxActorStateMachineSchemaRef final
+{
+public:
+	struct FGbxActorStateSchemaSource             Source;                                            // 0x0000(0x0050)(NativeAccessSpecifierPublic)
+	struct FGbxActorStateMachineKey               Key;                                               // 0x0050(0x000C)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_5C[0x4];                                       // 0x005C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxActorStateMachineSchemaRef;
+
+// ScriptStruct GbxEngine.GbxFlag
+// 0x000C (0x000C - 0x0000)
+struct alignas(0x04) FGbxFlag final
+{
+public:
+	uint8                                         Pad_0[0xC];                                        // 0x0000(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxFlag;
+
 // ScriptStruct GbxEngine.GbxRelativeLocation
 // 0x0060 (0x0060 - 0x0000)
 struct FGbxRelativeLocation final
@@ -846,12 +946,14 @@ public:
 };
 DUMPER7_ASSERTS_FGbxRelativeLocation;
 
-// ScriptStruct GbxEngine.GbxAnimSeqRef
-// 0x0000 (0x0018 - 0x0018)
-struct FGbxAnimSeqRef final : public FGbxAnimAssetRef
+// ScriptStruct GbxEngine.GbxAttributeDefinedContextResolver
+// 0x0018 (0x0020 - 0x0008)
+struct FGbxAttributeDefinedContextResolver final : public FAttributeContextResolver
 {
+public:
+	FGameDataHandleProperty_                      ContextAttribute;                                  // 0x0008(0x0018)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 };
-DUMPER7_ASSERTS_FGbxAnimSeqRef;
+DUMPER7_ASSERTS_FGbxAttributeDefinedContextResolver;
 
 // ScriptStruct GbxEngine.GbxParticleParameter
 // 0x0058 (0x0058 - 0x0000)
@@ -871,72 +973,6 @@ public:
 };
 DUMPER7_ASSERTS_FGbxParticleParameter;
 
-// ScriptStruct GbxEngine.GbxAnimationPerformanceFeatureData
-// 0x0020 (0x0020 - 0x0000)
-struct FGbxAnimationPerformanceFeatureData final
-{
-public:
-	TArray<TSoftObjectPtr<class UScriptStruct>>   NodeTypes;                                         // 0x0000(0x0010)(Edit, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic)
-	EGbxAnimationPerformanceFilterType            FilterType;                                        // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         DisabledScreenSizeSquared;                         // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Hysteresis;                                        // 0x0018(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         LODThreshold;                                      // 0x001C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxAnimationPerformanceFeatureData;
-
-// ScriptStruct GbxEngine.GbxAnimationPerformanceGlobals
-// 0x0018 (0x0038 - 0x0020)
-struct FGbxAnimationPerformanceGlobals final : public FGbxGlobalDef
-{
-public:
-	TArray<struct FGbxAnimationPerformanceFeatureData> FeatureSettings;                              // 0x0020(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-	uint32                                        TickBudget;                                        // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         RelevancyDistance;                                 // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxAnimationPerformanceGlobals;
-
-// ScriptStruct GbxEngine.GbxBaseMapAutoSaveData
-// 0x0000 (0x0008 - 0x0008)
-struct FGbxBaseMapAutoSaveData : public FGbxHasStructType
-{
-};
-DUMPER7_ASSERTS_FGbxBaseMapAutoSaveData;
-
-// ScriptStruct GbxEngine.GbxActorStateMachineSchemaRef
-// 0x0060 (0x0060 - 0x0000)
-struct FGbxActorStateMachineSchemaRef final
-{
-public:
-	struct FGbxActorStateSchemaSource             Source;                                            // 0x0000(0x0050)(NativeAccessSpecifierPublic)
-	struct FGbxActorStateMachineKey               Key;                                               // 0x0050(0x000C)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_5C[0x4];                                       // 0x005C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxActorStateMachineSchemaRef;
-
-// ScriptStruct GbxEngine.GbxAttributeEffect
-// 0x0070 (0x0070 - 0x0000)
-struct FGbxAttributeEffect final
-{
-public:
-	FGameDataHandleProperty_                      AttributeToModify;                                 // 0x0000(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGbxAttributeModifierType                     ModifierType;                                      // 0x0018(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxAttributeInit                      modifiervalue;                                     // 0x0020(0x0050)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxAttributeEffect;
-
-// ScriptStruct GbxEngine.GbxAnimSetValue
-// 0x0038 (0x0038 - 0x0000)
-struct FGbxAnimSetValue final
-{
-public:
-	TSoftObjectPtr<class UAnimationAsset>         Asset;                                             // 0x0000(0x0028)(Edit, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUseHardRef;                                       // 0x0028(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UAnimationAsset*                        HardRef;                                           // 0x0030(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxAnimSetValue;
-
 // ScriptStruct GbxEngine.GbxAnimSetState
 // 0x01A8 (0x01A8 - 0x0000)
 struct FGbxAnimSetState final
@@ -954,14 +990,12 @@ public:
 };
 DUMPER7_ASSERTS_FGbxAnimSetState;
 
-// ScriptStruct GbxEngine.ContextResolverChain
-// 0x0010 (0x0018 - 0x0008)
-struct FContextResolverChain final : public FAttributeContextResolver
+// ScriptStruct GbxEngine.ActorContextResolver
+// 0x0000 (0x0008 - 0x0008)
+struct FActorContextResolver final : public FAttributeContextResolver
 {
-public:
-	TArray<struct FGbxInlineStruct>               Chain;                                             // 0x0008(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
 };
-DUMPER7_ASSERTS_FContextResolverChain;
+DUMPER7_ASSERTS_FActorContextResolver;
 
 // ScriptStruct GbxEngine.ActorRootComponentContextResolver
 // 0x0000 (0x0008 - 0x0008)
@@ -970,52 +1004,80 @@ struct FActorRootComponentContextResolver final : public FAttributeContextResolv
 };
 DUMPER7_ASSERTS_FActorRootComponentContextResolver;
 
-// ScriptStruct GbxEngine.AttributeDefinedValueRow
+// ScriptStruct GbxEngine.CharacterAnimInstanceContextResolver
 // 0x0000 (0x0008 - 0x0008)
-struct FAttributeDefinedValueRow : public FTableRowBase
+struct FCharacterAnimInstanceContextResolver final : public FAnimInstanceContextResolver
 {
 };
-DUMPER7_ASSERTS_FAttributeDefinedValueRow;
+DUMPER7_ASSERTS_FCharacterAnimInstanceContextResolver;
 
-// ScriptStruct GbxEngine.GbxAnimFrame
-// 0x0010 (0x0010 - 0x0000)
-struct FGbxAnimFrame
-{
-public:
-	class UAnimSequence*                          Anim;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	int32                                         FrameIdx;                                          // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxAnimFrame;
-
-// ScriptStruct GbxEngine.GbxAnimNode_Insertion
+// ScriptStruct GbxEngine.DeveloperSettingsDef
 // 0x0028 (0x0040 - 0x0018)
-struct FGbxAnimNode_Insertion final : public FAnimNode_Base
+struct FDeveloperSettingsDef final : public FGbxDef
 {
 public:
-	struct FGameplayTag                           label;                                             // 0x0018(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FComponentSpacePoseLink                ComponentPose;                                     // 0x0020(0x0010)(Edit, BlueprintVisible, NoDestructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_30[0x10];                                      // 0x0030(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	TSoftClassPtr<class UClass>                   SettingsClass;                                     // 0x0018(0x0028)(Edit, EditConst, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 };
-DUMPER7_ASSERTS_FGbxAnimNode_Insertion;
+DUMPER7_ASSERTS_FDeveloperSettingsDef;
 
-// ScriptStruct GbxEngine.GbxAnimSetPreview
-// 0x0001 (0x0001 - 0x0000)
-struct FGbxAnimSetPreview final
+// ScriptStruct GbxEngine.GameStateContextResolver
+// 0x0000 (0x0008 - 0x0008)
+struct FGameStateContextResolver final : public FAttributeContextResolver
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxAnimSetPreview;
+DUMPER7_ASSERTS_FGameStateContextResolver;
 
-// ScriptStruct GbxEngine.GbxAttributeDefinedContextResolver
-// 0x0018 (0x0020 - 0x0008)
-struct FGbxAttributeDefinedContextResolver final : public FAttributeContextResolver
+// ScriptStruct GbxEngine.GbxActorStateMachine
+// 0x0088 (0x0088 - 0x0000)
+struct alignas(0x08) FGbxActorStateMachine final
 {
 public:
-	FGameDataHandleProperty_                      ContextAttribute;                                  // 0x0008(0x0018)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_0[0x88];                                       // 0x0000(0x0088)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxAttributeDefinedContextResolver;
+DUMPER7_ASSERTS_FGbxActorStateMachine;
+
+// ScriptStruct GbxEngine.GbxActorStateMachineAspect
+// 0x0048 (0x0050 - 0x0008)
+struct FGbxActorStateMachineAspect : public FGbxHasStructType
+{
+public:
+	uint8                                         Pad_8[0x48];                                       // 0x0008(0x0048)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxActorStateMachineAspect;
+
+// ScriptStruct GbxEngine.GbxActorStateMachineAspectSettings_SetState
+// 0x0018 (0x0078 - 0x0060)
+struct FGbxActorStateMachineAspectSettings_SetState final : public FGbxActorStateMachineAspectSettings
+{
+public:
+	struct FGbxActorStateMachineKey               StateMachineToSet;                                 // 0x0060(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxActorStateMachineStateKey          StateToSet;                                        // 0x006C(0x000C)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxActorStateMachineAspectSettings_SetState;
+
+// ScriptStruct GbxEngine.GbxActorStateMachineAspect_SetState
+// 0x0000 (0x0050 - 0x0050)
+struct FGbxActorStateMachineAspect_SetState final : public FGbxActorStateMachineAspect
+{
+};
+DUMPER7_ASSERTS_FGbxActorStateMachineAspect_SetState;
+
+// ScriptStruct GbxEngine.GbxActorStateValueResolver
+// 0x0018 (0x0028 - 0x0010)
+struct FGbxActorStateValueResolver final : public FGbxConditionValueResolver
+{
+public:
+	struct FGbxActorStateMachineKey               StateMachine;                                      // 0x0010(0x000C)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FGbxActorStateMachineStateKey          State;                                             // 0x001C(0x000C)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+};
+DUMPER7_ASSERTS_FGbxActorStateValueResolver;
+
+// ScriptStruct GbxEngine.GbxAnimSetPickerExBase
+// 0x0000 (0x0008 - 0x0008)
+struct FGbxAnimSetPickerExBase : public FGbxHasStructType
+{
+};
+DUMPER7_ASSERTS_FGbxAnimSetPickerExBase;
 
 // ScriptStruct GbxEngine.GbxAttributeDelegateBindingHandle
 // 0x0058 (0x0058 - 0x0000)
@@ -1075,6 +1137,18 @@ public:
 };
 DUMPER7_ASSERTS_FGbxAttributeRemapValueResolver;
 
+// ScriptStruct GbxEngine.GbxBindingEditorData
+// 0x0018 (0x0018 - 0x0000)
+struct FGbxBindingEditorData final
+{
+public:
+	bool                                          bAdvanced;                                         // 0x0000(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bAutoExpand;                                       // 0x0001(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2[0x6];                                        // 0x0002(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 ToolTip;                                           // 0x0008(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxBindingEditorData;
+
 // ScriptStruct GbxEngine.GbxBinding_Bool
 // 0x0008 (0x0020 - 0x0018)
 struct FGbxBinding_Bool final : public FGbxBinding
@@ -1118,6 +1192,16 @@ public:
 };
 DUMPER7_ASSERTS_FGbxBinding_Vector;
 
+// ScriptStruct GbxEngine.GbxBinding_Rotator
+// 0x0048 (0x0060 - 0x0018)
+struct FGbxBinding_Rotator final : public FGbxBinding
+{
+public:
+	struct FRotator                               constant;                                          // 0x0018(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	struct FGbxRelativeRotation                   relative;                                          // 0x0030(0x0030)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxBinding_Rotator;
+
 // ScriptStruct GbxEngine.GbxBinding_GameplayTag
 // 0x0008 (0x0020 - 0x0018)
 struct FGbxBinding_GameplayTag final : public FGbxBinding
@@ -1135,15 +1219,6 @@ public:
 	class AActor*                                 constant;                                          // 0x0018(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxBinding_Actor;
-
-// ScriptStruct GbxEngine.GbxBinding_NumericRange
-// 0x0008 (0x0020 - 0x0018)
-struct FGbxBinding_NumericRange final : public FGbxBinding
-{
-public:
-	struct FNumericRange                          constant;                                          // 0x0018(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxBinding_NumericRange;
 
 // ScriptStruct GbxEngine.TrajectoryOptions
 // 0x0048 (0x0048 - 0x0000)
@@ -1172,6 +1247,13 @@ public:
 };
 DUMPER7_ASSERTS_FGbxBinding_TrajectoryOptions;
 
+// ScriptStruct GbxEngine.GbxBlackboardOwnerContextResolver
+// 0x0000 (0x0008 - 0x0008)
+struct FGbxBlackboardOwnerContextResolver final : public FAttributeContextResolver
+{
+};
+DUMPER7_ASSERTS_FGbxBlackboardOwnerContextResolver;
+
 // ScriptStruct GbxEngine.GbxBlackboardValueResolver
 // 0x0048 (0x0050 - 0x0008)
 struct FGbxBlackboardValueResolver final : public FAttributeValueResolver
@@ -1192,19 +1274,6 @@ public:
 	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxClosestPlayerValueResolver;
-
-// ScriptStruct GbxEngine.GbxCompactPose
-// 0x0020 (0x0020 - 0x0000)
-struct FGbxCompactPose final
-{
-public:
-	int32                                         NumBones;                                          // 0x0000(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<double>                                Values;                                            // 0x0008(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
-	EGbxPoseOptions                               options;                                           // 0x0018(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxCompactPose;
 
 // ScriptStruct GbxEngine.AttributeConditionalValue
 // 0x0088 (0x0088 - 0x0000)
@@ -1303,6 +1372,15 @@ public:
 	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxDef_GbxDefPtrEngineTest_SimpleStruct;
+
+// ScriptStruct GbxEngine.GbxDef_GbxDefPtrEngineTest_InvalidStruct
+// 0x0001 (0x0001 - 0x0000)
+struct FGbxDef_GbxDefPtrEngineTest_InvalidStruct
+{
+public:
+	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxDef_GbxDefPtrEngineTest_InvalidStruct;
 
 // ScriptStruct GbxEngine.GbxDef_GbxDefPtrEngineTest_InvalidSubStruct
 // 0x0000 (0x0001 - 0x0001)
@@ -1421,15 +1499,6 @@ public:
 };
 DUMPER7_ASSERTS_FGbxExpressionValueResolver;
 
-// ScriptStruct GbxEngine.GbxFlag
-// 0x000C (0x000C - 0x0000)
-struct alignas(0x04) FGbxFlag final
-{
-public:
-	uint8                                         Pad_0[0xC];                                        // 0x0000(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxFlag;
-
 // ScriptStruct GbxEngine.AssetPlayerGaitScalingState
 // 0x0040 (0x0040 - 0x0000)
 struct alignas(0x08) FAssetPlayerGaitScalingState final
@@ -1439,15 +1508,6 @@ public:
 	uint8                                         Pad_1[0x3F];                                       // 0x0001(0x003F)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FAssetPlayerGaitScalingState;
-
-// ScriptStruct GbxEngine.GaitScalingData
-// 0x0010 (0x0010 - 0x0000)
-struct FGaitScalingData final
-{
-public:
-	struct FBoneReference                         HipBone;                                           // 0x0000(0x0010)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGaitScalingData;
 
 // ScriptStruct GbxEngine.GbxGraphNodeOutputRef
 // 0x0018 (0x0018 - 0x0000)
@@ -1543,50 +1603,6 @@ public:
 	TArray<struct FGbxLoadingRangeOverrideData>   data;                                              // 0x0000(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxLoadingRangeOverrideDataArray;
-
-// ScriptStruct GbxEngine.GbxManagerTickFunction
-// 0x0010 (0x0038 - 0x0028)
-struct FGbxManagerTickFunction final : public FTickFunction
-{
-public:
-	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxManagerTickFunction;
-
-// ScriptStruct GbxEngine.GbxPoseMatchAnimData
-// 0x0020 (0x0020 - 0x0000)
-struct FGbxPoseMatchAnimData final
-{
-public:
-	class UAnimSequence*                          Anim;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         options;                                           // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FGbxCompactPose>                CachedPoses;                                       // 0x0010(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxPoseMatchAnimData;
-
-// ScriptStruct GbxEngine.GbxAnimFrameError
-// 0x0008 (0x0018 - 0x0010)
-struct FGbxAnimFrameError final : public FGbxAnimFrame
-{
-public:
-	float                                         Error;                                             // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxAnimFrameError;
-
-// ScriptStruct GbxEngine.GbxPoseMatchData
-// 0x0208 (0x0208 - 0x0000)
-struct FGbxPoseMatchData final
-{
-public:
-	uint8                                         Pad_0[0x190];                                      // 0x0000(0x0190)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FBoneReference>                 MatchBones;                                        // 0x0190(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	TArray<struct FGbxPoseMatchAnimData>          MatchAnims;                                        // 0x01A0(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	class USkeleton*                              Skeleton;                                          // 0x01B0(0x0008)(Edit, ZeroConstructor, EditConst, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TMap<struct FGbxAnimFrame, struct FGbxAnimFrameError> PoseMap;                                   // 0x01B8(0x0050)(Edit, EditConst, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FGbxPoseMatchData;
 
 // ScriptStruct GbxEngine.GbxPrimaryPlayerValueResolver
 // 0x0008 (0x0010 - 0x0008)
@@ -1711,13 +1727,6 @@ public:
 };
 DUMPER7_ASSERTS_FGenericComponentContextResolver;
 
-// ScriptStruct GbxEngine.InstigatorContextResolver
-// 0x0000 (0x0008 - 0x0008)
-struct FInstigatorContextResolver final : public FAttributeContextResolver
-{
-};
-DUMPER7_ASSERTS_FInstigatorContextResolver;
-
 // ScriptStruct GbxEngine.MapFunctionalTest
 // 0x0060 (0x0060 - 0x0000)
 struct FMapFunctionalTest final
@@ -1816,15 +1825,6 @@ struct FSkeletalMeshComponentContextResolver final : public FAttributeContextRes
 {
 };
 DUMPER7_ASSERTS_FSkeletalMeshComponentContextResolver;
-
-// ScriptStruct GbxEngine.SlotWeightValueResolver
-// 0x0008 (0x0010 - 0x0008)
-struct FSlotWeightValueResolver final : public FAttributeValueResolver
-{
-public:
-	class FName                                   SlotName;                                          // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-};
-DUMPER7_ASSERTS_FSlotWeightValueResolver;
 
 // ScriptStruct GbxEngine.Trajectory
 // 0x0038 (0x0038 - 0x0000)

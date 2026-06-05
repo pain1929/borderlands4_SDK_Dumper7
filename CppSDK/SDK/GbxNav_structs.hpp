@@ -11,10 +11,10 @@
 #include "Basic.hpp"
 
 #include "AnimGraphRuntime_structs.hpp"
-#include "GbxNexus_structs.hpp"
 #include "GbxEngine_structs.hpp"
-#include "GbxSpawn_structs.hpp"
+#include "GbxNexus_structs.hpp"
 #include "GameplayTags_structs.hpp"
+#include "GbxSpawn_structs.hpp"
 #include "Engine_structs.hpp"
 #include "CoreUObject_structs.hpp"
 
@@ -249,37 +249,6 @@ enum class EHavokNavMeshVertexSelectionMethod : uint8
 	PROPORTIONAL_TO_MAX                      = 2,
 };
 
-// ScriptStruct GbxNav.GbxStanceUserState
-// 0x0208 (0x0208 - 0x0000)
-struct FGbxStanceUserState final
-{
-public:
-	uint8                                         Pad_0[0x48];                                       // 0x0000(0x0048)(Fixing Size After Last Property [ Dumper-7 ])
-	TMulticastInlineDelegate<void(const FGameDataHandleProperty_& OldStance, const FGameDataHandleProperty_& NewStance)> OnStanceChangingBP; // 0x0048(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(const FGameDataHandleProperty_& OldStance, const FGameDataHandleProperty_& NewStance)> OnStanceChangedBP; // 0x0058(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(const FGameDataHandleProperty_& stance)> OnStanceTransitionCompleteBP; // 0x0068(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_78[0x190];                                     // 0x0078(0x0190)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxStanceUserState;
-
-// ScriptStruct GbxNav.HavokStreamingSet
-// 0x0030 (0x0030 - 0x0000)
-struct alignas(0x08) FHavokStreamingSet final
-{
-public:
-	uint8                                         Pad_0[0x30];                                       // 0x0000(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FHavokStreamingSet;
-
-// ScriptStruct GbxNav.GbxCondition_Stance
-// 0x0018 (0x0028 - 0x0010)
-struct FGbxCondition_Stance final : public FGbxConditionValueResolver
-{
-public:
-	FGameDataHandleProperty_                      stance;                                            // 0x0010(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FGbxCondition_Stance;
-
 // ScriptStruct GbxNav.GbxStanceOverrideOption
 // 0x0098 (0x0098 - 0x0000)
 struct FGbxStanceOverrideOption final
@@ -302,21 +271,6 @@ public:
 };
 DUMPER7_ASSERTS_FGbxStanceUserData;
 
-// ScriptStruct GbxNav.GbxNavActorDef
-// 0x0090 (0x0120 - 0x0090)
-struct FGbxNavActorDef : public FGbxActorDef
-{
-public:
-	EGbxNavCharacterType                          NavType;                                           // 0x0090(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	EGbxMovementMode                              FallbackMovementMode;                              // 0x0091(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_92[0x6];                                       // 0x0092(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxStanceUserData                     StanceUserData;                                    // 0x0098(0x0068)(Edit, NativeAccessSpecifierPrivate)
-	bool                                          bUseSharedStanceUserDataDef;                       // 0x0100(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_101[0x7];                                      // 0x0101(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	FGbxDefPtrProperty_                           StanceUserDataDef;                                 // 0x0108(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FGbxNavActorDef;
-
 // ScriptStruct GbxNav.GbxStanceUserDataDef
 // 0x0068 (0x0080 - 0x0018)
 struct FGbxStanceUserDataDef final : public FGbxDef
@@ -326,84 +280,28 @@ public:
 };
 DUMPER7_ASSERTS_FGbxStanceUserDataDef;
 
-// ScriptStruct GbxNav.GbxNavAnimBlendData
-// 0x0030 (0x0030 - 0x0000)
-struct FGbxNavAnimBlendData
+// ScriptStruct GbxNav.GbxBakedLayerNavLinkData
+// 0x0060 (0x0060 - 0x0000)
+struct FGbxBakedLayerNavLinkData final
 {
 public:
-	float                                         MinBlendTime;                                      // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxBlendTime;                                      // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MinDelta;                                          // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxDelta;                                          // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGbxAnimBlendOptions                   BlendOptions;                                      // 0x0010(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FVector                                A1;                                                // 0x0000(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                A2;                                                // 0x0018(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                B1;                                                // 0x0030(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                B2;                                                // 0x0048(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FGbxNavAnimBlendData;
+DUMPER7_ASSERTS_FGbxBakedLayerNavLinkData;
 
-// ScriptStruct GbxNav.GbxNavAnimBlendTransition
-// 0x0008 (0x0038 - 0x0030)
-struct FGbxNavAnimBlendTransition final : public FGbxNavAnimBlendData
+// ScriptStruct GbxNav.ReplicatedStance
+// 0x0020 (0x0020 - 0x0000)
+struct alignas(0x08) FReplicatedStance final
 {
 public:
-	EGbxNavAnimType                               FromType;                                          // 0x0030(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGbxNavAnimType                               ToType;                                            // 0x0031(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_32[0x6];                                       // 0x0032(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	FGbxDefPtrProperty_                           stance;                                            // 0x0000(0x0018)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bSkipTransition;                                   // 0x0018(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxNavAnimBlendTransition;
-
-// ScriptStruct GbxNav.GbxStanceAnimGroup
-// 0x0070 (0x0070 - 0x0000)
-struct FGbxStanceAnimGroup final
-{
-public:
-	class FName                                   Name;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGameplayTagQuery                      StanceTags;                                        // 0x0008(0x0048)(Edit, NativeAccessSpecifierPublic)
-	TArray<FGameDataHandleProperty_>              Stances;                                           // 0x0050(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_60[0x10];                                      // 0x0060(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxStanceAnimGroup;
-
-// ScriptStruct GbxNav.GbxNavStopEntry
-// 0x0010 (0x0010 - 0x0000)
-struct FGbxNavStopEntry final
-{
-public:
-	float                                         time;                                              // 0x0000(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UAnimSequence*                          StopSeq;                                           // 0x0008(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxNavStopEntry;
-
-// ScriptStruct GbxNav.GbxNavAvoidWeights
-// 0x0010 (0x0010 - 0x0000)
-struct FGbxNavAvoidWeights final
-{
-public:
-	float                                         speed;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Direction;                                         // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Previous;                                          // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         AvoidRight;                                        // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxNavAvoidWeights;
-
-// ScriptStruct GbxNav.GbxNavLinkDef
-// 0x0008 (0x0020 - 0x0018)
-struct FGbxNavLinkDef : public FGbxDef
-{
-public:
-	uint8                                         Pad_18[0x8];                                       // 0x0018(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxNavLinkDef;
-
-// ScriptStruct GbxNav.GbxNavId
-// 0x0030 (0x0030 - 0x0000)
-struct FGbxNavId final
-{
-public:
-	TSoftObjectPtr<class UObject>                 ObjectPtr;                                         // 0x0000(0x0028)(UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint32                                        Cache;                                             // 0x0028(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxNavId;
+DUMPER7_ASSERTS_FReplicatedStance;
 
 // ScriptStruct GbxNav.GbxStanceBaseDef
 // 0x0000 (0x0018 - 0x0018)
@@ -427,32 +325,31 @@ public:
 };
 DUMPER7_ASSERTS_FGbxNavPoseMatchTestResult;
 
-// ScriptStruct GbxNav.GbxNavAvoidData
-// 0x0024 (0x0024 - 0x0000)
-struct FGbxNavAvoidData final
+// ScriptStruct GbxNav.GbxNavActorDef
+// 0x0090 (0x0120 - 0x0090)
+struct FGbxNavActorDef : public FGbxActorDef
 {
 public:
-	EGbxNavAvoidType                              AvoidType;                                         // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bAvoidWhenIdle;                                    // 0x0004(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIgnoreHumansWhenIdle;                             // 0x0005(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIgnoreHumansBehindMe;                             // 0x0006(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_7[0x1];                                        // 0x0007(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         KeepAvoidingTime;                                  // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         StopWhenBlockedTime;                               // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxMagnetSpeedPercent;                             // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGbxNavAvoidWeights                    Weights;                                           // 0x0014(0x0010)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	EGbxNavCharacterType                          NavType;                                           // 0x0090(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	EGbxMovementMode                              FallbackMovementMode;                              // 0x0091(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_92[0x6];                                       // 0x0092(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxStanceUserData                     StanceUserData;                                    // 0x0098(0x0068)(Edit, NativeAccessSpecifierPrivate)
+	bool                                          bUseSharedStanceUserDataDef;                       // 0x0100(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_101[0x7];                                      // 0x0101(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	FGbxDefPtrProperty_                           StanceUserDataDef;                                 // 0x0108(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 };
-DUMPER7_ASSERTS_FGbxNavAvoidData;
+DUMPER7_ASSERTS_FGbxNavActorDef;
 
-// ScriptStruct GbxNav.GbxNavLeanData
-// 0x0010 (0x0010 - 0x0000)
-struct FGbxNavLeanData final
+// ScriptStruct GbxNav.GbxNavId
+// 0x0030 (0x0030 - 0x0000)
+struct FGbxNavId final
 {
 public:
-	class UAnimSequence*                          Left;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UAnimSequence*                          Right;                                             // 0x0008(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UObject>                 ObjectPtr;                                         // 0x0000(0x0028)(UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint32                                        Cache;                                             // 0x0028(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxNavLeanData;
+DUMPER7_ASSERTS_FGbxNavId;
 
 // ScriptStruct GbxNav.GbxRotationChannelDataOverride
 // 0x0038 (0x0038 - 0x0000)
@@ -526,14 +423,50 @@ public:
 };
 DUMPER7_ASSERTS_FGbxStanceDef;
 
-// ScriptStruct GbxNav.GbxNavWorldData
-// 0x0004 (0x0004 - 0x0000)
-struct FGbxNavWorldData final
+// ScriptStruct GbxNav.GbxNavAnimInstanceProxy
+// 0x0160 (0x0AD0 - 0x0970)
+struct FGbxNavAnimInstanceProxy : public FGbxEngineAnimInstanceProxy
 {
 public:
-	uint32                                        NavLayersInWorld;                                  // 0x0000(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_970[0x28];                                     // 0x0970(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
+	class UGbxNavAnimInstance*                    NavAnimInstance;                                   // 0x0998(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UGbxNavAnimData*                        NavAnimData;                                       // 0x09A0(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_9A8[0x128];                                    // 0x09A8(0x0128)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxNavWorldData;
+DUMPER7_ASSERTS_FGbxNavAnimInstanceProxy;
+
+// ScriptStruct GbxNav.GbxStanceUserState
+// 0x0238 (0x0238 - 0x0000)
+struct FGbxStanceUserState final
+{
+public:
+	uint8                                         Pad_0[0x78];                                       // 0x0000(0x0078)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void(const FGameDataHandleProperty_& OldStance, const FGameDataHandleProperty_& NewStance)> OnStanceChangingBP; // 0x0078(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(const FGameDataHandleProperty_& OldStance, const FGameDataHandleProperty_& NewStance)> OnStanceChangedBP; // 0x0088(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(const FGameDataHandleProperty_& stance)> OnStanceTransitionCompleteBP; // 0x0098(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_A8[0x190];                                     // 0x00A8(0x0190)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxStanceUserState;
+
+// ScriptStruct GbxNav.GbxUniversalNavFace
+// 0x000C (0x000C - 0x0000)
+struct alignas(0x04) FGbxUniversalNavFace final
+{
+public:
+	uint8                                         Pad_0[0xC];                                        // 0x0000(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxUniversalNavFace;
+
+// ScriptStruct GbxNav.GbxNavCoverMarkup
+// 0x0070 (0x0070 - 0x0000)
+struct FGbxNavCoverMarkup final
+{
+public:
+	struct FTransform                             Transform;                                         // 0x0000(0x0060)(IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Width;                                             // 0x0060(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_64[0xC];                                       // 0x0064(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxNavCoverMarkup;
 
 // ScriptStruct GbxNav.AnimNode_GbxNavAnimStateMachine
 // 0x03B0 (0x04E0 - 0x0130)
@@ -560,6 +493,71 @@ public:
 	class UBlendSpace*                            CurrBlendSpace;                                    // 0x0618(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FAnimNode_GbxNav;
+
+// ScriptStruct GbxNav.HavokTraversalSettings
+// 0x0020 (0x0020 - 0x0000)
+struct FHavokTraversalSettings final
+{
+public:
+	TArray<class UHavokTraversalData*>            TraversalTypes;                                    // 0x0000(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPublic)
+	float                                         MinEdgeLength;                                     // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxSectionDistance;                                // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         RaiseEdgeHeightLimit;                              // 0x0018(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FHavokTraversalSettings;
+
+// ScriptStruct GbxNav.GbxNavAvoidWeights
+// 0x0010 (0x0010 - 0x0000)
+struct FGbxNavAvoidWeights final
+{
+public:
+	float                                         speed;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Direction;                                         // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Previous;                                          // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         AvoidRight;                                        // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxNavAvoidWeights;
+
+// ScriptStruct GbxNav.GbxNavAvoidData
+// 0x0024 (0x0024 - 0x0000)
+struct FGbxNavAvoidData final
+{
+public:
+	EGbxNavAvoidType                              AvoidType;                                         // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bAvoidWhenIdle;                                    // 0x0004(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIgnoreHumansWhenIdle;                             // 0x0005(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIgnoreHumansBehindMe;                             // 0x0006(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_7[0x1];                                        // 0x0007(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         KeepAvoidingTime;                                  // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         StopWhenBlockedTime;                               // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxMagnetSpeedPercent;                             // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxNavAvoidWeights                    Weights;                                           // 0x0014(0x0010)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxNavAvoidData;
+
+// ScriptStruct GbxNav.GbxNavEdgeItem
+// 0x0010 (0x0010 - 0x0000)
+struct FGbxNavEdgeItem final
+{
+public:
+	class UGbxNavLinkData*                        Edge;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         CostScale;                                         // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxNavEdgeItem;
+
+// ScriptStruct GbxNav.GbxStanceAnimGroup
+// 0x0070 (0x0070 - 0x0000)
+struct FGbxStanceAnimGroup final
+{
+public:
+	class FName                                   Name;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTagQuery                      StanceTags;                                        // 0x0008(0x0048)(Edit, NativeAccessSpecifierPublic)
+	TArray<FGameDataHandleProperty_>              Stances;                                           // 0x0050(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_60[0x10];                                      // 0x0060(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxStanceAnimGroup;
 
 // ScriptStruct GbxNav.AnimNode_GbxStance
 // 0x0018 (0x0068 - 0x0050)
@@ -615,6 +613,15 @@ struct FGbxCondition_IsNavigating final : public FGbxConditionValueResolver
 };
 DUMPER7_ASSERTS_FGbxCondition_IsNavigating;
 
+// ScriptStruct GbxNav.GbxCondition_Stance
+// 0x0018 (0x0028 - 0x0010)
+struct FGbxCondition_Stance final : public FGbxConditionValueResolver
+{
+public:
+	FGameDataHandleProperty_                      stance;                                            // 0x0010(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FGbxCondition_Stance;
+
 // ScriptStruct GbxNav.HavokFlightNav
 // 0x0028 (0x0028 - 0x0000)
 struct alignas(0x08) FHavokFlightNav final
@@ -655,6 +662,17 @@ public:
 };
 DUMPER7_ASSERTS_FGbxFlightNavData;
 
+// ScriptStruct GbxNav.GbxNavStopEntry
+// 0x0010 (0x0010 - 0x0000)
+struct FGbxNavStopEntry final
+{
+public:
+	float                                         time;                                              // 0x0000(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UAnimSequence*                          StopSeq;                                           // 0x0008(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxNavStopEntry;
+
 // ScriptStruct GbxNav.GbxNavTurnPrediction
 // 0x0008 (0x0008 - 0x0000)
 struct FGbxNavTurnPrediction final
@@ -664,6 +682,16 @@ public:
 	float                                         MaxPredictedTurnTime;                              // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxNavTurnPrediction;
+
+// ScriptStruct GbxNav.GbxNavLeanData
+// 0x0010 (0x0010 - 0x0000)
+struct FGbxNavLeanData final
+{
+public:
+	class UAnimSequence*                          Left;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UAnimSequence*                          Right;                                             // 0x0008(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxNavLeanData;
 
 // ScriptStruct GbxNav.GbxNavAnimSpeedData
 // 0x0098 (0x0098 - 0x0000)
@@ -700,19 +728,29 @@ public:
 };
 DUMPER7_ASSERTS_FGbxNavAnimDirectionData;
 
-// ScriptStruct GbxNav.GbxNavAnimInstanceProxy
-// 0x0160 (0x0AD0 - 0x0970)
-#pragma pack(push, 0x1)
-struct alignas(0x10) FGbxNavAnimInstanceProxy : public FGbxEngineAnimInstanceProxy
+// ScriptStruct GbxNav.GbxNavAnimBlendData
+// 0x0030 (0x0030 - 0x0000)
+struct FGbxNavAnimBlendData
 {
 public:
-	uint8                                         Pad_970[0x20];                                     // 0x0970(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	class UGbxNavAnimInstance*                    NavAnimInstance;                                   // 0x0990(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UGbxNavAnimData*                        NavAnimData;                                       // 0x0998(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_9A0[0x128];                                    // 0x09A0(0x0128)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	float                                         MinBlendTime;                                      // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxBlendTime;                                      // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MinDelta;                                          // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxDelta;                                          // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxAnimBlendOptions                   BlendOptions;                                      // 0x0010(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
 };
-#pragma pack(pop)
-DUMPER7_ASSERTS_FGbxNavAnimInstanceProxy;
+DUMPER7_ASSERTS_FGbxNavAnimBlendData;
+
+// ScriptStruct GbxNav.GbxNavAnimBlendTransition
+// 0x0008 (0x0038 - 0x0030)
+struct FGbxNavAnimBlendTransition final : public FGbxNavAnimBlendData
+{
+public:
+	EGbxNavAnimType                               FromType;                                          // 0x0030(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGbxNavAnimType                               ToType;                                            // 0x0031(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_32[0x6];                                       // 0x0032(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxNavAnimBlendTransition;
 
 // ScriptStruct GbxNav.GbxNavAnimPose
 // 0x0010 (0x0010 - 0x0000)
@@ -724,17 +762,6 @@ public:
 	float                                         Error;                                             // 0x000C(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxNavAnimPose;
-
-// ScriptStruct GbxNav.GbxNavCoverMarkup
-// 0x0070 (0x0070 - 0x0000)
-struct FGbxNavCoverMarkup final
-{
-public:
-	struct FTransform                             Transform;                                         // 0x0000(0x0060)(IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Width;                                             // 0x0060(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_64[0xC];                                       // 0x0064(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxNavCoverMarkup;
 
 // ScriptStruct GbxNav.GbxNavFilterOverrideDef
 // 0x0010 (0x0028 - 0x0018)
@@ -757,17 +784,6 @@ public:
 	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxNavAreaItem;
-
-// ScriptStruct GbxNav.GbxNavEdgeItem
-// 0x0010 (0x0010 - 0x0000)
-struct FGbxNavEdgeItem final
-{
-public:
-	class UGbxNavLinkData*                        Edge;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         CostScale;                                         // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxNavEdgeItem;
 
 // ScriptStruct GbxNav.GbxNavGoalModifiers
 // 0x0080 (0x0080 - 0x0000)
@@ -795,6 +811,15 @@ public:
 	struct FGbxAnimPoseRef                        DesiredPose;                                       // 0x0070(0x0010)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxNavGoalModifiers;
+
+// ScriptStruct GbxNav.GbxNavLinkDef
+// 0x0008 (0x0020 - 0x0018)
+struct FGbxNavLinkDef : public FGbxDef
+{
+public:
+	uint8                                         Pad_18[0x8];                                       // 0x0018(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxNavLinkDef;
 
 // ScriptStruct GbxNav.GbxNavLinkDef_FallAndLand
 // 0x0058 (0x0078 - 0x0020)
@@ -887,18 +912,6 @@ public:
 };
 DUMPER7_ASSERTS_FGbxNavMeshLayerData;
 
-// ScriptStruct GbxNav.GbxBakedLayerNavLinkData
-// 0x0060 (0x0060 - 0x0000)
-struct FGbxBakedLayerNavLinkData final
-{
-public:
-	struct FVector                                A1;                                                // 0x0000(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                A2;                                                // 0x0018(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                B1;                                                // 0x0030(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                B2;                                                // 0x0048(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxBakedLayerNavLinkData;
-
 // ScriptStruct GbxNav.GbxBakedNavLinkData
 // 0x0050 (0x0050 - 0x0000)
 struct FGbxBakedNavLinkData final
@@ -973,6 +986,15 @@ public:
 };
 DUMPER7_ASSERTS_FGbxNavSpot;
 
+// ScriptStruct GbxNav.HavokStreamingSet
+// 0x0030 (0x0030 - 0x0000)
+struct alignas(0x08) FHavokStreamingSet final
+{
+public:
+	uint8                                         Pad_0[0x30];                                       // 0x0000(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FHavokStreamingSet;
+
 // ScriptStruct GbxNav.GbxNavStreamingInfo
 // 0x0040 (0x0040 - 0x0000)
 struct FGbxNavStreamingInfo final
@@ -1006,15 +1028,6 @@ public:
 };
 DUMPER7_ASSERTS_FGbxNavFace;
 
-// ScriptStruct GbxNav.GbxUniversalNavFace
-// 0x000C (0x000C - 0x0000)
-struct alignas(0x04) FGbxUniversalNavFace final
-{
-public:
-	uint8                                         Pad_0[0xC];                                        // 0x0000(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxUniversalNavFace;
-
 // ScriptStruct GbxNav.GbxNavQueryData
 // 0x0018 (0x0018 - 0x0000)
 struct FGbxNavQueryData final
@@ -1025,6 +1038,15 @@ public:
 	class UGbxNavEdgeUserData*                    Edges;                                             // 0x0010(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxNavQueryData;
+
+// ScriptStruct GbxNav.GbxNavWorldData
+// 0x0004 (0x0004 - 0x0000)
+struct FGbxNavWorldData final
+{
+public:
+	uint32                                        NavLayersInWorld;                                  // 0x0000(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxNavWorldData;
 
 // ScriptStruct GbxNav.GbxStancePickerOption
 // 0x0058 (0x0058 - 0x0000)
@@ -1182,19 +1204,6 @@ public:
 	uint8                                         Pad_25[0x3];                                       // 0x0025(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FHavokNavMeshEdgeMatchingSettings;
-
-// ScriptStruct GbxNav.HavokTraversalSettings
-// 0x0020 (0x0020 - 0x0000)
-struct FHavokTraversalSettings final
-{
-public:
-	TArray<class UHavokTraversalData*>            TraversalTypes;                                    // 0x0000(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPublic)
-	float                                         MinEdgeLength;                                     // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxSectionDistance;                                // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         RaiseEdgeHeightLimit;                              // 0x0018(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FHavokTraversalSettings;
 
 // ScriptStruct GbxNav.TaggedAnimDef_GbxNav
 // 0x0050 (0x0070 - 0x0020)

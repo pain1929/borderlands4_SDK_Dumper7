@@ -168,39 +168,45 @@ public:
 };
 DUMPER7_ASSERTS_UAnimNotifyState_GbxNavHeight;
 
-// Class GbxNav.HavokNavMeshGenerationSettings
-// 0x0080 (0x00B0 - 0x0030)
-class UHavokNavMeshGenerationSettings final : public UDataAsset
+// Class GbxNav.HavokFlightNavGenerationSettings
+// 0x0068 (0x0098 - 0x0030)
+class UHavokFlightNavGenerationSettings final : public UDataAsset
 {
 public:
-	float                                         Quantum;                                           // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxStepHeight;                                     // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxGapWidth;                                       // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxWalkableSlope;                                  // 0x003C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         StitchOverlapDistance;                             // 0x0040(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         DesiredFacesPerCluster;                            // 0x0044(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FHavokNavMeshEdgeMatchingSettings      EdgeMatchingSettings;                              // 0x0048(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	bool                                          bPruneRegions;                                     // 0x0070(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_71[0x3];                                       // 0x0071(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FHavokNavMeshRegionPruningSettings     PruningSettings;                                   // 0x0074(0x000C)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FHavokNavMeshSimplificationSettings    SimplificationSettings;                            // 0x0080(0x0010)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FHavokTraversalSettings                TraversalSettings;                                 // 0x0090(0x0020)(Edit, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	struct FHavokFlightNavStitchingSettings       StitchingSettings;                                 // 0x0030(0x0014)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FHavokFlightNavChunkSettings           ChunkSettings;                                     // 0x0044(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FHavokFlightNavMergingSettings         MergingSettings;                                   // 0x004C(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	float                                         MinCellWidth;                                      // 0x006C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Border;                                            // 0x0070(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          UseBorderCells;                                    // 0x0074(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_75[0x3];                                       // 0x0075(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         MinRegionVolume;                                   // 0x0078(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          UseSeedPoints;                                     // 0x007C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_7D[0x3];                                       // 0x007D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         MinDistanceToSeedPoints;                           // 0x0080(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          PrecalcuateCellIterator;                           // 0x0084(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_85[0x3];                                       // 0x0085(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         MaxHorizontalRange;                                // 0x0088(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxVerticalRange;                                  // 0x008C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          DoParallelGenerations;                             // 0x0090(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          SaveInputSnapshot;                                 // 0x0091(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_92[0x6];                                       // 0x0092(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("HavokNavMeshGenerationSettings")
+		STATIC_CLASS_IMPL("HavokFlightNavGenerationSettings")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"HavokNavMeshGenerationSettings")
+		STATIC_NAME_IMPL(L"HavokFlightNavGenerationSettings")
 	}
-	static class UHavokNavMeshGenerationSettings* GetDefaultObj()
+	static class UHavokFlightNavGenerationSettings* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UHavokNavMeshGenerationSettings>();
+		return GetDefaultObjImpl<UHavokFlightNavGenerationSettings>();
 	}
 };
-DUMPER7_ASSERTS_UHavokNavMeshGenerationSettings;
+DUMPER7_ASSERTS_UHavokFlightNavGenerationSettings;
 
 // Class GbxNav.AnimNotify_GbxNavPoseMatch
 // 0x0000 (0x0038 - 0x0038)
@@ -221,6 +227,31 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UAnimNotify_GbxNavPoseMatch;
+
+// Class GbxNav.AnimNotify_SetStance
+// 0x0020 (0x0058 - 0x0038)
+class UAnimNotify_SetStance final : public UAnimNotify
+{
+public:
+	FGbxDefPtrProperty_                           stance;                                            // 0x0038(0x0018)(Edit, BlueprintReadOnly, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bSkipTransition;                                   // 0x0050(0x0001)(Edit, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_51[0x7];                                       // 0x0051(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("AnimNotify_SetStance")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"AnimNotify_SetStance")
+	}
+	static class UAnimNotify_SetStance* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UAnimNotify_SetStance>();
+	}
+};
+DUMPER7_ASSERTS_UAnimNotify_SetStance;
 
 // Class GbxNav.GbxBaseAINavComponent
 // 0x0020 (0x0640 - 0x0620)
@@ -247,6 +278,36 @@ public:
 };
 #pragma pack(pop)
 DUMPER7_ASSERTS_UGbxBaseAINavComponent;
+
+// Class GbxNav.GbxStanceBlueprintLibrary
+// 0x0000 (0x0028 - 0x0028)
+class UGbxStanceBlueprintLibrary final : public UBlueprintFunctionLibrary
+{
+public:
+	static bool CurrentStanceHasTag(const struct FGameplayTag& Tag, class UObject* OwnerContext);
+	static bool CurrentStanceQueryTags(const struct FGameplayTagQuery& Query, class UObject* OwnerContext);
+	static FGameDataHandleProperty_ GetCurrentStance(class UObject* OwnerContext);
+	static FGameDataHandleProperty_ GetStanceForTag(const struct FGameplayTag& Tag, class UObject* OwnerContext);
+	static void LockStance(class FName reason, class UObject* OwnerContext);
+	static bool StanceHasTag(const FGameDataHandleProperty_& StanceDef, const struct FGameplayTag& Tag);
+	static bool StanceQueryTags(const FGameDataHandleProperty_& StanceDef, const struct FGameplayTagQuery& Query);
+	static void UnlockStance(class FName reason, class UObject* OwnerContext);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxStanceBlueprintLibrary")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxStanceBlueprintLibrary")
+	}
+	static class UGbxStanceBlueprintLibrary* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGbxStanceBlueprintLibrary>();
+	}
+};
+DUMPER7_ASSERTS_UGbxStanceBlueprintLibrary;
 
 // Class GbxNav.GbxFlightNav
 // 0x0018 (0x03A8 - 0x0390)
@@ -276,35 +337,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_AGbxFlightNav;
-
-// Class GbxNav.GbxStanceUser
-// 0x0000 (0x0000 - 0x0000)
-class IGbxStanceUser final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GbxStanceUser")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GbxStanceUser")
-	}
-	static class IGbxStanceUser* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IGbxStanceUser>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IGbxStanceUser;
 
 // Class GbxNav.GbxFlightNavComponent
 // 0x0050 (0x0690 - 0x0640)
@@ -436,6 +468,40 @@ public:
 };
 DUMPER7_ASSERTS_UGbxNavAnimData;
 
+// Class GbxNav.HavokNavMeshGenerationSettings
+// 0x0080 (0x00B0 - 0x0030)
+class UHavokNavMeshGenerationSettings final : public UDataAsset
+{
+public:
+	float                                         Quantum;                                           // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxStepHeight;                                     // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxGapWidth;                                       // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxWalkableSlope;                                  // 0x003C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         StitchOverlapDistance;                             // 0x0040(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         DesiredFacesPerCluster;                            // 0x0044(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FHavokNavMeshEdgeMatchingSettings      EdgeMatchingSettings;                              // 0x0048(0x0028)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          bPruneRegions;                                     // 0x0070(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_71[0x3];                                       // 0x0071(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FHavokNavMeshRegionPruningSettings     PruningSettings;                                   // 0x0074(0x000C)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FHavokNavMeshSimplificationSettings    SimplificationSettings;                            // 0x0080(0x0010)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FHavokTraversalSettings                TraversalSettings;                                 // 0x0090(0x0020)(Edit, ContainsInstancedReference, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("HavokNavMeshGenerationSettings")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"HavokNavMeshGenerationSettings")
+	}
+	static class UHavokNavMeshGenerationSettings* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UHavokNavMeshGenerationSettings>();
+	}
+};
+DUMPER7_ASSERTS_UHavokNavMeshGenerationSettings;
+
 // Class GbxNav.GbxNavAnimInstance
 // 0x0010 (0x0570 - 0x0560)
 class UGbxNavAnimInstance : public UGbxEngineAnimInstance
@@ -463,34 +529,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxNavAnimInstance;
-
-// Class GbxNav.HavokTraversalData
-// 0x0028 (0x0058 - 0x0030)
-class UHavokTraversalData : public UDataAsset
-{
-public:
-	float                                         MaxPlanarAngle;                                    // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxRelativeSlopeAngle;                             // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         BaseCost;                                          // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class UGbxNavMeshLayer*>               AssociatedLayers;                                  // 0x0040(0x0010)(Edit, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic)
-	class UGbxNavLinkData*                        Link;                                              // 0x0050(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("HavokTraversalData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"HavokTraversalData")
-	}
-	static class UHavokTraversalData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UHavokTraversalData>();
-	}
-};
-DUMPER7_ASSERTS_UHavokTraversalData;
 
 // Class GbxNav.GbxNavBlocker
 // 0x0000 (0x0390 - 0x0390)
@@ -592,15 +630,14 @@ public:
 DUMPER7_ASSERTS_UGbxNavChannel;
 
 // Class GbxNav.GbxNavCharacter
-// 0x0030 (0x0850 - 0x0820)
+// 0x0040 (0x0860 - 0x0820)
 class AGbxNavCharacter : public AGbxEngineCharacter
 {
 public:
-	class FName                                   ReplicatedStance;                                  // 0x0818(0x0008)(Net, ZeroConstructor, Transient, IsPlainOldData, RepNotify, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(EGbxNavLinkType NavLinkType)> OnNavLinkStarted;                    // 0x0820(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(EGbxNavLinkType NavLinkType)> OnNavLinkEnded;                      // 0x0830(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	class UGbxNavCharacterMovementComponent*      GbxNavMovement;                                    // 0x0840(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_848[0x8];                                      // 0x0848(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FReplicatedStance                      ReplicatedStance;                                  // 0x0818(0x0020)(Net, Transient, RepNotify, NoDestructor, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(EGbxNavLinkType NavLinkType)> OnNavLinkStarted;                    // 0x0838(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(EGbxNavLinkType NavLinkType)> OnNavLinkEnded;                      // 0x0848(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	class UGbxNavCharacterMovementComponent*      GbxNavMovement;                                    // 0x0858(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, EditConst, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 
 public:
 	void OnRep_Stance();
@@ -623,20 +660,20 @@ public:
 DUMPER7_ASSERTS_AGbxNavCharacter;
 
 // Class GbxNav.GbxNavCharacterMovementComponent
-// 0x0980 (0x1B40 - 0x11C0)
+// 0x09B0 (0x1B70 - 0x11C0)
 class UGbxNavCharacterMovementComponent : public UGbxEngineCharacterMovementComponent
 {
 public:
 	uint8                                         Pad_11C0[0xC8];                                    // 0x11C0(0x00C8)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxStanceUserState                    StanceState;                                       // 0x1288(0x0208)(BlueprintVisible, BlueprintReadOnly, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(const FGameDataHandleProperty_& OldStance, const FGameDataHandleProperty_& NewStance)> ComponentStanceEventBP; // 0x1490(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_14A0[0x18];                                    // 0x14A0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	class AGbxNavCharacter*                       GbxNavCharacterOwner;                              // 0x14B8(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_14C0[0x4A];                                    // 0x14C0(0x004A)(Fixing Size After Last Property [ Dumper-7 ])
-	EGbxNavCharacterType                          ReplicatedNavType;                                 // 0x150A(0x0001)(Net, ZeroConstructor, Transient, IsPlainOldData, RepNotify, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_150B[0x625];                                   // 0x150B(0x0625)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         MinTurnAngle;                                      // 0x1B30(0x0004)(Net, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_1B34[0xC];                                     // 0x1B34(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGbxStanceUserState                    StanceState;                                       // 0x1288(0x0238)(BlueprintVisible, BlueprintReadOnly, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(const FGameDataHandleProperty_& OldStance, const FGameDataHandleProperty_& NewStance)> ComponentStanceEventBP; // 0x14C0(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_14D0[0x18];                                    // 0x14D0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	class AGbxNavCharacter*                       GbxNavCharacterOwner;                              // 0x14E8(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_14F0[0x4A];                                    // 0x14F0(0x004A)(Fixing Size After Last Property [ Dumper-7 ])
+	EGbxNavCharacterType                          ReplicatedNavType;                                 // 0x153A(0x0001)(Net, ZeroConstructor, Transient, IsPlainOldData, RepNotify, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_153B[0x625];                                   // 0x153B(0x0625)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         MinTurnAngle;                                      // 0x1B60(0x0004)(Net, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_1B64[0xC];                                     // 0x1B64(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void OnRep_NavType();
@@ -1192,6 +1229,35 @@ public:
 };
 DUMPER7_ASSERTS_AGbxNavPainter;
 
+// Class GbxNav.GbxStanceUser
+// 0x0000 (0x0000 - 0x0000)
+class IGbxStanceUser final
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GbxStanceUser")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GbxStanceUser")
+	}
+	static class IGbxStanceUser* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IGbxStanceUser>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IGbxStanceUser;
+
 // Class GbxNav.GbxNavPainterComponent
 // 0x00B0 (0x0730 - 0x0680)
 class UGbxNavPainterComponent final : public UGbxNavBoxComponent
@@ -1230,26 +1296,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxNavPainterComponent;
-
-// Class GbxNav.NexusConfigStoreStanceUserData
-// 0x0000 (0x0390 - 0x0390)
-class UNexusConfigStoreStanceUserData final : public UNexusConfigStoreBasic
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("NexusConfigStoreStanceUserData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"NexusConfigStoreStanceUserData")
-	}
-	static class UNexusConfigStoreStanceUserData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UNexusConfigStoreStanceUserData>();
-	}
-};
-DUMPER7_ASSERTS_UNexusConfigStoreStanceUserData;
 
 // Class GbxNav.GbxNavPathTestActor
 // 0x0008 (0x0398 - 0x0390)
@@ -1322,6 +1368,34 @@ public:
 };
 DUMPER7_ASSERTS_AGbxNavSeed;
 
+// Class GbxNav.HavokTraversalData
+// 0x0028 (0x0058 - 0x0030)
+class UHavokTraversalData : public UDataAsset
+{
+public:
+	float                                         MaxPlanarAngle;                                    // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxRelativeSlopeAngle;                             // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         BaseCost;                                          // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class UGbxNavMeshLayer*>               AssociatedLayers;                                  // 0x0040(0x0010)(Edit, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic)
+	class UGbxNavLinkData*                        Link;                                              // 0x0050(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("HavokTraversalData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"HavokTraversalData")
+	}
+	static class UHavokTraversalData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UHavokTraversalData>();
+	}
+};
+DUMPER7_ASSERTS_UHavokTraversalData;
+
 // Class GbxNav.GbxNavSeedComponent
 // 0x0020 (0x0640 - 0x0620)
 class UGbxNavSeedComponent final : public UPrimitiveComponent
@@ -1344,40 +1418,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxNavSeedComponent;
-
-// Class GbxNav.HavokTraversalData_BalconyVault
-// 0x0030 (0x0088 - 0x0058)
-class UHavokTraversalData_BalconyVault final : public UHavokTraversalData
-{
-public:
-	float                                         MaxWallWidth;                                      // 0x0058(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MinWallHeight;                                     // 0x005C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxWallHeight;                                     // 0x0060(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MinDownwardTravelDistance;                         // 0x0064(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxDownwardTravelDistance;                         // 0x0068(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         HorizontalTravelDistance;                          // 0x006C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         VerticalApex;                                      // 0x0070(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         HandPlantAngle;                                    // 0x0074(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         HandPlantLeftExtent;                               // 0x0078(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         HandPlantRightExtent;                              // 0x007C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         HandPlantMaxProfileAngle;                          // 0x0080(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_84[0x4];                                       // 0x0084(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("HavokTraversalData_BalconyVault")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"HavokTraversalData_BalconyVault")
-	}
-	static class UHavokTraversalData_BalconyVault* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UHavokTraversalData_BalconyVault>();
-	}
-};
-DUMPER7_ASSERTS_UHavokTraversalData_BalconyVault;
 
 // Class GbxNav.GbxNavSettings
 // 0x00B0 (0x00E0 - 0x0030)
@@ -1534,6 +1574,40 @@ public:
 };
 DUMPER7_ASSERTS_UGbxNavSpawnPointComponent;
 
+// Class GbxNav.HavokTraversalData_BalconyVault
+// 0x0030 (0x0088 - 0x0058)
+class UHavokTraversalData_BalconyVault final : public UHavokTraversalData
+{
+public:
+	float                                         MaxWallWidth;                                      // 0x0058(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MinWallHeight;                                     // 0x005C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxWallHeight;                                     // 0x0060(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MinDownwardTravelDistance;                         // 0x0064(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxDownwardTravelDistance;                         // 0x0068(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         HorizontalTravelDistance;                          // 0x006C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         VerticalApex;                                      // 0x0070(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         HandPlantAngle;                                    // 0x0074(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         HandPlantLeftExtent;                               // 0x0078(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         HandPlantRightExtent;                              // 0x007C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         HandPlantMaxProfileAngle;                          // 0x0080(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_84[0x4];                                       // 0x0084(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("HavokTraversalData_BalconyVault")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"HavokTraversalData_BalconyVault")
+	}
+	static class UHavokTraversalData_BalconyVault* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UHavokTraversalData_BalconyVault>();
+	}
+};
+DUMPER7_ASSERTS_UHavokTraversalData_BalconyVault;
+
 // Class GbxNav.GbxNavSpawnPointPreviewComponent
 // 0x0000 (0x02B0 - 0x02B0)
 class UGbxNavSpawnPointPreviewComponent : public USpawnPointPreviewComponent
@@ -1553,38 +1627,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGbxNavSpawnPointPreviewComponent;
-
-// Class GbxNav.HavokTraversalData_ClimbUp
-// 0x0028 (0x0080 - 0x0058)
-class UHavokTraversalData_ClimbUp final : public UHavokTraversalData
-{
-public:
-	float                                         MinUpwardTravelDistance;                           // 0x0058(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxUpwardTravelDistance;                           // 0x005C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MinHorizontalTravelDistance;                       // 0x0060(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxHorizontalTravelDistance;                       // 0x0064(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         GrabAngle;                                         // 0x0068(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         GrabScanDepth;                                     // 0x006C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         GrabMaxProfileAngle;                               // 0x0070(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         VerticalLipHeight;                                 // 0x0074(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ResolveHangExtraDist;                              // 0x0078(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_7C[0x4];                                       // 0x007C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("HavokTraversalData_ClimbUp")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"HavokTraversalData_ClimbUp")
-	}
-	static class UHavokTraversalData_ClimbUp* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UHavokTraversalData_ClimbUp>();
-	}
-};
-DUMPER7_ASSERTS_UHavokTraversalData_ClimbUp;
 
 // Class GbxNav.GbxNavTestBoxComponent_DEPRECATED
 // 0x0000 (0x0660 - 0x0660)
@@ -1687,75 +1729,57 @@ public:
 };
 DUMPER7_ASSERTS_AGbxNavWorldSettings;
 
-// Class GbxNav.GbxStanceBlueprintLibrary
-// 0x0000 (0x0028 - 0x0028)
-class UGbxStanceBlueprintLibrary final : public UBlueprintFunctionLibrary
+// Class GbxNav.NexusConfigStoreStanceUserData
+// 0x0000 (0x0390 - 0x0390)
+class UNexusConfigStoreStanceUserData final : public UNexusConfigStoreBasic
 {
 public:
-	static bool CurrentStanceHasTag(const struct FGameplayTag& Tag, class UObject* OwnerContext);
-	static bool CurrentStanceQueryTags(const struct FGameplayTagQuery& Query, class UObject* OwnerContext);
-	static FGameDataHandleProperty_ GetCurrentStance(class UObject* OwnerContext);
-	static FGameDataHandleProperty_ GetStanceForTag(const struct FGameplayTag& Tag, class UObject* OwnerContext);
-	static void LockStance(class FName reason, class UObject* OwnerContext);
-	static bool StanceHasTag(const FGameDataHandleProperty_& StanceDef, const struct FGameplayTag& Tag);
-	static bool StanceQueryTags(const FGameDataHandleProperty_& StanceDef, const struct FGameplayTagQuery& Query);
-	static void UnlockStance(class FName reason, class UObject* OwnerContext);
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NexusConfigStoreStanceUserData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NexusConfigStoreStanceUserData")
+	}
+	static class UNexusConfigStoreStanceUserData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UNexusConfigStoreStanceUserData>();
+	}
+};
+DUMPER7_ASSERTS_UNexusConfigStoreStanceUserData;
+
+// Class GbxNav.HavokTraversalData_ClimbUp
+// 0x0028 (0x0080 - 0x0058)
+class UHavokTraversalData_ClimbUp final : public UHavokTraversalData
+{
+public:
+	float                                         MinUpwardTravelDistance;                           // 0x0058(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxUpwardTravelDistance;                           // 0x005C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MinHorizontalTravelDistance;                       // 0x0060(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxHorizontalTravelDistance;                       // 0x0064(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         GrabAngle;                                         // 0x0068(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         GrabScanDepth;                                     // 0x006C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         GrabMaxProfileAngle;                               // 0x0070(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         VerticalLipHeight;                                 // 0x0074(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ResolveHangExtraDist;                              // 0x0078(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_7C[0x4];                                       // 0x007C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GbxStanceBlueprintLibrary")
+		STATIC_CLASS_IMPL("HavokTraversalData_ClimbUp")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GbxStanceBlueprintLibrary")
+		STATIC_NAME_IMPL(L"HavokTraversalData_ClimbUp")
 	}
-	static class UGbxStanceBlueprintLibrary* GetDefaultObj()
+	static class UHavokTraversalData_ClimbUp* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGbxStanceBlueprintLibrary>();
+		return GetDefaultObjImpl<UHavokTraversalData_ClimbUp>();
 	}
 };
-DUMPER7_ASSERTS_UGbxStanceBlueprintLibrary;
-
-// Class GbxNav.HavokFlightNavGenerationSettings
-// 0x0068 (0x0098 - 0x0030)
-class UHavokFlightNavGenerationSettings final : public UDataAsset
-{
-public:
-	struct FHavokFlightNavStitchingSettings       StitchingSettings;                                 // 0x0030(0x0014)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FHavokFlightNavChunkSettings           ChunkSettings;                                     // 0x0044(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FHavokFlightNavMergingSettings         MergingSettings;                                   // 0x004C(0x0020)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	float                                         MinCellWidth;                                      // 0x006C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Border;                                            // 0x0070(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          UseBorderCells;                                    // 0x0074(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_75[0x3];                                       // 0x0075(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         MinRegionVolume;                                   // 0x0078(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          UseSeedPoints;                                     // 0x007C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_7D[0x3];                                       // 0x007D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         MinDistanceToSeedPoints;                           // 0x0080(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          PrecalcuateCellIterator;                           // 0x0084(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_85[0x3];                                       // 0x0085(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         MaxHorizontalRange;                                // 0x0088(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxVerticalRange;                                  // 0x008C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          DoParallelGenerations;                             // 0x0090(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          SaveInputSnapshot;                                 // 0x0091(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_92[0x6];                                       // 0x0092(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("HavokFlightNavGenerationSettings")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"HavokFlightNavGenerationSettings")
-	}
-	static class UHavokFlightNavGenerationSettings* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UHavokFlightNavGenerationSettings>();
-	}
-};
-DUMPER7_ASSERTS_UHavokFlightNavGenerationSettings;
+DUMPER7_ASSERTS_UHavokTraversalData_ClimbUp;
 
 // Class GbxNav.HavokTraversalData_DropDown
 // 0x0018 (0x0070 - 0x0058)

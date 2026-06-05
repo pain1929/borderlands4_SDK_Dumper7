@@ -17,90 +17,6 @@
 namespace SDK
 {
 
-// Function GbxUIUMG.GbxUIUMGButtonBase.SetButtonText
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGButtonBase::SetButtonText(const class FText& InText)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGButtonBase", "SetButtonText");
-
-	Params::GbxUIUMGButtonBase_SetButtonText Parms{};
-
-	Parms.InText = std::move(InText);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGButtonBase.UpdateButtonStyle
-// (Event, Protected, BlueprintEvent)
-
-void UGbxUIUMGButtonBase::UpdateButtonStyle()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGButtonBase", "UpdateButtonStyle");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function GbxUIUMG.GbxUIUMGButtonBase.UpdateButtonText
-// (Event, Protected, HasOutParams, BlueprintEvent)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGButtonBase::UpdateButtonText(const class FText& InText)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGButtonBase", "UpdateButtonText");
-
-	Params::GbxUIUMGButtonBase_UpdateButtonText Parms{};
-
-	Parms.InText = std::move(InText);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTabButtonBase.SetTabLabelInfo_Implementation
-// (Native, Protected, HasOutParams)
-// Parameters:
-// const struct FGbxUIUMGTabDescriptor&    TabLabelInfo                                           (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGTabButtonBase::SetTabLabelInfo_Implementation(const struct FGbxUIUMGTabDescriptor& TabLabelInfo)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGTabButtonBase", "SetTabLabelInfo_Implementation");
-
-	Params::GbxUIUMGTabButtonBase_SetTabLabelInfo_Implementation Parms{};
-
-	Parms.TabLabelInfo = std::move(TabLabelInfo);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
 // Function GbxUIUMG.AsyncAction_CreateWidgetAsync.CreateWidgetAsync
 // (Final, BlueprintCosmetic, Native, Static, Public, BlueprintCallable)
 // Parameters:
@@ -424,6 +340,59 @@ class FName UCommonUIExtensions::SuspendInputForPlayer(class APlayerController* 
 }
 
 
+// Function GbxUIUMG.GbxUIUMGTabButtonInterface.SetTabLabelInfo
+// (Native, Event, Public, HasOutParams, BlueprintEvent)
+// Parameters:
+// const struct FGbxUIUMGTabDescriptor&    TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+
+void IGbxUIUMGTabButtonInterface::SetTabLabelInfo(const struct FGbxUIUMGTabDescriptor& TabDescriptor)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = AsUObject()->Class->GetFunction("GbxUIUMGTabButtonInterface", "SetTabLabelInfo");
+
+	Params::GbxUIUMGTabButtonInterface_SetTabLabelInfo Parms{};
+
+	Parms.TabDescriptor = std::move(TabDescriptor);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	AsUObject()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIFunctionLibrary.Conv_TextToUIDisplayText
+// (Final, RequiredAPI, Native, Static, Public, HasOutParams, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// struct FGbxUIDisplayText                ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FGbxUIDisplayText UGbxUIFunctionLibrary::Conv_TextToUIDisplayText(const class FText& InText)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxUIFunctionLibrary", "Conv_TextToUIDisplayText");
+
+	Params::GbxUIFunctionLibrary_Conv_TextToUIDisplayText Parms{};
+
+	Parms.InText = std::move(InText);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
 // Function GbxUIUMG.GbxUIFunctionLibrary.GetColorFromColorBlindMode
 // (Final, RequiredAPI, Native, Static, Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintPure)
 // Parameters:
@@ -454,6 +423,74 @@ struct FLinearColor UGbxUIFunctionLibrary::GetColorFromColorBlindMode(const stru
 }
 
 
+// Function GbxUIUMG.GbxUIFunctionLibrary.GetWidgetDef
+// (Final, RequiredAPI, Native, Static, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const class UUserWidget*                Widget                                                 (ConstParm, Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// FGbxDefPtrProperty_                     ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+FGbxDefPtrProperty_ UGbxUIFunctionLibrary::GetWidgetDef(const class UUserWidget* Widget)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxUIFunctionLibrary", "GetWidgetDef");
+
+	Params::GbxUIFunctionLibrary_GetWidgetDef Parms{};
+
+	Parms.Widget = Widget;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIFunctionLibrary.PostUIAudioEvent
+// (Final, RequiredAPI, Native, Static, Public, HasOutParams, HasDefaults, BlueprintCallable)
+// Parameters:
+// class UObject*                          WorldContextObject                                     (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FGameplayTag&              EventTag                                               (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const FGbxDefPtrProperty_&              WidgetDef                                              (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class UWidget*                    TargetElement                                          (ConstParm, Parm, ZeroConstructor, InstancedReference, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FVector2D&                 position                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bOverridePosition                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FString&                    DebugName                                              (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FGbxAudioPlaybackInstance        ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FGbxAudioPlaybackInstance UGbxUIFunctionLibrary::PostUIAudioEvent(class UObject* WorldContextObject, const struct FGameplayTag& EventTag, const FGbxDefPtrProperty_& WidgetDef, const class UWidget* TargetElement, const struct FVector2D& position, bool bOverridePosition, const class FString& DebugName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxUIFunctionLibrary", "PostUIAudioEvent");
+
+	Params::GbxUIFunctionLibrary_PostUIAudioEvent Parms{};
+
+	Parms.WorldContextObject = WorldContextObject;
+	Parms.EventTag = std::move(EventTag);
+	Parms.WidgetDef = WidgetDef;
+	Parms.TargetElement = TargetElement;
+	Parms.position = std::move(position);
+	Parms.bOverridePosition = bOverridePosition;
+	Parms.DebugName = std::move(DebugName);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
 // Function GbxUIUMG.GbxUIUMGActivatableWidget.OnBoundActionButtonExecuted
 // (Event, Public, BlueprintEvent)
 
@@ -465,6 +502,240 @@ void UGbxUIUMGActivatableWidget::OnBoundActionButtonExecuted()
 		Func = Class->GetFunction("GbxUIUMGActivatableWidget", "OnBoundActionButtonExecuted");
 
 	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.SetGbxStyle
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// FGbxDefPtrProperty_                     InGbxStyle                                             (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGTextBlock::SetGbxStyle(FGbxDefPtrProperty_ InGbxStyle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTextBlock", "SetGbxStyle");
+
+	Params::GbxUIUMGTextBlock_SetGbxStyle Parms{};
+
+	Parms.InGbxStyle = InGbxStyle;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.SetTextColor
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FGbxUIColorSelect&         InColorSelect                                          (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGTextBlock::SetTextColor(const struct FGbxUIColorSelect& InColorSelect)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTextBlock", "SetTextColor");
+
+	Params::GbxUIUMGTextBlock_SetTextColor Parms{};
+
+	Parms.InColorSelect = std::move(InColorSelect);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.SetTextOutlineColor
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FGbxUIColorSelect&         InColorSelect                                          (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGTextBlock::SetTextOutlineColor(const struct FGbxUIColorSelect& InColorSelect)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTextBlock", "SetTextOutlineColor");
+
+	Params::GbxUIUMGTextBlock_SetTextOutlineColor Parms{};
+
+	Parms.InColorSelect = std::move(InColorSelect);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.SetTextOutlineSize
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// int32                                   InOutlineSize                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGTextBlock::SetTextOutlineSize(int32 InOutlineSize)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTextBlock", "SetTextOutlineSize");
+
+	Params::GbxUIUMGTextBlock_SetTextOutlineSize Parms{};
+
+	Parms.InOutlineSize = InOutlineSize;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.GetTextColor
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// struct FGbxUIColorSelect                ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+struct FGbxUIColorSelect UGbxUIUMGTextBlock::GetTextColor() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTextBlock", "GetTextColor");
+
+	Params::GbxUIUMGTextBlock_GetTextColor Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.GetTextOutlineColor
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// struct FGbxUIColorSelect                ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+struct FGbxUIColorSelect UGbxUIUMGTextBlock::GetTextOutlineColor() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTextBlock", "GetTextOutlineColor");
+
+	Params::GbxUIUMGTextBlock_GetTextOutlineColor Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.GetTextOutlineSize
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+int32 UGbxUIUMGTextBlock::GetTextOutlineSize() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTextBlock", "GetTextOutlineSize");
+
+	Params::GbxUIUMGTextBlock_GetTextOutlineSize Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGButtonBase.SetButtonText
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGButtonBase::SetButtonText(const class FText& InText)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGButtonBase", "SetButtonText");
+
+	Params::GbxUIUMGButtonBase_SetButtonText Parms{};
+
+	Parms.InText = std::move(InText);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGButtonBase.UpdateButtonStyle
+// (Event, Protected, BlueprintEvent)
+
+void UGbxUIUMGButtonBase::UpdateButtonStyle()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGButtonBase", "UpdateButtonStyle");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function GbxUIUMG.GbxUIUMGButtonBase.UpdateButtonText
+// (Event, Protected, HasOutParams, BlueprintEvent)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGButtonBase::UpdateButtonText(const class FText& InText)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGButtonBase", "UpdateButtonText");
+
+	Params::GbxUIUMGButtonBase_UpdateButtonText Parms{};
+
+	Parms.InText = std::move(InText);
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -515,60 +786,219 @@ void UGbxUIUMGButtonRemapping::UpdateButtonKeyBrush(const struct FSlateBrush& In
 }
 
 
-// Function GbxUIUMG.UIExtensionHandleFunctions.IsValid
-// (Final, BlueprintCosmetic, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsData
+// (Final, BlueprintCosmetic, Native, Protected, BlueprintCallable)
 // Parameters:
-// struct FUIExtensionHandle&              Handle                                                 (Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UObject*                          data                                                   (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FUIExtensionHandle               ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-bool UUIExtensionHandleFunctions::IsValid(struct FUIExtensionHandle& Handle)
+struct FUIExtensionHandle UUIExtensionSubsystem::K2_RegisterExtensionAsData(const struct FGameplayTag& ExtensionPointTag, class UObject* data, int32 priority)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("UIExtensionHandleFunctions", "IsValid");
+		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionAsData");
 
-	Params::UIExtensionHandleFunctions_IsValid Parms{};
+	Params::UIExtensionSubsystem_K2_RegisterExtensionAsData Parms{};
 
-	Parms.Handle = std::move(Handle);
+	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
+	Parms.data = data;
+	Parms.priority = priority;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
+	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
-
-	Handle = std::move(Parms.Handle);
 
 	return Parms.ReturnValue;
 }
 
 
-// Function GbxUIUMG.UIExtensionHandleFunctions.Unregister
-// (Final, BlueprintCosmetic, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsDataForContext
+// (Final, BlueprintCosmetic, Native, Protected, BlueprintCallable)
 // Parameters:
-// struct FUIExtensionHandle&              Handle                                                 (Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UObject*                          ContextObject                                          (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UObject*                          data                                                   (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FUIExtensionHandle               ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UUIExtensionHandleFunctions::Unregister(struct FUIExtensionHandle& Handle)
+struct FUIExtensionHandle UUIExtensionSubsystem::K2_RegisterExtensionAsDataForContext(const struct FGameplayTag& ExtensionPointTag, class UObject* ContextObject, class UObject* data, int32 priority)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("UIExtensionHandleFunctions", "Unregister");
+		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionAsDataForContext");
 
-	Params::UIExtensionHandleFunctions_Unregister Parms{};
+	Params::UIExtensionSubsystem_K2_RegisterExtensionAsDataForContext Parms{};
 
-	Parms.Handle = std::move(Handle);
+	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
+	Parms.ContextObject = ContextObject;
+	Parms.data = data;
+	Parms.priority = priority;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
+	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 
-	Handle = std::move(Parms.Handle);
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsWidget
+// (Final, BlueprintCosmetic, Native, Protected, BlueprintCallable)
+// Parameters:
+// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// TSubclassOf<class UUserWidget>          WidgetClass                                            (Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FUIExtensionHandle               ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+struct FUIExtensionHandle UUIExtensionSubsystem::K2_RegisterExtensionAsWidget(const struct FGameplayTag& ExtensionPointTag, TSubclassOf<class UUserWidget> WidgetClass, int32 priority)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionAsWidget");
+
+	Params::UIExtensionSubsystem_K2_RegisterExtensionAsWidget Parms{};
+
+	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
+	Parms.WidgetClass = WidgetClass;
+	Parms.priority = priority;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsWidgetForContext
+// (Final, BlueprintCosmetic, Native, Protected, BlueprintCallable)
+// Parameters:
+// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// TSubclassOf<class UUserWidget>          WidgetClass                                            (Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UObject*                          ContextObject                                          (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FUIExtensionHandle               ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+struct FUIExtensionHandle UUIExtensionSubsystem::K2_RegisterExtensionAsWidgetForContext(const struct FGameplayTag& ExtensionPointTag, TSubclassOf<class UUserWidget> WidgetClass, class UObject* ContextObject, int32 priority)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionAsWidgetForContext");
+
+	Params::UIExtensionSubsystem_K2_RegisterExtensionAsWidgetForContext Parms{};
+
+	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
+	Parms.WidgetClass = WidgetClass;
+	Parms.ContextObject = ContextObject;
+	Parms.priority = priority;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionPoint
+// (Final, BlueprintCosmetic, Native, Protected, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EUIExtensionPointMatch                  ExtensionPointTagMatchType                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const TArray<class UClass*>&            AllowedDataClasses                                     (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+// TDelegate<void(EUIExtensionAction Action, const struct FUIExtensionRequest& ExtensionRequest)>ExtensionCallback                                      (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FUIExtensionPointHandle          ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+struct FUIExtensionPointHandle UUIExtensionSubsystem::K2_RegisterExtensionPoint(const struct FGameplayTag& ExtensionPointTag, EUIExtensionPointMatch ExtensionPointTagMatchType, const TArray<class UClass*>& AllowedDataClasses, TDelegate<void(EUIExtensionAction Action, const struct FUIExtensionRequest& ExtensionRequest)> ExtensionCallback)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionPoint");
+
+	Params::UIExtensionSubsystem_K2_RegisterExtensionPoint Parms{};
+
+	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
+	Parms.ExtensionPointTagMatchType = ExtensionPointTagMatchType;
+	Parms.AllowedDataClasses = std::move(AllowedDataClasses);
+	Parms.ExtensionCallback = ExtensionCallback;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.UIExtensionSubsystem.UnregisterExtension
+// (Final, BlueprintCosmetic, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FUIExtensionHandle&        ExtensionHandle                                        (ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UUIExtensionSubsystem::UnregisterExtension(const struct FUIExtensionHandle& ExtensionHandle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UIExtensionSubsystem", "UnregisterExtension");
+
+	Params::UIExtensionSubsystem_UnregisterExtension Parms{};
+
+	Parms.ExtensionHandle = std::move(ExtensionHandle);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.UIExtensionSubsystem.UnregisterExtensionPoint
+// (Final, BlueprintCosmetic, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FUIExtensionPointHandle&   ExtensionPointHandle                                   (ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UUIExtensionSubsystem::UnregisterExtensionPoint(const struct FUIExtensionPointHandle& ExtensionPointHandle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("UIExtensionSubsystem", "UnregisterExtensionPoint");
+
+	Params::UIExtensionSubsystem_UnregisterExtensionPoint Parms{};
+
+	Parms.ExtensionPointHandle = std::move(ExtensionPointHandle);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -1081,6 +1511,44 @@ bool IGbxUIUMGExtensionPointWidgetInterface::IsExtensionPointWidgetEnabled() con
 }
 
 
+// Function GbxUIUMG.GbxUIUMGRichTextInlineWidget_Base.BP_OnInlineWidgetCreated
+// (Event, Public, BlueprintEvent)
+
+void UGbxUIUMGRichTextInlineWidget_Base::BP_OnInlineWidgetCreated()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGRichTextInlineWidget_Base", "BP_OnInlineWidgetCreated");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function GbxUIUMG.GbxUIUMGRichTextInlineWidget_Base.BP_OnWidgetSetSize
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// float                                   WantedSize                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   WidthOverride                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   HeightOverride                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGRichTextInlineWidget_Base::BP_OnWidgetSetSize(float WantedSize, float WidthOverride, float HeightOverride)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGRichTextInlineWidget_Base", "BP_OnWidgetSetSize");
+
+	Params::GbxUIUMGRichTextInlineWidget_Base_BP_OnWidgetSetSize Parms{};
+
+	Parms.WantedSize = WantedSize;
+	Parms.WidthOverride = WidthOverride;
+	Parms.HeightOverride = HeightOverride;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function GbxUIUMG.GbxUIUMGIndicatorManager.AddIndicator
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
@@ -1333,6 +1801,1037 @@ void UGbxUIUMGListViewItemWidget::OnTertiaryAction()
 	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.UIExtensionPointHandleFunctions.IsValid
+// (Final, BlueprintCosmetic, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// struct FUIExtensionPointHandle&         Handle                                                 (Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UUIExtensionPointHandleFunctions::IsValid(struct FUIExtensionPointHandle& Handle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("UIExtensionPointHandleFunctions", "IsValid");
+
+	Params::UIExtensionPointHandleFunctions_IsValid Parms{};
+
+	Parms.Handle = std::move(Handle);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	Handle = std::move(Parms.Handle);
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.UIExtensionPointHandleFunctions.Unregister
+// (Final, BlueprintCosmetic, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// struct FUIExtensionPointHandle&         Handle                                                 (Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UUIExtensionPointHandleFunctions::Unregister(struct FUIExtensionPointHandle& Handle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("UIExtensionPointHandleFunctions", "Unregister");
+
+	Params::UIExtensionPointHandleFunctions_Unregister Parms{};
+
+	Parms.Handle = std::move(Handle);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	Handle = std::move(Parms.Handle);
+}
+
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.AddUIPrototypeWidgetToPlayer
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class UObject*                    WorldContextObject                                     (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UUserWidget*                      Widget                                                 (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class ULocalPlayer*               LocalPlayerIn                                          (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGPlayerSubsystem::AddUIPrototypeWidgetToPlayer(const class UObject* WorldContextObject, class UUserWidget* Widget, const class ULocalPlayer* LocalPlayerIn)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxUIUMGPlayerSubsystem", "AddUIPrototypeWidgetToPlayer");
+
+	Params::GbxUIUMGPlayerSubsystem_AddUIPrototypeWidgetToPlayer Parms{};
+
+	Parms.WorldContextObject = WorldContextObject;
+	Parms.Widget = Widget;
+	Parms.LocalPlayerIn = LocalPlayerIn;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.AddUIStateToPlayer
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class UObject*                    WorldContextObject                                     (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class ULocalPlayer*               LocalPlayerIn                                          (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGPlayerSubsystem::AddUIStateToPlayer(const class UObject* WorldContextObject, const struct FGameplayTag& InState, const class ULocalPlayer* LocalPlayerIn)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxUIUMGPlayerSubsystem", "AddUIStateToPlayer");
+
+	Params::GbxUIUMGPlayerSubsystem_AddUIStateToPlayer Parms{};
+
+	Parms.WorldContextObject = WorldContextObject;
+	Parms.InState = std::move(InState);
+	Parms.LocalPlayerIn = LocalPlayerIn;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RemoveUIPrototypeWidgetToPlayer
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class UObject*                    WorldContextObject                                     (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UUserWidget*                      Widget                                                 (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class ULocalPlayer*               LocalPlayerIn                                          (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGPlayerSubsystem::RemoveUIPrototypeWidgetToPlayer(const class UObject* WorldContextObject, class UUserWidget* Widget, const class ULocalPlayer* LocalPlayerIn)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxUIUMGPlayerSubsystem", "RemoveUIPrototypeWidgetToPlayer");
+
+	Params::GbxUIUMGPlayerSubsystem_RemoveUIPrototypeWidgetToPlayer Parms{};
+
+	Parms.WorldContextObject = WorldContextObject;
+	Parms.Widget = Widget;
+	Parms.LocalPlayerIn = LocalPlayerIn;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RemoveUIStateToPlayer
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const class UObject*                    WorldContextObject                                     (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class ULocalPlayer*               LocalPlayerIn                                          (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGPlayerSubsystem::RemoveUIStateToPlayer(const class UObject* WorldContextObject, const struct FGameplayTag& InState, const class ULocalPlayer* LocalPlayerIn)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxUIUMGPlayerSubsystem", "RemoveUIStateToPlayer");
+
+	Params::GbxUIUMGPlayerSubsystem_RemoveUIStateToPlayer Parms{};
+
+	Parms.WorldContextObject = WorldContextObject;
+	Parms.InState = std::move(InState);
+	Parms.LocalPlayerIn = LocalPlayerIn;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.GetUIPrototypeContainerWidget
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// class UGbxUIUMGPrototypeContainerWidget*ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class UGbxUIUMGPrototypeContainerWidget* UGbxUIUMGPlayerSubsystem::GetUIPrototypeContainerWidget()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "GetUIPrototypeContainerWidget");
+
+	Params::GbxUIUMGPlayerSubsystem_GetUIPrototypeContainerWidget Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.HasUIState
+// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// const struct FGameplayTag&              InState                                                (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxUIUMGPlayerSubsystem::HasUIState(const struct FGameplayTag& InState) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "HasUIState");
+
+	Params::GbxUIUMGPlayerSubsystem_HasUIState Parms{};
+
+	Parms.InState = std::move(InState);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateAdd
+// (Final, Native, Public, BlueprintCallable, Const)
+// Parameters:
+// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGPlayerSubsystem::RequestStateAdd(const struct FGameplayTag& InState) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "RequestStateAdd");
+
+	Params::GbxUIUMGPlayerSubsystem_RequestStateAdd Parms{};
+
+	Parms.InState = std::move(InState);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateRemove
+// (Final, Native, Public, BlueprintCallable, Const)
+// Parameters:
+// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGPlayerSubsystem::RequestStateRemove(const struct FGameplayTag& InState) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "RequestStateRemove");
+
+	Params::GbxUIUMGPlayerSubsystem_RequestStateRemove Parms{};
+
+	Parms.InState = std::move(InState);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateToggle
+// (Final, Native, Public, BlueprintCallable, Const)
+// Parameters:
+// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGPlayerSubsystem::RequestStateToggle(const struct FGameplayTag& InState) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "RequestStateToggle");
+
+	Params::GbxUIUMGPlayerSubsystem_RequestStateToggle Parms{};
+
+	Parms.InState = std::move(InState);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGRichTextInlineWidgetDecorator_Glyph.HandleControlMappingRebuilt
+// (Final, Native, Private)
+
+void UGbxUIUMGRichTextInlineWidgetDecorator_Glyph::HandleControlMappingRebuilt()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGRichTextInlineWidgetDecorator_Glyph", "HandleControlMappingRebuilt");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGRotator.BP_OnDefaultOptionSpecified
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// int32                                   DefaultOptionIndex                                     (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGRotator::BP_OnDefaultOptionSpecified(int32 DefaultOptionIndex)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGRotator", "BP_OnDefaultOptionSpecified");
+
+	Params::GbxUIUMGRotator_BP_OnDefaultOptionSpecified Parms{};
+
+	Parms.DefaultOptionIndex = DefaultOptionIndex;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTabButtonBase.SetTabLabelInfo_Implementation
+// (Native, Protected, HasOutParams)
+// Parameters:
+// const struct FGbxUIUMGTabDescriptor&    TabLabelInfo                                           (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGTabButtonBase::SetTabLabelInfo_Implementation(const struct FGbxUIUMGTabDescriptor& TabLabelInfo)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTabButtonBase", "SetTabLabelInfo_Implementation");
+
+	Params::GbxUIUMGTabButtonBase_SetTabLabelInfo_Implementation Parms{};
+
+	Parms.TabLabelInfo = std::move(TabLabelInfo);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.GetVisibleTabCount
+// (Final, Native, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+int32 UGbxUIUMGTabListWidgetBase::GetVisibleTabCount()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "GetVisibleTabCount");
+
+	Params::GbxUIUMGTabListWidgetBase_GetVisibleTabCount Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsTabVisible
+// (Final, Native, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// class FName                             TabId                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxUIUMGTabListWidgetBase::IsTabVisible(class FName TabId)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "IsTabVisible");
+
+	Params::GbxUIUMGTabListWidgetBase_IsTabVisible Parms{};
+
+	Parms.TabId = TabId;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.RegisterDynamicTab
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FGbxUIUMGTabDescriptor&    TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxUIUMGTabListWidgetBase::RegisterDynamicTab(const struct FGbxUIUMGTabDescriptor& TabDescriptor)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "RegisterDynamicTab");
+
+	Params::GbxUIUMGTabListWidgetBase_RegisterDynamicTab Parms{};
+
+	Parms.TabDescriptor = std::move(TabDescriptor);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.SetTabHiddenState
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// class FName                             TabNameID                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bHidden                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGTabListWidgetBase::SetTabHiddenState(class FName TabNameID, bool bHidden)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "SetTabHiddenState");
+
+	Params::GbxUIUMGTabListWidgetBase_SetTabHiddenState Parms{};
+
+	Parms.TabNameID = TabNameID;
+	Parms.bHidden = bHidden;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.GetPreregisteredTabInfo
+// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// const class FName                       TabNameID                                              (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FGbxUIUMGTabDescriptor*          OutTabInfo                                             (Parm, OutParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxUIUMGTabListWidgetBase::GetPreregisteredTabInfo(const class FName TabNameID, struct FGbxUIUMGTabDescriptor* OutTabInfo) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "GetPreregisteredTabInfo");
+
+	Params::GbxUIUMGTabListWidgetBase_GetPreregisteredTabInfo Parms{};
+
+	Parms.TabNameID = TabNameID;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (OutTabInfo != nullptr)
+		*OutTabInfo = std::move(Parms.OutTabInfo);
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsFirstTabActive
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxUIUMGTabListWidgetBase::IsFirstTabActive() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "IsFirstTabActive");
+
+	Params::GbxUIUMGTabListWidgetBase_IsFirstTabActive Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsLastTabActive
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxUIUMGTabListWidgetBase::IsLastTabActive() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "IsLastTabActive");
+
+	Params::GbxUIUMGTabListWidgetBase_IsLastTabActive Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGTickWidget.BP_TickWidget
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// float                                   DeltaTime                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void IGbxUIUMGTickWidget::BP_TickWidget(float DeltaTime)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = AsUObject()->Class->GetFunction("GbxUIUMGTickWidget", "BP_TickWidget");
+
+	Params::GbxUIUMGTickWidget_BP_TickWidget Parms{};
+
+	Parms.DeltaTime = DeltaTime;
+
+	AsUObject()->ProcessEvent(Func, &Parms);
+}
+
+
+// Function GbxUIUMG.GbxUIUMGViewModelWidget.CreateAndRegisterViewModel
+// (Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// TSubclassOf<class UGbxUIUMGViewModel>   ViewModelClass                                         (Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UGbxUIUMGViewModel*&              ViewModel                                              (Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void IGbxUIUMGViewModelWidget::CreateAndRegisterViewModel(TSubclassOf<class UGbxUIUMGViewModel> ViewModelClass, class UGbxUIUMGViewModel*& ViewModel)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = AsUObject()->Class->GetFunction("GbxUIUMGViewModelWidget", "CreateAndRegisterViewModel");
+
+	Params::GbxUIUMGViewModelWidget_CreateAndRegisterViewModel Parms{};
+
+	Parms.ViewModelClass = ViewModelClass;
+	Parms.ViewModel = ViewModel;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	AsUObject()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	ViewModel = Parms.ViewModel;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGViewModelWidget.RefreshDynamicBindings
+// (Native, Public, BlueprintCallable)
+
+void IGbxUIUMGViewModelWidget::RefreshDynamicBindings()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = AsUObject()->Class->GetFunction("GbxUIUMGViewModelWidget", "RefreshDynamicBindings");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	AsUObject()->ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGViewModelWidget.RegisterViewModel
+// (Native, Public, BlueprintCallable)
+// Parameters:
+// class UGbxUIUMGViewModel*               ViewModel                                              (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void IGbxUIUMGViewModelWidget::RegisterViewModel(class UGbxUIUMGViewModel* ViewModel)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = AsUObject()->Class->GetFunction("GbxUIUMGViewModelWidget", "RegisterViewModel");
+
+	Params::GbxUIUMGViewModelWidget_RegisterViewModel Parms{};
+
+	Parms.ViewModel = ViewModel;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	AsUObject()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidgetFactory.FindWidgetClassForData
+// (Native, Event, Public, BlueprintEvent, Const)
+// Parameters:
+// const class UObject*                    data                                                   (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// TSubclassOf<class UUserWidget>          ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+TSubclassOf<class UUserWidget> UGbxUIUMGWidgetFactory::FindWidgetClassForData(const class UObject* data) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidgetFactory", "FindWidgetClassForData");
+
+	Params::GbxUIUMGWidgetFactory_FindWidgetClassForData Parms{};
+
+	Parms.data = data;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidgetFactory.FindWidgetClassForSoftClassPtr
+// (Native, Event, Public, HasOutParams, BlueprintEvent, Const)
+// Parameters:
+// const TSoftClassPtr<class UClass>&      SoftClassPtr                                           (ConstParm, Parm, OutParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// TSubclassOf<class UUserWidget>          ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+TSubclassOf<class UUserWidget> UGbxUIUMGWidgetFactory::FindWidgetClassForSoftClassPtr(const TSoftClassPtr<class UClass>& SoftClassPtr) const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidgetFactory", "FindWidgetClassForSoftClassPtr");
+
+	Params::GbxUIUMGWidgetFactory_FindWidgetClassForSoftClassPtr Parms{};
+
+	Parms.SoftClassPtr = SoftClassPtr;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidget_SafeZoneEditor.RefreshResetButtonEnabled
+// (Final, Native, Private, BlueprintCallable)
+
+void UGbxUIUMGWidget_SafeZoneEditor::RefreshResetButtonEnabled()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidget_SafeZoneEditor", "RefreshResetButtonEnabled");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.ApplyChanges
+// (Native, Protected, BlueprintCallable)
+
+void UGbxUIUMGWidget_Settings::ApplyChanges()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "ApplyChanges");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.AttemptToPopNavigation
+// (Final, Native, Protected, BlueprintCallable)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxUIUMGWidget_Settings::AttemptToPopNavigation()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "AttemptToPopNavigation");
+
+	Params::GbxUIUMGWidget_Settings_AttemptToPopNavigation Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.CancelChanges
+// (Native, Protected, BlueprintCallable)
+
+void UGbxUIUMGWidget_Settings::CancelChanges()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "CancelChanges");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.GetSettingCollection
+// (Final, Native, Protected, HasOutParams, BlueprintCallable)
+// Parameters:
+// class FName                             SettingDevName                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool*                                   HasAnySettings                                         (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UGameSettingCollection*           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class UGameSettingCollection* UGbxUIUMGWidget_Settings::GetSettingCollection(class FName SettingDevName, bool* HasAnySettings)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "GetSettingCollection");
+
+	Params::GbxUIUMGWidget_Settings_GetSettingCollection Parms{};
+
+	Parms.SettingDevName = SettingDevName;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (HasAnySettings != nullptr)
+		*HasAnySettings = Parms.HasAnySettings;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.NavigateToSetting
+// (Final, Native, Protected, BlueprintCallable)
+// Parameters:
+// class FName                             SettingDevName                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGWidget_Settings::NavigateToSetting(class FName SettingDevName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "NavigateToSetting");
+
+	Params::GbxUIUMGWidget_Settings_NavigateToSetting Parms{};
+
+	Parms.SettingDevName = SettingDevName;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.NavigateToSettings
+// (Final, Native, Protected, HasOutParams, BlueprintCallable)
+// Parameters:
+// const TArray<class FName>&              SettingDevNames                                        (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGWidget_Settings::NavigateToSettings(const TArray<class FName>& SettingDevNames)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "NavigateToSettings");
+
+	Params::GbxUIUMGWidget_Settings_NavigateToSettings Parms{};
+
+	Parms.SettingDevNames = std::move(SettingDevNames);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.OnSettingsDirtyStateChanged
+// (Native, Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bSettingsDirty                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxUIUMGWidget_Settings::OnSettingsDirtyStateChanged(bool bSettingsDirty)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "OnSettingsDirtyStateChanged");
+
+	Params::GbxUIUMGWidget_Settings_OnSettingsDirtyStateChanged Parms{};
+
+	Parms.bSettingsDirty = bSettingsDirty;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.HaveSettingsBeenChanged
+// (Final, Native, Protected, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxUIUMGWidget_Settings::HaveSettingsBeenChanged() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "HaveSettingsBeenChanged");
+
+	Params::GbxUIUMGWidget_Settings_HaveSettingsBeenChanged Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.NexusConfigStoreUITextStyles.GetTypeFaceNames
+// (Final, Native, Static, Public, HasOutParams)
+// Parameters:
+// class UObject*                          EditObject                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// TArray<class FName>*                    OutNames                                               (Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+
+void UNexusConfigStoreUITextStyles::GetTypeFaceNames(class UObject* EditObject, TArray<class FName>* OutNames)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("NexusConfigStoreUITextStyles", "GetTypeFaceNames");
+
+	Params::NexusConfigStoreUITextStyles_GetTypeFaceNames Parms{};
+
+	Parms.EditObject = EditObject;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (OutNames != nullptr)
+		*OutNames = std::move(Parms.OutNames);
+}
+
+
+// Function GbxUIUMG.PrimaryGameLayout.RegisterLayer
+// (Final, Native, Protected, BlueprintCallable)
+// Parameters:
+// const struct FGameplayTag&              LayerTag                                               (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UCommonActivatableWidgetContainerBase*LayerWidget                                            (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UPrimaryGameLayout::RegisterLayer(const struct FGameplayTag& LayerTag, class UCommonActivatableWidgetContainerBase* LayerWidget)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("PrimaryGameLayout", "RegisterLayer");
+
+	Params::PrimaryGameLayout_RegisterLayer Parms{};
+
+	Parms.LayerTag = std::move(LayerTag);
+	Parms.LayerWidget = LayerWidget;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxUIUMG.UIExtensionHandleFunctions.IsValid
+// (Final, BlueprintCosmetic, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// struct FUIExtensionHandle&              Handle                                                 (Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UUIExtensionHandleFunctions::IsValid(struct FUIExtensionHandle& Handle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("UIExtensionHandleFunctions", "IsValid");
+
+	Params::UIExtensionHandleFunctions_IsValid Parms{};
+
+	Parms.Handle = std::move(Handle);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	Handle = std::move(Parms.Handle);
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxUIUMG.UIExtensionHandleFunctions.Unregister
+// (Final, BlueprintCosmetic, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// struct FUIExtensionHandle&              Handle                                                 (Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UUIExtensionHandleFunctions::Unregister(struct FUIExtensionHandle& Handle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("UIExtensionHandleFunctions", "Unregister");
+
+	Params::UIExtensionHandleFunctions_Unregister Parms{};
+
+	Parms.Handle = std::move(Handle);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	Handle = std::move(Parms.Handle);
 }
 
 
@@ -2433,1415 +3932,6 @@ struct FVector UGbxUIUMGIndicatorDescriptor::GetWorldPositionOffset() const
 	Func->FunctionFlags = Flgs;
 
 	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.AddUIPrototypeWidgetToPlayer
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class UObject*                    WorldContextObject                                     (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UUserWidget*                      Widget                                                 (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class ULocalPlayer*               LocalPlayerIn                                          (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGPlayerSubsystem::AddUIPrototypeWidgetToPlayer(const class UObject* WorldContextObject, class UUserWidget* Widget, const class ULocalPlayer* LocalPlayerIn)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxUIUMGPlayerSubsystem", "AddUIPrototypeWidgetToPlayer");
-
-	Params::GbxUIUMGPlayerSubsystem_AddUIPrototypeWidgetToPlayer Parms{};
-
-	Parms.WorldContextObject = WorldContextObject;
-	Parms.Widget = Widget;
-	Parms.LocalPlayerIn = LocalPlayerIn;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.AddUIStateToPlayer
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class UObject*                    WorldContextObject                                     (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class ULocalPlayer*               LocalPlayerIn                                          (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGPlayerSubsystem::AddUIStateToPlayer(const class UObject* WorldContextObject, const struct FGameplayTag& InState, const class ULocalPlayer* LocalPlayerIn)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxUIUMGPlayerSubsystem", "AddUIStateToPlayer");
-
-	Params::GbxUIUMGPlayerSubsystem_AddUIStateToPlayer Parms{};
-
-	Parms.WorldContextObject = WorldContextObject;
-	Parms.InState = std::move(InState);
-	Parms.LocalPlayerIn = LocalPlayerIn;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RemoveUIPrototypeWidgetToPlayer
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class UObject*                    WorldContextObject                                     (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UUserWidget*                      Widget                                                 (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class ULocalPlayer*               LocalPlayerIn                                          (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGPlayerSubsystem::RemoveUIPrototypeWidgetToPlayer(const class UObject* WorldContextObject, class UUserWidget* Widget, const class ULocalPlayer* LocalPlayerIn)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxUIUMGPlayerSubsystem", "RemoveUIPrototypeWidgetToPlayer");
-
-	Params::GbxUIUMGPlayerSubsystem_RemoveUIPrototypeWidgetToPlayer Parms{};
-
-	Parms.WorldContextObject = WorldContextObject;
-	Parms.Widget = Widget;
-	Parms.LocalPlayerIn = LocalPlayerIn;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RemoveUIStateToPlayer
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const class UObject*                    WorldContextObject                                     (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class ULocalPlayer*               LocalPlayerIn                                          (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGPlayerSubsystem::RemoveUIStateToPlayer(const class UObject* WorldContextObject, const struct FGameplayTag& InState, const class ULocalPlayer* LocalPlayerIn)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxUIUMGPlayerSubsystem", "RemoveUIStateToPlayer");
-
-	Params::GbxUIUMGPlayerSubsystem_RemoveUIStateToPlayer Parms{};
-
-	Parms.WorldContextObject = WorldContextObject;
-	Parms.InState = std::move(InState);
-	Parms.LocalPlayerIn = LocalPlayerIn;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.GetUIPrototypeContainerWidget
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// class UGbxUIUMGPrototypeContainerWidget*ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class UGbxUIUMGPrototypeContainerWidget* UGbxUIUMGPlayerSubsystem::GetUIPrototypeContainerWidget()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "GetUIPrototypeContainerWidget");
-
-	Params::GbxUIUMGPlayerSubsystem_GetUIPrototypeContainerWidget Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.HasUIState
-// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// const struct FGameplayTag&              InState                                                (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxUIUMGPlayerSubsystem::HasUIState(const struct FGameplayTag& InState) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "HasUIState");
-
-	Params::GbxUIUMGPlayerSubsystem_HasUIState Parms{};
-
-	Parms.InState = std::move(InState);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateAdd
-// (Final, Native, Public, BlueprintCallable, Const)
-// Parameters:
-// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGPlayerSubsystem::RequestStateAdd(const struct FGameplayTag& InState) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "RequestStateAdd");
-
-	Params::GbxUIUMGPlayerSubsystem_RequestStateAdd Parms{};
-
-	Parms.InState = std::move(InState);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateRemove
-// (Final, Native, Public, BlueprintCallable, Const)
-// Parameters:
-// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGPlayerSubsystem::RequestStateRemove(const struct FGameplayTag& InState) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "RequestStateRemove");
-
-	Params::GbxUIUMGPlayerSubsystem_RequestStateRemove Parms{};
-
-	Parms.InState = std::move(InState);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateToggle
-// (Final, Native, Public, BlueprintCallable, Const)
-// Parameters:
-// const struct FGameplayTag&              InState                                                (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGPlayerSubsystem::RequestStateToggle(const struct FGameplayTag& InState) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGPlayerSubsystem", "RequestStateToggle");
-
-	Params::GbxUIUMGPlayerSubsystem_RequestStateToggle Parms{};
-
-	Parms.InState = std::move(InState);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGRichTextInlineWidget_Base.BP_OnInlineWidgetCreated
-// (Event, Public, BlueprintEvent)
-
-void UGbxUIUMGRichTextInlineWidget_Base::BP_OnInlineWidgetCreated()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGRichTextInlineWidget_Base", "BP_OnInlineWidgetCreated");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function GbxUIUMG.GbxUIUMGRichTextInlineWidget_Base.BP_OnWidgetSetSize
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// float                                   WantedSize                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// float                                   WidthOverride                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// float                                   HeightOverride                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGRichTextInlineWidget_Base::BP_OnWidgetSetSize(float WantedSize, float WidthOverride, float HeightOverride)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGRichTextInlineWidget_Base", "BP_OnWidgetSetSize");
-
-	Params::GbxUIUMGRichTextInlineWidget_Base_BP_OnWidgetSetSize Parms{};
-
-	Parms.WantedSize = WantedSize;
-	Parms.WidthOverride = WidthOverride;
-	Parms.HeightOverride = HeightOverride;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function GbxUIUMG.GbxUIUMGRotator.BP_OnDefaultOptionSpecified
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// int32                                   DefaultOptionIndex                                     (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGRotator::BP_OnDefaultOptionSpecified(int32 DefaultOptionIndex)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGRotator", "BP_OnDefaultOptionSpecified");
-
-	Params::GbxUIUMGRotator_BP_OnDefaultOptionSpecified Parms{};
-
-	Parms.DefaultOptionIndex = DefaultOptionIndex;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.SetTextColor
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FGbxUIColorSelect&         InColorSelect                                          (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGStyledTextBlock::SetTextColor(const struct FGbxUIColorSelect& InColorSelect)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGStyledTextBlock", "SetTextColor");
-
-	Params::GbxUIUMGStyledTextBlock_SetTextColor Parms{};
-
-	Parms.InColorSelect = std::move(InColorSelect);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.SetTextOutlineColor
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FGbxUIColorSelect&         InColorSelect                                          (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGStyledTextBlock::SetTextOutlineColor(const struct FGbxUIColorSelect& InColorSelect)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGStyledTextBlock", "SetTextOutlineColor");
-
-	Params::GbxUIUMGStyledTextBlock_SetTextOutlineColor Parms{};
-
-	Parms.InColorSelect = std::move(InColorSelect);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.SetTextOutlineSize
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FGbxUINullableInt&         InOutlineSize                                          (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGStyledTextBlock::SetTextOutlineSize(const struct FGbxUINullableInt& InOutlineSize)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGStyledTextBlock", "SetTextOutlineSize");
-
-	Params::GbxUIUMGStyledTextBlock_SetTextOutlineSize Parms{};
-
-	Parms.InOutlineSize = std::move(InOutlineSize);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.SetUIText
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FGbxUIDisplayText&         InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGStyledTextBlock::SetUIText(const struct FGbxUIDisplayText& InText)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGStyledTextBlock", "SetUIText");
-
-	Params::GbxUIUMGStyledTextBlock_SetUIText Parms{};
-
-	Parms.InText = std::move(InText);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.GetTextColor
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// struct FGbxUIColorSelect                ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-struct FGbxUIColorSelect UGbxUIUMGStyledTextBlock::GetTextColor() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGStyledTextBlock", "GetTextColor");
-
-	Params::GbxUIUMGStyledTextBlock_GetTextColor Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.GetTextOutlineColor
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// struct FGbxUIColorSelect                ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-struct FGbxUIColorSelect UGbxUIUMGStyledTextBlock::GetTextOutlineColor() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGStyledTextBlock", "GetTextOutlineColor");
-
-	Params::GbxUIUMGStyledTextBlock_GetTextOutlineColor Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.GetTextOutlineSize
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// struct FGbxUINullableInt                ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, NativeAccessSpecifierPublic)
-
-struct FGbxUINullableInt UGbxUIUMGStyledTextBlock::GetTextOutlineSize() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGStyledTextBlock", "GetTextOutlineSize");
-
-	Params::GbxUIUMGStyledTextBlock_GetTextOutlineSize Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.GetUIText
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// const struct FGbxUIDisplayText          ReturnValue                                            (ConstParm, Parm, OutParm, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-const struct FGbxUIDisplayText UGbxUIUMGStyledTextBlock::GetUIText() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGStyledTextBlock", "GetUIText");
-
-	Params::GbxUIUMGStyledTextBlock_GetUIText Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTabButtonInterface.SetTabLabelInfo
-// (Native, Event, Public, HasOutParams, BlueprintEvent)
-// Parameters:
-// const struct FGbxUIUMGTabDescriptor&    TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-
-void IGbxUIUMGTabButtonInterface::SetTabLabelInfo(const struct FGbxUIUMGTabDescriptor& TabDescriptor)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = AsUObject()->Class->GetFunction("GbxUIUMGTabButtonInterface", "SetTabLabelInfo");
-
-	Params::GbxUIUMGTabButtonInterface_SetTabLabelInfo Parms{};
-
-	Parms.TabDescriptor = std::move(TabDescriptor);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	AsUObject()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.GetVisibleTabCount
-// (Final, Native, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-int32 UGbxUIUMGTabListWidgetBase::GetVisibleTabCount()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "GetVisibleTabCount");
-
-	Params::GbxUIUMGTabListWidgetBase_GetVisibleTabCount Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsTabVisible
-// (Final, Native, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// class FName                             TabId                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxUIUMGTabListWidgetBase::IsTabVisible(class FName TabId)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "IsTabVisible");
-
-	Params::GbxUIUMGTabListWidgetBase_IsTabVisible Parms{};
-
-	Parms.TabId = TabId;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.RegisterDynamicTab
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FGbxUIUMGTabDescriptor&    TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxUIUMGTabListWidgetBase::RegisterDynamicTab(const struct FGbxUIUMGTabDescriptor& TabDescriptor)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "RegisterDynamicTab");
-
-	Params::GbxUIUMGTabListWidgetBase_RegisterDynamicTab Parms{};
-
-	Parms.TabDescriptor = std::move(TabDescriptor);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.SetTabHiddenState
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// class FName                             TabNameID                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bHidden                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGTabListWidgetBase::SetTabHiddenState(class FName TabNameID, bool bHidden)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "SetTabHiddenState");
-
-	Params::GbxUIUMGTabListWidgetBase_SetTabHiddenState Parms{};
-
-	Parms.TabNameID = TabNameID;
-	Parms.bHidden = bHidden;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.GetPreregisteredTabInfo
-// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// const class FName                       TabNameID                                              (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FGbxUIUMGTabDescriptor*          OutTabInfo                                             (Parm, OutParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxUIUMGTabListWidgetBase::GetPreregisteredTabInfo(const class FName TabNameID, struct FGbxUIUMGTabDescriptor* OutTabInfo) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "GetPreregisteredTabInfo");
-
-	Params::GbxUIUMGTabListWidgetBase_GetPreregisteredTabInfo Parms{};
-
-	Parms.TabNameID = TabNameID;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (OutTabInfo != nullptr)
-		*OutTabInfo = std::move(Parms.OutTabInfo);
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsFirstTabActive
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxUIUMGTabListWidgetBase::IsFirstTabActive() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "IsFirstTabActive");
-
-	Params::GbxUIUMGTabListWidgetBase_IsFirstTabActive Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsLastTabActive
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxUIUMGTabListWidgetBase::IsLastTabActive() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGTabListWidgetBase", "IsLastTabActive");
-
-	Params::GbxUIUMGTabListWidgetBase_IsLastTabActive Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGTickWidget.BP_TickWidget
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// float                                   DeltaTime                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void IGbxUIUMGTickWidget::BP_TickWidget(float DeltaTime)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = AsUObject()->Class->GetFunction("GbxUIUMGTickWidget", "BP_TickWidget");
-
-	Params::GbxUIUMGTickWidget_BP_TickWidget Parms{};
-
-	Parms.DeltaTime = DeltaTime;
-
-	AsUObject()->ProcessEvent(Func, &Parms);
-}
-
-
-// Function GbxUIUMG.GbxUIUMGViewModelWidget.CreateAndRegisterViewModel
-// (Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// TSubclassOf<class UGbxUIUMGViewModel>   ViewModelClass                                         (Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UGbxUIUMGViewModel*&              ViewModel                                              (Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void IGbxUIUMGViewModelWidget::CreateAndRegisterViewModel(TSubclassOf<class UGbxUIUMGViewModel> ViewModelClass, class UGbxUIUMGViewModel*& ViewModel)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = AsUObject()->Class->GetFunction("GbxUIUMGViewModelWidget", "CreateAndRegisterViewModel");
-
-	Params::GbxUIUMGViewModelWidget_CreateAndRegisterViewModel Parms{};
-
-	Parms.ViewModelClass = ViewModelClass;
-	Parms.ViewModel = ViewModel;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	AsUObject()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	ViewModel = Parms.ViewModel;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGViewModelWidget.RefreshDynamicBindings
-// (Native, Public, BlueprintCallable)
-
-void IGbxUIUMGViewModelWidget::RefreshDynamicBindings()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = AsUObject()->Class->GetFunction("GbxUIUMGViewModelWidget", "RefreshDynamicBindings");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	AsUObject()->ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGViewModelWidget.RegisterViewModel
-// (Native, Public, BlueprintCallable)
-// Parameters:
-// class UGbxUIUMGViewModel*               ViewModel                                              (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void IGbxUIUMGViewModelWidget::RegisterViewModel(class UGbxUIUMGViewModel* ViewModel)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = AsUObject()->Class->GetFunction("GbxUIUMGViewModelWidget", "RegisterViewModel");
-
-	Params::GbxUIUMGViewModelWidget_RegisterViewModel Parms{};
-
-	Parms.ViewModel = ViewModel;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	AsUObject()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidgetFactory.FindWidgetClassForData
-// (Native, Event, Public, BlueprintEvent, Const)
-// Parameters:
-// const class UObject*                    data                                                   (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// TSubclassOf<class UUserWidget>          ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-TSubclassOf<class UUserWidget> UGbxUIUMGWidgetFactory::FindWidgetClassForData(const class UObject* data) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidgetFactory", "FindWidgetClassForData");
-
-	Params::GbxUIUMGWidgetFactory_FindWidgetClassForData Parms{};
-
-	Parms.data = data;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidgetFactory.FindWidgetClassForSoftClassPtr
-// (Native, Event, Public, HasOutParams, BlueprintEvent, Const)
-// Parameters:
-// const TSoftClassPtr<class UClass>&      SoftClassPtr                                           (ConstParm, Parm, OutParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// TSubclassOf<class UUserWidget>          ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-TSubclassOf<class UUserWidget> UGbxUIUMGWidgetFactory::FindWidgetClassForSoftClassPtr(const TSoftClassPtr<class UClass>& SoftClassPtr) const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidgetFactory", "FindWidgetClassForSoftClassPtr");
-
-	Params::GbxUIUMGWidgetFactory_FindWidgetClassForSoftClassPtr Parms{};
-
-	Parms.SoftClassPtr = SoftClassPtr;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidget_SafeZoneEditor.RefreshResetButtonEnabled
-// (Final, Native, Private, BlueprintCallable)
-
-void UGbxUIUMGWidget_SafeZoneEditor::RefreshResetButtonEnabled()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidget_SafeZoneEditor", "RefreshResetButtonEnabled");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.ApplyChanges
-// (Native, Protected, BlueprintCallable)
-
-void UGbxUIUMGWidget_Settings::ApplyChanges()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "ApplyChanges");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.AttemptToPopNavigation
-// (Final, Native, Protected, BlueprintCallable)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxUIUMGWidget_Settings::AttemptToPopNavigation()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "AttemptToPopNavigation");
-
-	Params::GbxUIUMGWidget_Settings_AttemptToPopNavigation Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.CancelChanges
-// (Native, Protected, BlueprintCallable)
-
-void UGbxUIUMGWidget_Settings::CancelChanges()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "CancelChanges");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.GetSettingCollection
-// (Final, Native, Protected, HasOutParams, BlueprintCallable)
-// Parameters:
-// class FName                             SettingDevName                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool*                                   HasAnySettings                                         (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UGameSettingCollection*           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class UGameSettingCollection* UGbxUIUMGWidget_Settings::GetSettingCollection(class FName SettingDevName, bool* HasAnySettings)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "GetSettingCollection");
-
-	Params::GbxUIUMGWidget_Settings_GetSettingCollection Parms{};
-
-	Parms.SettingDevName = SettingDevName;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (HasAnySettings != nullptr)
-		*HasAnySettings = Parms.HasAnySettings;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.NavigateToSetting
-// (Final, Native, Protected, BlueprintCallable)
-// Parameters:
-// class FName                             SettingDevName                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGWidget_Settings::NavigateToSetting(class FName SettingDevName)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "NavigateToSetting");
-
-	Params::GbxUIUMGWidget_Settings_NavigateToSetting Parms{};
-
-	Parms.SettingDevName = SettingDevName;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.NavigateToSettings
-// (Final, Native, Protected, HasOutParams, BlueprintCallable)
-// Parameters:
-// const TArray<class FName>&              SettingDevNames                                        (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGWidget_Settings::NavigateToSettings(const TArray<class FName>& SettingDevNames)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "NavigateToSettings");
-
-	Params::GbxUIUMGWidget_Settings_NavigateToSettings Parms{};
-
-	Parms.SettingDevNames = std::move(SettingDevNames);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.OnSettingsDirtyStateChanged
-// (Native, Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bSettingsDirty                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxUIUMGWidget_Settings::OnSettingsDirtyStateChanged(bool bSettingsDirty)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "OnSettingsDirtyStateChanged");
-
-	Params::GbxUIUMGWidget_Settings_OnSettingsDirtyStateChanged Parms{};
-
-	Parms.bSettingsDirty = bSettingsDirty;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.HaveSettingsBeenChanged
-// (Final, Native, Protected, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxUIUMGWidget_Settings::HaveSettingsBeenChanged() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GbxUIUMGWidget_Settings", "HaveSettingsBeenChanged");
-
-	Params::GbxUIUMGWidget_Settings_HaveSettingsBeenChanged Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.NexusConfigStoreUITextStyles.GetTypeFaceNames
-// (Final, Native, Static, Public, HasOutParams)
-// Parameters:
-// class UObject*                          EditObject                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// TArray<class FName>*                    OutNames                                               (Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
-
-void UNexusConfigStoreUITextStyles::GetTypeFaceNames(class UObject* EditObject, TArray<class FName>* OutNames)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("NexusConfigStoreUITextStyles", "GetTypeFaceNames");
-
-	Params::NexusConfigStoreUITextStyles_GetTypeFaceNames Parms{};
-
-	Parms.EditObject = EditObject;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (OutNames != nullptr)
-		*OutNames = std::move(Parms.OutNames);
-}
-
-
-// Function GbxUIUMG.PrimaryGameLayout.RegisterLayer
-// (Final, Native, Protected, BlueprintCallable)
-// Parameters:
-// const struct FGameplayTag&              LayerTag                                               (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UCommonActivatableWidgetContainerBase*LayerWidget                                            (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UPrimaryGameLayout::RegisterLayer(const struct FGameplayTag& LayerTag, class UCommonActivatableWidgetContainerBase* LayerWidget)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("PrimaryGameLayout", "RegisterLayer");
-
-	Params::PrimaryGameLayout_RegisterLayer Parms{};
-
-	Parms.LayerTag = std::move(LayerTag);
-	Parms.LayerWidget = LayerWidget;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsData
-// (Final, BlueprintCosmetic, Native, Protected, BlueprintCallable)
-// Parameters:
-// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UObject*                          data                                                   (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FUIExtensionHandle               ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-struct FUIExtensionHandle UUIExtensionSubsystem::K2_RegisterExtensionAsData(const struct FGameplayTag& ExtensionPointTag, class UObject* data, int32 priority)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionAsData");
-
-	Params::UIExtensionSubsystem_K2_RegisterExtensionAsData Parms{};
-
-	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
-	Parms.data = data;
-	Parms.priority = priority;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsDataForContext
-// (Final, BlueprintCosmetic, Native, Protected, BlueprintCallable)
-// Parameters:
-// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UObject*                          ContextObject                                          (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UObject*                          data                                                   (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FUIExtensionHandle               ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-struct FUIExtensionHandle UUIExtensionSubsystem::K2_RegisterExtensionAsDataForContext(const struct FGameplayTag& ExtensionPointTag, class UObject* ContextObject, class UObject* data, int32 priority)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionAsDataForContext");
-
-	Params::UIExtensionSubsystem_K2_RegisterExtensionAsDataForContext Parms{};
-
-	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
-	Parms.ContextObject = ContextObject;
-	Parms.data = data;
-	Parms.priority = priority;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsWidget
-// (Final, BlueprintCosmetic, Native, Protected, BlueprintCallable)
-// Parameters:
-// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// TSubclassOf<class UUserWidget>          WidgetClass                                            (Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FUIExtensionHandle               ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-struct FUIExtensionHandle UUIExtensionSubsystem::K2_RegisterExtensionAsWidget(const struct FGameplayTag& ExtensionPointTag, TSubclassOf<class UUserWidget> WidgetClass, int32 priority)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionAsWidget");
-
-	Params::UIExtensionSubsystem_K2_RegisterExtensionAsWidget Parms{};
-
-	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
-	Parms.WidgetClass = WidgetClass;
-	Parms.priority = priority;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsWidgetForContext
-// (Final, BlueprintCosmetic, Native, Protected, BlueprintCallable)
-// Parameters:
-// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// TSubclassOf<class UUserWidget>          WidgetClass                                            (Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UObject*                          ContextObject                                          (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   priority                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FUIExtensionHandle               ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-struct FUIExtensionHandle UUIExtensionSubsystem::K2_RegisterExtensionAsWidgetForContext(const struct FGameplayTag& ExtensionPointTag, TSubclassOf<class UUserWidget> WidgetClass, class UObject* ContextObject, int32 priority)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionAsWidgetForContext");
-
-	Params::UIExtensionSubsystem_K2_RegisterExtensionAsWidgetForContext Parms{};
-
-	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
-	Parms.WidgetClass = WidgetClass;
-	Parms.ContextObject = ContextObject;
-	Parms.priority = priority;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionPoint
-// (Final, BlueprintCosmetic, Native, Protected, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FGameplayTag&              ExtensionPointTag                                      (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EUIExtensionPointMatch                  ExtensionPointTagMatchType                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const TArray<class UClass*>&            AllowedDataClasses                                     (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-// TDelegate<void(EUIExtensionAction Action, const struct FUIExtensionRequest& ExtensionRequest)>ExtensionCallback                                      (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FUIExtensionPointHandle          ReturnValue                                            (Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-struct FUIExtensionPointHandle UUIExtensionSubsystem::K2_RegisterExtensionPoint(const struct FGameplayTag& ExtensionPointTag, EUIExtensionPointMatch ExtensionPointTagMatchType, const TArray<class UClass*>& AllowedDataClasses, TDelegate<void(EUIExtensionAction Action, const struct FUIExtensionRequest& ExtensionRequest)> ExtensionCallback)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UIExtensionSubsystem", "K2_RegisterExtensionPoint");
-
-	Params::UIExtensionSubsystem_K2_RegisterExtensionPoint Parms{};
-
-	Parms.ExtensionPointTag = std::move(ExtensionPointTag);
-	Parms.ExtensionPointTagMatchType = ExtensionPointTagMatchType;
-	Parms.AllowedDataClasses = std::move(AllowedDataClasses);
-	Parms.ExtensionCallback = ExtensionCallback;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.UIExtensionSubsystem.UnregisterExtension
-// (Final, BlueprintCosmetic, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FUIExtensionHandle&        ExtensionHandle                                        (ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UUIExtensionSubsystem::UnregisterExtension(const struct FUIExtensionHandle& ExtensionHandle)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UIExtensionSubsystem", "UnregisterExtension");
-
-	Params::UIExtensionSubsystem_UnregisterExtension Parms{};
-
-	Parms.ExtensionHandle = std::move(ExtensionHandle);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.UIExtensionSubsystem.UnregisterExtensionPoint
-// (Final, BlueprintCosmetic, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FUIExtensionPointHandle&   ExtensionPointHandle                                   (ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UUIExtensionSubsystem::UnregisterExtensionPoint(const struct FUIExtensionPointHandle& ExtensionPointHandle)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("UIExtensionSubsystem", "UnregisterExtensionPoint");
-
-	Params::UIExtensionSubsystem_UnregisterExtensionPoint Parms{};
-
-	Parms.ExtensionPointHandle = std::move(ExtensionPointHandle);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxUIUMG.UIExtensionPointHandleFunctions.IsValid
-// (Final, BlueprintCosmetic, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// struct FUIExtensionPointHandle&         Handle                                                 (Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UUIExtensionPointHandleFunctions::IsValid(struct FUIExtensionPointHandle& Handle)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("UIExtensionPointHandleFunctions", "IsValid");
-
-	Params::UIExtensionPointHandleFunctions_IsValid Parms{};
-
-	Parms.Handle = std::move(Handle);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	Handle = std::move(Parms.Handle);
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxUIUMG.UIExtensionPointHandleFunctions.Unregister
-// (Final, BlueprintCosmetic, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// struct FUIExtensionPointHandle&         Handle                                                 (Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UUIExtensionPointHandleFunctions::Unregister(struct FUIExtensionPointHandle& Handle)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("UIExtensionPointHandleFunctions", "Unregister");
-
-	Params::UIExtensionPointHandleFunctions_Unregister Parms{};
-
-	Parms.Handle = std::move(Handle);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	Handle = std::move(Parms.Handle);
 }
 
 }

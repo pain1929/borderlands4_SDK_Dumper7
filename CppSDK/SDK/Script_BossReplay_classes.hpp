@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "OakGame_structs.hpp"
 #include "GbxGame_structs.hpp"
 #include "GbxGame_classes.hpp"
 #include "Engine_structs.hpp"
+#include "OakGame_structs.hpp"
 
 
 namespace SDK

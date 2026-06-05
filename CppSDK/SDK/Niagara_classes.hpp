@@ -10,17 +10,17 @@
 
 #include "Basic.hpp"
 
+#include "Niagara_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
-#include "Niagara_structs.hpp"
 #include "DeveloperSettings_classes.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
 #include "NiagaraCore_structs.hpp"
 #include "NiagaraCore_classes.hpp"
-#include "MovieScene_classes.hpp"
 #include "NiagaraShader_structs.hpp"
 #include "NiagaraShader_classes.hpp"
+#include "MovieScene_classes.hpp"
 
 
 namespace SDK

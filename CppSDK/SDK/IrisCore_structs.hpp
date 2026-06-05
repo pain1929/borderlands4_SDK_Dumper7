@@ -43,12 +43,12 @@ public:
 };
 DUMPER7_ASSERTS_FNetSerializerConfig;
 
-// ScriptStruct IrisCore.SoftClassPathNetSerializerConfig
+// ScriptStruct IrisCore.VectorNetQuantizeNormalNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
-struct FSoftClassPathNetSerializerConfig final : public FNetSerializerConfig
+struct FVectorNetQuantizeNormalNetSerializerConfig final : public FNetSerializerConfig
 {
 };
-DUMPER7_ASSERTS_FSoftClassPathNetSerializerConfig;
+DUMPER7_ASSERTS_FVectorNetQuantizeNormalNetSerializerConfig;
 
 // ScriptStruct IrisCore.DataStreamDefinition
 // 0x0020 (0x0020 - 0x0000)
@@ -64,12 +64,12 @@ public:
 };
 DUMPER7_ASSERTS_FDataStreamDefinition;
 
-// ScriptStruct IrisCore.RotatorAsShortNetSerializerConfig
+// ScriptStruct IrisCore.Rotator3fNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
-struct FRotatorAsShortNetSerializerConfig final : public FNetSerializerConfig
+struct FRotator3fNetSerializerConfig final : public FNetSerializerConfig
 {
 };
-DUMPER7_ASSERTS_FRotatorAsShortNetSerializerConfig;
+DUMPER7_ASSERTS_FRotator3fNetSerializerConfig;
 
 // ScriptStruct IrisCore.DateTimeNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
@@ -77,13 +77,6 @@ struct FDateTimeNetSerializerConfig final : public FNetSerializerConfig
 {
 };
 DUMPER7_ASSERTS_FDateTimeNetSerializerConfig;
-
-// ScriptStruct IrisCore.UnitQuatNetSerializerConfig
-// 0x0000 (0x0010 - 0x0010)
-struct FUnitQuatNetSerializerConfig final : public FNetSerializerConfig
-{
-};
-DUMPER7_ASSERTS_FUnitQuatNetSerializerConfig;
 
 // ScriptStruct IrisCore.EnumInt8NetSerializerConfig
 // 0x0010 (0x0020 - 0x0010)
@@ -109,13 +102,6 @@ public:
 };
 DUMPER7_ASSERTS_FEnumInt16NetSerializerConfig;
 
-// ScriptStruct IrisCore.SoftObjectPathNetSerializerConfig
-// 0x0000 (0x0010 - 0x0010)
-struct FSoftObjectPathNetSerializerConfig final : public FNetSerializerConfig
-{
-};
-DUMPER7_ASSERTS_FSoftObjectPathNetSerializerConfig;
-
 // ScriptStruct IrisCore.EnumInt32NetSerializerConfig
 // 0x0018 (0x0028 - 0x0010)
 struct FEnumInt32NetSerializerConfig final : public FNetSerializerConfig
@@ -127,6 +113,13 @@ public:
 	uint8                                         Pad_19[0xF];                                       // 0x0019(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FEnumInt32NetSerializerConfig;
+
+// ScriptStruct IrisCore.SoftClassPathNetSerializerConfig
+// 0x0000 (0x0010 - 0x0010)
+struct FSoftClassPathNetSerializerConfig final : public FNetSerializerConfig
+{
+};
+DUMPER7_ASSERTS_FSoftClassPathNetSerializerConfig;
 
 // ScriptStruct IrisCore.EnumInt64NetSerializerConfig
 // 0x0020 (0x0030 - 0x0010)
@@ -152,6 +145,13 @@ public:
 };
 DUMPER7_ASSERTS_FEnumUint8NetSerializerConfig;
 
+// ScriptStruct IrisCore.RotatorAsByteNetSerializerConfig
+// 0x0000 (0x0010 - 0x0010)
+struct FRotatorAsByteNetSerializerConfig final : public FNetSerializerConfig
+{
+};
+DUMPER7_ASSERTS_FRotatorAsByteNetSerializerConfig;
+
 // ScriptStruct IrisCore.EnumUint16NetSerializerConfig
 // 0x0010 (0x0020 - 0x0010)
 struct FEnumUint16NetSerializerConfig final : public FNetSerializerConfig
@@ -163,6 +163,18 @@ public:
 	uint8                                         Pad_15[0xB];                                       // 0x0015(0x000B)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FEnumUint16NetSerializerConfig;
+
+// ScriptStruct IrisCore.Int64RangeNetSerializerConfig
+// 0x0018 (0x0028 - 0x0010)
+struct FInt64RangeNetSerializerConfig final : public FNetSerializerConfig
+{
+public:
+	int64                                         LowerBound;                                        // 0x0010(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int64                                         UpperBound;                                        // 0x0018(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         BitCount;                                          // 0x0020(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FInt64RangeNetSerializerConfig;
 
 // ScriptStruct IrisCore.EnumUint32NetSerializerConfig
 // 0x0018 (0x0028 - 0x0010)
@@ -188,12 +200,14 @@ public:
 };
 DUMPER7_ASSERTS_FEnumUint64NetSerializerConfig;
 
-// ScriptStruct IrisCore.Rotator3dNetSerializerConfig
-// 0x0000 (0x0010 - 0x0010)
-struct FRotator3dNetSerializerConfig final : public FNetSerializerConfig
+// ScriptStruct IrisCore.FieldPathNetSerializerConfig
+// 0x0020 (0x0030 - 0x0010)
+struct FFieldPathNetSerializerConfig final : public FNetSerializerConfig
 {
+public:
+	TFieldPath<class FProperty>                   Property;                                          // 0x0010(0x0020)(HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FRotator3dNetSerializerConfig;
+DUMPER7_ASSERTS_FFieldPathNetSerializerConfig;
 
 // ScriptStruct IrisCore.FloatNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
@@ -208,18 +222,6 @@ struct FDoubleNetSerializerConfig final : public FNetSerializerConfig
 {
 };
 DUMPER7_ASSERTS_FDoubleNetSerializerConfig;
-
-// ScriptStruct IrisCore.Uint32RangeNetSerializerConfig
-// 0x0010 (0x0020 - 0x0010)
-struct FUint32RangeNetSerializerConfig final : public FNetSerializerConfig
-{
-public:
-	uint32                                        LowerBound;                                        // 0x0010(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint32                                        UpperBound;                                        // 0x0014(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         BitCount;                                          // 0x0018(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FUint32RangeNetSerializerConfig;
 
 // ScriptStruct IrisCore.GuidNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
@@ -237,6 +239,18 @@ public:
 	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FBitfieldNetSerializerConfig;
+
+// ScriptStruct IrisCore.Int16RangeNetSerializerConfig
+// 0x0008 (0x0018 - 0x0010)
+struct FInt16RangeNetSerializerConfig final : public FNetSerializerConfig
+{
+public:
+	int16                                         LowerBound;                                        // 0x0010(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int16                                         UpperBound;                                        // 0x0012(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         BitCount;                                          // 0x0014(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_15[0x3];                                       // 0x0015(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FInt16RangeNetSerializerConfig;
 
 // ScriptStruct IrisCore.ArrayPropertyNetSerializerConfig
 // 0x0030 (0x0040 - 0x0010)
@@ -260,13 +274,6 @@ public:
 };
 DUMPER7_ASSERTS_FLastResortPropertyNetSerializerConfig;
 
-// ScriptStruct IrisCore.Vector3dNetSerializerConfig
-// 0x0000 (0x0010 - 0x0010)
-struct FVector3dNetSerializerConfig final : public FNetSerializerConfig
-{
-};
-DUMPER7_ASSERTS_FVector3dNetSerializerConfig;
-
 // ScriptStruct IrisCore.NetRoleNetSerializerConfig
 // 0x0018 (0x0028 - 0x0010)
 struct FNetRoleNetSerializerConfig final : public FNetSerializerConfig
@@ -282,27 +289,6 @@ public:
 	uint8                                         Pad_1D[0xB];                                       // 0x001D(0x000B)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FNetRoleNetSerializerConfig;
-
-// ScriptStruct IrisCore.FieldPathNetSerializerConfig
-// 0x0020 (0x0030 - 0x0010)
-struct FFieldPathNetSerializerConfig final : public FNetSerializerConfig
-{
-public:
-	TFieldPath<class FProperty>                   Property;                                          // 0x0010(0x0020)(HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FFieldPathNetSerializerConfig;
-
-// ScriptStruct IrisCore.Uint8RangeNetSerializerConfig
-// 0x0008 (0x0018 - 0x0010)
-struct FUint8RangeNetSerializerConfig final : public FNetSerializerConfig
-{
-public:
-	uint8                                         LowerBound;                                        // 0x0010(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         UpperBound;                                        // 0x0011(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         BitCount;                                          // 0x0012(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_13[0x5];                                       // 0x0013(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FUint8RangeNetSerializerConfig;
 
 // ScriptStruct IrisCore.FieldPathNetSerializerSerializationHelper
 // 0x0018 (0x0018 - 0x0000)
@@ -336,18 +322,6 @@ public:
 };
 DUMPER7_ASSERTS_FInt8RangeNetSerializerConfig;
 
-// ScriptStruct IrisCore.Int16RangeNetSerializerConfig
-// 0x0008 (0x0018 - 0x0010)
-struct FInt16RangeNetSerializerConfig final : public FNetSerializerConfig
-{
-public:
-	int16                                         LowerBound;                                        // 0x0010(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int16                                         UpperBound;                                        // 0x0012(0x0002)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         BitCount;                                          // 0x0014(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_15[0x3];                                       // 0x0015(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FInt16RangeNetSerializerConfig;
-
 // ScriptStruct IrisCore.Int32RangeNetSerializerConfig
 // 0x0010 (0x0020 - 0x0010)
 struct FInt32RangeNetSerializerConfig final : public FNetSerializerConfig
@@ -359,18 +333,6 @@ public:
 	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FInt32RangeNetSerializerConfig;
-
-// ScriptStruct IrisCore.Int64RangeNetSerializerConfig
-// 0x0018 (0x0028 - 0x0010)
-struct FInt64RangeNetSerializerConfig final : public FNetSerializerConfig
-{
-public:
-	int64                                         LowerBound;                                        // 0x0010(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int64                                         UpperBound;                                        // 0x0018(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         BitCount;                                          // 0x0020(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FInt64RangeNetSerializerConfig;
 
 // ScriptStruct IrisCore.IrisFastArraySerializer
 // 0x0018 (0x0128 - 0x0110)
@@ -473,22 +435,6 @@ public:
 };
 DUMPER7_ASSERTS_FScriptInterfaceNetSerializerConfig;
 
-// ScriptStruct IrisCore.PolymorphicStructNetSerializerConfig
-// 0x0018 (0x0028 - 0x0010)
-struct FPolymorphicStructNetSerializerConfig : public FNetSerializerConfig
-{
-public:
-	uint8                                         Pad_10[0x18];                                      // 0x0010(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FPolymorphicStructNetSerializerConfig;
-
-// ScriptStruct IrisCore.PolymorphicArrayStructNetSerializerConfig
-// 0x0000 (0x0028 - 0x0028)
-struct FPolymorphicArrayStructNetSerializerConfig : public FPolymorphicStructNetSerializerConfig
-{
-};
-DUMPER7_ASSERTS_FPolymorphicArrayStructNetSerializerConfig;
-
 // ScriptStruct IrisCore.ObjectReplicationBridgePollConfig
 // 0x0010 (0x0010 - 0x0000)
 struct FObjectReplicationBridgePollConfig final
@@ -513,13 +459,6 @@ public:
 	uint8                                         Pad_19[0x3];                                       // 0x0019(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FObjectReplicationBridgeFilterConfig;
-
-// ScriptStruct IrisCore.PackedUint32NetSerializerConfig
-// 0x0000 (0x0010 - 0x0010)
-struct FPackedUint32NetSerializerConfig final : public FNetSerializerConfig
-{
-};
-DUMPER7_ASSERTS_FPackedUint32NetSerializerConfig;
 
 // ScriptStruct IrisCore.ObjectReplicationBridgePrioritizerConfig
 // 0x0014 (0x0014 - 0x0000)
@@ -567,13 +506,6 @@ public:
 };
 DUMPER7_ASSERTS_FObjectReplicationBridgeTypeStatsConfig;
 
-// ScriptStruct IrisCore.VectorNetQuantizeNormalNetSerializerConfig
-// 0x0000 (0x0010 - 0x0010)
-struct FVectorNetQuantizeNormalNetSerializerConfig final : public FNetSerializerConfig
-{
-};
-DUMPER7_ASSERTS_FVectorNetQuantizeNormalNetSerializerConfig;
-
 // ScriptStruct IrisCore.PackedInt64NetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
 struct FPackedInt64NetSerializerConfig final : public FNetSerializerConfig
@@ -595,6 +527,13 @@ struct FPackedInt32NetSerializerConfig final : public FNetSerializerConfig
 };
 DUMPER7_ASSERTS_FPackedInt32NetSerializerConfig;
 
+// ScriptStruct IrisCore.PackedUint32NetSerializerConfig
+// 0x0000 (0x0010 - 0x0010)
+struct FPackedUint32NetSerializerConfig final : public FNetSerializerConfig
+{
+};
+DUMPER7_ASSERTS_FPackedUint32NetSerializerConfig;
+
 // ScriptStruct IrisCore.VectorNetQuantizeNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
 struct FVectorNetQuantizeNetSerializerConfig final : public FNetSerializerConfig
@@ -615,6 +554,29 @@ struct FVectorNetQuantize100NetSerializerConfig final : public FNetSerializerCon
 {
 };
 DUMPER7_ASSERTS_FVectorNetQuantize100NetSerializerConfig;
+
+// ScriptStruct IrisCore.PolymorphicStructNetSerializerConfig
+// 0x0018 (0x0028 - 0x0010)
+struct FPolymorphicStructNetSerializerConfig : public FNetSerializerConfig
+{
+public:
+	uint8                                         Pad_10[0x18];                                      // 0x0010(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FPolymorphicStructNetSerializerConfig;
+
+// ScriptStruct IrisCore.PolymorphicArrayStructNetSerializerConfig
+// 0x0000 (0x0028 - 0x0028)
+struct FPolymorphicArrayStructNetSerializerConfig : public FPolymorphicStructNetSerializerConfig
+{
+};
+DUMPER7_ASSERTS_FPolymorphicArrayStructNetSerializerConfig;
+
+// ScriptStruct IrisCore.UnitQuatNetSerializerConfig
+// 0x0000 (0x0010 - 0x0010)
+struct FUnitQuatNetSerializerConfig final : public FNetSerializerConfig
+{
+};
+DUMPER7_ASSERTS_FUnitQuatNetSerializerConfig;
 
 // ScriptStruct IrisCore.UnitQuat4fNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
@@ -648,19 +610,19 @@ struct FRotatorNetSerializerConfig final : public FNetSerializerConfig
 };
 DUMPER7_ASSERTS_FRotatorNetSerializerConfig;
 
-// ScriptStruct IrisCore.RotatorAsByteNetSerializerConfig
+// ScriptStruct IrisCore.RotatorAsShortNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
-struct FRotatorAsByteNetSerializerConfig final : public FNetSerializerConfig
+struct FRotatorAsShortNetSerializerConfig final : public FNetSerializerConfig
 {
 };
-DUMPER7_ASSERTS_FRotatorAsByteNetSerializerConfig;
+DUMPER7_ASSERTS_FRotatorAsShortNetSerializerConfig;
 
-// ScriptStruct IrisCore.Rotator3fNetSerializerConfig
+// ScriptStruct IrisCore.Rotator3dNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
-struct FRotator3fNetSerializerConfig final : public FNetSerializerConfig
+struct FRotator3dNetSerializerConfig final : public FNetSerializerConfig
 {
 };
-DUMPER7_ASSERTS_FRotator3fNetSerializerConfig;
+DUMPER7_ASSERTS_FRotator3dNetSerializerConfig;
 
 // ScriptStruct IrisCore.SoftObjectNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
@@ -668,6 +630,13 @@ struct FSoftObjectNetSerializerConfig final : public FNetSerializerConfig
 {
 };
 DUMPER7_ASSERTS_FSoftObjectNetSerializerConfig;
+
+// ScriptStruct IrisCore.SoftObjectPathNetSerializerConfig
+// 0x0000 (0x0010 - 0x0010)
+struct FSoftObjectPathNetSerializerConfig final : public FNetSerializerConfig
+{
+};
+DUMPER7_ASSERTS_FSoftObjectPathNetSerializerConfig;
 
 // ScriptStruct IrisCore.NameNetSerializerConfig
 // 0x0000 (0x0010 - 0x0010)
@@ -700,6 +669,18 @@ public:
 };
 DUMPER7_ASSERTS_FUintNetSerializerConfig;
 
+// ScriptStruct IrisCore.Uint8RangeNetSerializerConfig
+// 0x0008 (0x0018 - 0x0010)
+struct FUint8RangeNetSerializerConfig final : public FNetSerializerConfig
+{
+public:
+	uint8                                         LowerBound;                                        // 0x0010(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         UpperBound;                                        // 0x0011(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         BitCount;                                          // 0x0012(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_13[0x5];                                       // 0x0013(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FUint8RangeNetSerializerConfig;
+
 // ScriptStruct IrisCore.Uint16RangeNetSerializerConfig
 // 0x0008 (0x0018 - 0x0010)
 struct FUint16RangeNetSerializerConfig final : public FNetSerializerConfig
@@ -711,6 +692,18 @@ public:
 	uint8                                         Pad_15[0x3];                                       // 0x0015(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FUint16RangeNetSerializerConfig;
+
+// ScriptStruct IrisCore.Uint32RangeNetSerializerConfig
+// 0x0010 (0x0020 - 0x0010)
+struct FUint32RangeNetSerializerConfig final : public FNetSerializerConfig
+{
+public:
+	uint32                                        LowerBound;                                        // 0x0010(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint32                                        UpperBound;                                        // 0x0014(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         BitCount;                                          // 0x0018(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FUint32RangeNetSerializerConfig;
 
 // ScriptStruct IrisCore.Uint64RangeNetSerializerConfig
 // 0x0018 (0x0028 - 0x0010)
@@ -737,6 +730,13 @@ struct FVector3fNetSerializerConfig final : public FNetSerializerConfig
 {
 };
 DUMPER7_ASSERTS_FVector3fNetSerializerConfig;
+
+// ScriptStruct IrisCore.Vector3dNetSerializerConfig
+// 0x0000 (0x0010 - 0x0010)
+struct FVector3dNetSerializerConfig final : public FNetSerializerConfig
+{
+};
+DUMPER7_ASSERTS_FVector3dNetSerializerConfig;
 
 // ScriptStruct IrisCore.SupportsStructNetSerializerConfig
 // 0x000C (0x000C - 0x0000)

@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "GameplayTags_structs.hpp"
 #include "GbxGame_structs.hpp"
+#include "GameplayTags_structs.hpp"
 #include "GbxEngine_structs.hpp"
 
 

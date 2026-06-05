@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
-#include "FaceFX_structs.hpp"
 #include "CoreUObject_classes.hpp"
 #include "MovieScene_classes.hpp"
+#include "FaceFX_structs.hpp"
 #include "Engine_classes.hpp"
 
 

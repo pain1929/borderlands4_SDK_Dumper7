@@ -120,26 +120,6 @@ enum class EGbxComparator : uint8
 	MAX                                      = 6,
 };
 
-// ScriptStruct GbxCore.GbxDataCollectorConfig
-// 0x000C (0x000C - 0x0000)
-struct FGbxDataCollectorConfig final
-{
-public:
-	class FName                                   DataCollectorName;                                 // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bOptIn;                                            // 0x0008(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxDataCollectorConfig;
-
-// ScriptStruct GbxCore.TEST_InlineStructContainerWithDefault
-// 0x0018 (0x0020 - 0x0008)
-struct FTEST_InlineStructContainerWithDefault final : public FGbxHasStructType
-{
-public:
-	struct FGbxInlineStruct                       ContainedInlineStruct;                             // 0x0008(0x0018)(Edit, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FTEST_InlineStructContainerWithDefault;
-
 // ScriptStruct GbxCore.GbxAttributeBase
 // 0x0004 (0x0004 - 0x0000)
 struct alignas(0x04) FGbxAttributeBase
@@ -148,17 +128,6 @@ public:
 	uint8                                         Pad_0[0x4];                                        // 0x0000(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxAttributeBase;
-
-// ScriptStruct GbxCore.GbxAnalyticsProviderSetup
-// 0x0038 (0x0038 - 0x0000)
-struct FGbxAnalyticsProviderSetup final
-{
-public:
-	class FName                                   Name;                                              // 0x0000(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSoftClassPtr<class UClass>                   Class;                                             // 0x0008(0x0028)(UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UGbxAnalyticsProviderBase*              Provider;                                          // 0x0030(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxAnalyticsProviderSetup;
 
 // ScriptStruct GbxCore.GbxAttributeFloat
 // 0x0008 (0x000C - 0x0004)
@@ -170,27 +139,16 @@ public:
 };
 DUMPER7_ASSERTS_FGbxAttributeFloat;
 
-// ScriptStruct GbxCore.TestStructContext
-// 0x0010 (0x0018 - 0x0008)
-struct FTestStructContext final : public FGbxHasStructType
+// ScriptStruct GbxCore.GbxDataCollectorConfig
+// 0x000C (0x000C - 0x0000)
+struct FGbxDataCollectorConfig final
 {
 public:
-	struct FGbxAttributeFloat                     AttributeProperty;                                 // 0x0008(0x000C)(ZeroConstructor, NativeAccessSpecifierPublic)
-	float                                         FloatProperty;                                     // 0x0014(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   DataCollectorName;                                 // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOptIn;                                            // 0x0008(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FTestStructContext;
-
-// ScriptStruct GbxCore.GbxCategoryProvidersSetup
-// 0x0020 (0x0020 - 0x0000)
-struct FGbxCategoryProvidersSetup final
-{
-public:
-	class FName                                   EventName;                                         // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class FName>                           ProviderNames;                                     // 0x0008(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-	EGbxElasticExportOptions                      ElasticExportOptions;                              // 0x0018(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxCategoryProvidersSetup;
+DUMPER7_ASSERTS_FGbxDataCollectorConfig;
 
 // ScriptStruct GbxCore.GbxAttributeInteger
 // 0x0008 (0x000C - 0x0004)
@@ -201,6 +159,39 @@ public:
 	int32                                         BaseValue;                                         // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, RepSkip, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FGbxAttributeInteger;
+
+// ScriptStruct GbxCore.ParsedPropertyPathElement
+// 0x0038 (0x0038 - 0x0000)
+struct alignas(0x08) FParsedPropertyPathElement final
+{
+public:
+	class FName                                   PropertyName;                                      // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUsesArrayIndex;                                   // 0x0008(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         ArrayIndex;                                        // 0x0009(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_A[0x2E];                                       // 0x000A(0x002E)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FParsedPropertyPathElement;
+
+// ScriptStruct GbxCore.GbxLock
+// 0x0028 (0x0028 - 0x0000)
+struct alignas(0x08) FGbxLock final
+{
+public:
+	bool                                          bLocked;                                           // 0x0000(0x0001)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_1[0x27];                                       // 0x0001(0x0027)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxLock;
+
+// ScriptStruct GbxCore.GbxAnalyticsProviderSetup
+// 0x0038 (0x0038 - 0x0000)
+struct FGbxAnalyticsProviderSetup final
+{
+public:
+	class FName                                   Name;                                              // 0x0000(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftClassPtr<class UClass>                   Class;                                             // 0x0008(0x0028)(UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UGbxAnalyticsProviderBase*              Provider;                                          // 0x0030(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxAnalyticsProviderSetup;
 
 // ScriptStruct GbxCore.GbxAnalyticsFileOptions
 // 0x0028 (0x0028 - 0x0000)
@@ -220,35 +211,17 @@ public:
 };
 DUMPER7_ASSERTS_FGbxAnalyticsFileOptions;
 
-// ScriptStruct GbxCore.GbxDef_GbxDefPtrCoreTest_SimpleStruct
-// 0x0008 (0x0010 - 0x0008)
-struct FGbxDef_GbxDefPtrCoreTest_SimpleStruct : public FGbxHasStructType
+// ScriptStruct GbxCore.GbxCategoryProvidersSetup
+// 0x0020 (0x0020 - 0x0000)
+struct FGbxCategoryProvidersSetup final
 {
 public:
-	int32                                         Value;                                             // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class FName                                   EventName;                                         // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class FName>                           ProviderNames;                                     // 0x0008(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	EGbxElasticExportOptions                      ElasticExportOptions;                              // 0x0018(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxDef_GbxDefPtrCoreTest_SimpleStruct;
-
-// ScriptStruct GbxCore.GbxDef_GbxDefPtrCoreTest_DerivedStruct_SameStore
-// 0x0008 (0x0018 - 0x0010)
-struct FGbxDef_GbxDefPtrCoreTest_DerivedStruct_SameStore final : public FGbxDef_GbxDefPtrCoreTest_SimpleStruct
-{
-public:
-	float                                         SubValue;                                          // 0x0010(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxDef_GbxDefPtrCoreTest_DerivedStruct_SameStore;
-
-// ScriptStruct GbxCore.GbxLock
-// 0x0028 (0x0028 - 0x0000)
-struct alignas(0x08) FGbxLock final
-{
-public:
-	bool                                          bLocked;                                           // 0x0000(0x0001)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_1[0x27];                                       // 0x0001(0x0027)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxLock;
+DUMPER7_ASSERTS_FGbxCategoryProvidersSetup;
 
 // ScriptStruct GbxCore.GbxContextParam
 // 0x0000 (0x0008 - 0x0008)
@@ -284,6 +257,16 @@ public:
 };
 DUMPER7_ASSERTS_FGbxContextParam_Bool;
 
+// ScriptStruct GbxCore.GbxDef_GbxDefPtrCoreTest_SimpleStruct
+// 0x0008 (0x0010 - 0x0008)
+struct FGbxDef_GbxDefPtrCoreTest_SimpleStruct : public FGbxHasStructType
+{
+public:
+	int32                                         Value;                                             // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxDef_GbxDefPtrCoreTest_SimpleStruct;
+
 // ScriptStruct GbxCore.GbxDef_GbxDefPtrCoreTest_DerivedStruct
 // 0x0008 (0x0018 - 0x0010)
 struct FGbxDef_GbxDefPtrCoreTest_DerivedStruct final : public FGbxDef_GbxDefPtrCoreTest_SimpleStruct
@@ -293,6 +276,16 @@ public:
 	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxDef_GbxDefPtrCoreTest_DerivedStruct;
+
+// ScriptStruct GbxCore.GbxDef_GbxDefPtrCoreTest_DerivedStruct_SameStore
+// 0x0008 (0x0018 - 0x0010)
+struct FGbxDef_GbxDefPtrCoreTest_DerivedStruct_SameStore final : public FGbxDef_GbxDefPtrCoreTest_SimpleStruct
+{
+public:
+	float                                         SubValue;                                          // 0x0010(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxDef_GbxDefPtrCoreTest_DerivedStruct_SameStore;
 
 // ScriptStruct GbxCore.GbxDef_GbxDefPtrCoreTest_InvalidDef
 // 0x0000 (0x0008 - 0x0008)
@@ -382,6 +375,15 @@ public:
 };
 DUMPER7_ASSERTS_FTEST_InlineStructContainer;
 
+// ScriptStruct GbxCore.TEST_InlineStructContainerWithDefault
+// 0x0018 (0x0020 - 0x0008)
+struct FTEST_InlineStructContainerWithDefault final : public FGbxHasStructType
+{
+public:
+	struct FGbxInlineStruct                       ContainedInlineStruct;                             // 0x0008(0x0018)(Edit, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FTEST_InlineStructContainerWithDefault;
+
 // ScriptStruct GbxCore.TestForwardDeclaredInlineStruct
 // 0x0000 (0x0008 - 0x0008)
 struct FTestForwardDeclaredInlineStruct : public FGbxHasStructType
@@ -396,18 +398,6 @@ struct FTestInvalidForwardDeclaredChildInlineStruct final : public FTestForwardD
 };
 DUMPER7_ASSERTS_FTestInvalidForwardDeclaredChildInlineStruct;
 
-// ScriptStruct GbxCore.ParsedPropertyPathElement
-// 0x0038 (0x0038 - 0x0000)
-struct alignas(0x08) FParsedPropertyPathElement final
-{
-public:
-	class FName                                   PropertyName;                                      // 0x0000(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUsesArrayIndex;                                   // 0x0008(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         ArrayIndex;                                        // 0x0009(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_A[0x2E];                                       // 0x000A(0x002E)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FParsedPropertyPathElement;
-
 // ScriptStruct GbxCore.ParsedProperty
 // 0x0150 (0x0150 - 0x0000)
 struct FParsedProperty final
@@ -421,6 +411,16 @@ public:
 	uint8                                         Pad_140[0x10];                                     // 0x0140(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FParsedProperty;
+
+// ScriptStruct GbxCore.TestStructContext
+// 0x0010 (0x0018 - 0x0008)
+struct FTestStructContext final : public FGbxHasStructType
+{
+public:
+	struct FGbxAttributeFloat                     AttributeProperty;                                 // 0x0008(0x000C)(ZeroConstructor, NativeAccessSpecifierPublic)
+	float                                         FloatProperty;                                     // 0x0014(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FTestStructContext;
 
 // ScriptStruct GbxCore.GbxContextParam_TestInt
 // 0x0008 (0x0010 - 0x0008)

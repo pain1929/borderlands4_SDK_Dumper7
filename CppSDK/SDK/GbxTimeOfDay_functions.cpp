@@ -394,20 +394,20 @@ void ATimeOfDayVolume::EnumerateBaseLayerNames(TArray<class FName>* OutLayerName
 }
 
 
-// Function GbxTimeOfDay.TimeOfDayWeatherOverrideVolume.OnBrushComponentPhysicsStateChanged
+// Function GbxTimeOfDay.BasicTimeOfDayWeatherOverrideVolume.OnBrushComponentPhysicsStateChanged
 // (Final, Native, Public)
 // Parameters:
 // class UPrimitiveComponent*              ChangedComponent                                       (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // EComponentPhysicsStateChange            StateChange                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void ATimeOfDayWeatherOverrideVolume::OnBrushComponentPhysicsStateChanged(class UPrimitiveComponent* ChangedComponent, EComponentPhysicsStateChange StateChange)
+void ABasicTimeOfDayWeatherOverrideVolume::OnBrushComponentPhysicsStateChanged(class UPrimitiveComponent* ChangedComponent, EComponentPhysicsStateChange StateChange)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("TimeOfDayWeatherOverrideVolume", "OnBrushComponentPhysicsStateChanged");
+		Func = Class->GetFunction("BasicTimeOfDayWeatherOverrideVolume", "OnBrushComponentPhysicsStateChanged");
 
-	Params::TimeOfDayWeatherOverrideVolume_OnBrushComponentPhysicsStateChanged Parms{};
+	Params::BasicTimeOfDayWeatherOverrideVolume_OnBrushComponentPhysicsStateChanged Parms{};
 
 	Parms.ChangedComponent = ChangedComponent;
 	Parms.StateChange = StateChange;

@@ -11,10 +11,10 @@
 #include "Basic.hpp"
 
 #include "GbxEngine_structs.hpp"
-#include "GbxAudio_structs.hpp"
-#include "Engine_structs.hpp"
 #include "OakGame_structs.hpp"
 #include "CoreUObject_structs.hpp"
+#include "GbxAudio_structs.hpp"
+#include "Engine_structs.hpp"
 
 
 namespace SDK::Params

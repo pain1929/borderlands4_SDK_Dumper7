@@ -10,43 +10,47 @@
 
 #include "Basic.hpp"
 
-#include "Engine_structs.hpp"
 #include "CommonUI_structs.hpp"
+#include "Engine_structs.hpp"
 #include "CoreUObject_structs.hpp"
-#include "CommonInput_structs.hpp"
 #include "SlateCore_structs.hpp"
 #include "UMG_structs.hpp"
+#include "CommonInput_structs.hpp"
 
 
 namespace SDK::Params
 {
 
-// Function CommonUI.CommonWidgetGroupBase.AddWidget
-// 0x0008 (0x0008 - 0x0000)
-struct CommonWidgetGroupBase_AddWidget final
-{
-public:
-	class UWidget*                                InWidget;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonWidgetGroupBase_AddWidget;
-
-// Function CommonUI.CommonWidgetGroupBase.AddWidgets
+// Function CommonUI.CommonWidgetCarouselNavBar.HandleButtonClicked
 // 0x0010 (0x0010 - 0x0000)
-struct CommonWidgetGroupBase_AddWidgets final
+struct CommonWidgetCarouselNavBar_HandleButtonClicked final
 {
 public:
-	TArray<class UWidget*>                        Widgets;                                           // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	class UCommonButtonBase*                      AssociatedButton;                                  // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ButtonIndex;                                       // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_CommonWidgetGroupBase_AddWidgets;
+DUMPER7_ASSERTS_CommonWidgetCarouselNavBar_HandleButtonClicked;
 
-// Function CommonUI.CommonWidgetGroupBase.RemoveWidget
-// 0x0008 (0x0008 - 0x0000)
-struct CommonWidgetGroupBase_RemoveWidget final
+// Function CommonUI.CommonWidgetCarouselNavBar.HandlePageChanged
+// 0x0010 (0x0010 - 0x0000)
+struct CommonWidgetCarouselNavBar_HandlePageChanged final
 {
 public:
-	class UWidget*                                InWidget;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UCommonWidgetCarousel*                  CommonCarousel;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         PageIndex;                                         // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_CommonWidgetGroupBase_RemoveWidget;
+DUMPER7_ASSERTS_CommonWidgetCarouselNavBar_HandlePageChanged;
+
+// Function CommonUI.CommonWidgetCarouselNavBar.SetLinkedCarousel
+// 0x0008 (0x0008 - 0x0000)
+struct CommonWidgetCarouselNavBar_SetLinkedCarousel final
+{
+public:
+	class UCommonWidgetCarousel*                  CommonCarousel;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonWidgetCarouselNavBar_SetLinkedCarousel;
 
 // Function CommonUI.CommonActivatableWidgetContainerBase.BP_AddWidget
 // 0x0010 (0x0010 - 0x0000)
@@ -332,6 +336,43 @@ public:
 };
 DUMPER7_ASSERTS_CommonBorderStyle_GetBackgroundBrush;
 
+// Function CommonUI.CommonLoadGuard.BP_GuardAndLoadAsset
+// 0x0038 (0x0038 - 0x0000)
+struct CommonLoadGuard_BP_GuardAndLoadAsset final
+{
+public:
+	TSoftObjectPtr<class UObject>                 InLazyAsset;                                       // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void(class UObject* Object)>        OnAssetLoaded;                                     // 0x0028(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonLoadGuard_BP_GuardAndLoadAsset;
+
+// Function CommonUI.CommonLoadGuard.SetIsLoading
+// 0x0001 (0x0001 - 0x0000)
+struct CommonLoadGuard_SetIsLoading final
+{
+public:
+	bool                                          bInIsLoading;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonLoadGuard_SetIsLoading;
+
+// Function CommonUI.CommonLoadGuard.SetLoadingText
+// 0x0010 (0x0010 - 0x0000)
+struct CommonLoadGuard_SetLoadingText final
+{
+public:
+	class FText                                   InLoadingText;                                     // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonLoadGuard_SetLoadingText;
+
+// Function CommonUI.CommonLoadGuard.IsLoading
+// 0x0001 (0x0001 - 0x0000)
+struct CommonLoadGuard_IsLoading final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonLoadGuard_IsLoading;
+
 // Function CommonUI.CommonBorder.SetStyle
 // 0x0008 (0x0008 - 0x0000)
 struct CommonBorder_SetStyle final
@@ -340,144 +381,6 @@ public:
 	TSubclassOf<class UCommonBorderStyle>         InStyle;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CommonBorder_SetStyle;
-
-// Function CommonUI.CommonTextBlock.GetMargin
-// 0x0010 (0x0010 - 0x0000)
-struct CommonTextBlock_GetMargin final
-{
-public:
-	struct FMargin                                ReturnValue;                                       // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_GetMargin;
-
-// Function CommonUI.CommonTextBlock.SetApplyLineHeightToBottomLine
-// 0x0001 (0x0001 - 0x0000)
-struct CommonTextBlock_SetApplyLineHeightToBottomLine final
-{
-public:
-	bool                                          InApplyLineHeightToBottomLine;                     // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_SetApplyLineHeightToBottomLine;
-
-// Function CommonUI.CommonTextBlock.SetLineHeightPercentage
-// 0x0004 (0x0004 - 0x0000)
-struct CommonTextBlock_SetLineHeightPercentage final
-{
-public:
-	float                                         InLineHeightPercentage;                            // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_SetLineHeightPercentage;
-
-// Function CommonUI.CommonTextBlock.SetMargin
-// 0x0010 (0x0010 - 0x0000)
-struct CommonTextBlock_SetMargin final
-{
-public:
-	struct FMargin                                InMargin;                                          // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_SetMargin;
-
-// Function CommonUI.CommonTextBlock.SetMobileFontSizeMultiplier
-// 0x0004 (0x0004 - 0x0000)
-struct CommonTextBlock_SetMobileFontSizeMultiplier final
-{
-public:
-	float                                         InMobileFontSizeMultiplier;                        // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_SetMobileFontSizeMultiplier;
-
-// Function CommonUI.CommonTextBlock.SetScrollingEnabled
-// 0x0001 (0x0001 - 0x0000)
-struct CommonTextBlock_SetScrollingEnabled final
-{
-public:
-	bool                                          bInIsScrollingEnabled;                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_SetScrollingEnabled;
-
-// Function CommonUI.CommonTextBlock.SetStyle
-// 0x0008 (0x0008 - 0x0000)
-struct CommonTextBlock_SetStyle final
-{
-public:
-	TSubclassOf<class UCommonTextStyle>           InStyle;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_SetStyle;
-
-// Function CommonUI.CommonTextBlock.SetTextCase
-// 0x0001 (0x0001 - 0x0000)
-struct CommonTextBlock_SetTextCase final
-{
-public:
-	bool                                          bUseAllCaps;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_SetTextCase;
-
-// Function CommonUI.CommonTextBlock.SetWrapTextWidth
-// 0x0004 (0x0004 - 0x0000)
-struct CommonTextBlock_SetWrapTextWidth final
-{
-public:
-	int32                                         InWrapTextAt;                                      // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_SetWrapTextWidth;
-
-// Function CommonUI.CommonTextBlock.GetMobileFontSizeMultiplier
-// 0x0004 (0x0004 - 0x0000)
-struct CommonTextBlock_GetMobileFontSizeMultiplier final
-{
-public:
-	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonTextBlock_GetMobileFontSizeMultiplier;
-
-// Function CommonUI.CommonNumericTextBlock.InterpolateToValue
-// 0x0010 (0x0010 - 0x0000)
-struct CommonNumericTextBlock_InterpolateToValue final
-{
-public:
-	float                                         TargetValue;                                       // 0x0000(0x0004)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaximumInterpolationDuration;                      // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MinimumChangeRate;                                 // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         OutroOffset;                                       // 0x000C(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonNumericTextBlock_InterpolateToValue;
-
-// Function CommonUI.CommonNumericTextBlock.SetCurrentValue
-// 0x0004 (0x0004 - 0x0000)
-struct CommonNumericTextBlock_SetCurrentValue final
-{
-public:
-	float                                         NewValue;                                          // 0x0000(0x0004)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonNumericTextBlock_SetCurrentValue;
-
-// Function CommonUI.CommonNumericTextBlock.SetNumericType
-// 0x0001 (0x0001 - 0x0000)
-struct CommonNumericTextBlock_SetNumericType final
-{
-public:
-	ECommonNumericType                            InNumericType;                                     // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonNumericTextBlock_SetNumericType;
-
-// Function CommonUI.CommonNumericTextBlock.GetTargetValue
-// 0x0004 (0x0004 - 0x0000)
-struct CommonNumericTextBlock_GetTargetValue final
-{
-public:
-	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonNumericTextBlock_GetTargetValue;
-
-// Function CommonUI.CommonNumericTextBlock.IsInterpolatingNumericValue
-// 0x0001 (0x0001 - 0x0000)
-struct CommonNumericTextBlock_IsInterpolatingNumericValue final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonNumericTextBlock_IsInterpolatingNumericValue;
 
 // Function CommonUI.CommonButtonStyle.GetButtonPadding
 // 0x0010 (0x0010 - 0x0000)
@@ -1139,32 +1042,104 @@ public:
 };
 DUMPER7_ASSERTS_CommonButtonBase_IsPressed;
 
-// Function CommonUI.LoadGuardSlot.SetHorizontalAlignment
-// 0x0001 (0x0001 - 0x0000)
-struct LoadGuardSlot_SetHorizontalAlignment final
+// Function CommonUI.CommonListView.SetEntrySpacing
+// 0x0004 (0x0004 - 0x0000)
+struct CommonListView_SetEntrySpacing final
 {
 public:
-	EHorizontalAlignment                          InHorizontalAlignment;                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         InEntrySpacing;                                    // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_LoadGuardSlot_SetHorizontalAlignment;
+DUMPER7_ASSERTS_CommonListView_SetEntrySpacing;
 
-// Function CommonUI.LoadGuardSlot.SetPadding
+// Function CommonUI.CommonTextBlock.GetMargin
 // 0x0010 (0x0010 - 0x0000)
-struct LoadGuardSlot_SetPadding final
+struct CommonTextBlock_GetMargin final
 {
 public:
-	struct FMargin                                InPadding;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	struct FMargin                                ReturnValue;                                       // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_LoadGuardSlot_SetPadding;
+DUMPER7_ASSERTS_CommonTextBlock_GetMargin;
 
-// Function CommonUI.LoadGuardSlot.SetVerticalAlignment
+// Function CommonUI.CommonTextBlock.SetApplyLineHeightToBottomLine
 // 0x0001 (0x0001 - 0x0000)
-struct LoadGuardSlot_SetVerticalAlignment final
+struct CommonTextBlock_SetApplyLineHeightToBottomLine final
 {
 public:
-	EVerticalAlignment                            InVerticalAlignment;                               // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          InApplyLineHeightToBottomLine;                     // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_LoadGuardSlot_SetVerticalAlignment;
+DUMPER7_ASSERTS_CommonTextBlock_SetApplyLineHeightToBottomLine;
+
+// Function CommonUI.CommonTextBlock.SetLineHeightPercentage
+// 0x0004 (0x0004 - 0x0000)
+struct CommonTextBlock_SetLineHeightPercentage final
+{
+public:
+	float                                         InLineHeightPercentage;                            // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonTextBlock_SetLineHeightPercentage;
+
+// Function CommonUI.CommonTextBlock.SetMargin
+// 0x0010 (0x0010 - 0x0000)
+struct CommonTextBlock_SetMargin final
+{
+public:
+	struct FMargin                                InMargin;                                          // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonTextBlock_SetMargin;
+
+// Function CommonUI.CommonTextBlock.SetMobileFontSizeMultiplier
+// 0x0004 (0x0004 - 0x0000)
+struct CommonTextBlock_SetMobileFontSizeMultiplier final
+{
+public:
+	float                                         InMobileFontSizeMultiplier;                        // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonTextBlock_SetMobileFontSizeMultiplier;
+
+// Function CommonUI.CommonTextBlock.SetScrollingEnabled
+// 0x0001 (0x0001 - 0x0000)
+struct CommonTextBlock_SetScrollingEnabled final
+{
+public:
+	bool                                          bInIsScrollingEnabled;                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonTextBlock_SetScrollingEnabled;
+
+// Function CommonUI.CommonTextBlock.SetStyle
+// 0x0008 (0x0008 - 0x0000)
+struct CommonTextBlock_SetStyle final
+{
+public:
+	TSubclassOf<class UCommonTextStyle>           InStyle;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonTextBlock_SetStyle;
+
+// Function CommonUI.CommonTextBlock.SetTextCase
+// 0x0001 (0x0001 - 0x0000)
+struct CommonTextBlock_SetTextCase final
+{
+public:
+	bool                                          bUseAllCaps;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonTextBlock_SetTextCase;
+
+// Function CommonUI.CommonTextBlock.SetWrapTextWidth
+// 0x0004 (0x0004 - 0x0000)
+struct CommonTextBlock_SetWrapTextWidth final
+{
+public:
+	int32                                         InWrapTextAt;                                      // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonTextBlock_SetWrapTextWidth;
+
+// Function CommonUI.CommonTextBlock.GetMobileFontSizeMultiplier
+// 0x0004 (0x0004 - 0x0000)
+struct CommonTextBlock_GetMobileFontSizeMultiplier final
+{
+public:
+	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonTextBlock_GetMobileFontSizeMultiplier;
 
 // Function CommonUI.CommonDateTimeTextBlock.SetCountDownCompletionText
 // 0x0010 (0x0010 - 0x0000)
@@ -1281,51 +1256,80 @@ public:
 };
 DUMPER7_ASSERTS_CommonLazyWidget_IsLoading;
 
-// Function CommonUI.CommonListView.SetEntrySpacing
-// 0x0004 (0x0004 - 0x0000)
-struct CommonListView_SetEntrySpacing final
-{
-public:
-	float                                         InEntrySpacing;                                    // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonListView_SetEntrySpacing;
-
-// Function CommonUI.CommonLoadGuard.BP_GuardAndLoadAsset
-// 0x0038 (0x0038 - 0x0000)
-struct CommonLoadGuard_BP_GuardAndLoadAsset final
-{
-public:
-	TSoftObjectPtr<class UObject>                 InLazyAsset;                                       // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void(class UObject* Object)>        OnAssetLoaded;                                     // 0x0028(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CommonLoadGuard_BP_GuardAndLoadAsset;
-
-// Function CommonUI.CommonLoadGuard.SetIsLoading
+// Function CommonUI.LoadGuardSlot.SetHorizontalAlignment
 // 0x0001 (0x0001 - 0x0000)
-struct CommonLoadGuard_SetIsLoading final
+struct LoadGuardSlot_SetHorizontalAlignment final
 {
 public:
-	bool                                          bInIsLoading;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EHorizontalAlignment                          InHorizontalAlignment;                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CommonLoadGuard_SetIsLoading;
+DUMPER7_ASSERTS_LoadGuardSlot_SetHorizontalAlignment;
 
-// Function CommonUI.CommonLoadGuard.SetLoadingText
+// Function CommonUI.LoadGuardSlot.SetPadding
 // 0x0010 (0x0010 - 0x0000)
-struct CommonLoadGuard_SetLoadingText final
+struct LoadGuardSlot_SetPadding final
 {
 public:
-	class FText                                   InLoadingText;                                     // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FMargin                                InPadding;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CommonLoadGuard_SetLoadingText;
+DUMPER7_ASSERTS_LoadGuardSlot_SetPadding;
 
-// Function CommonUI.CommonLoadGuard.IsLoading
+// Function CommonUI.LoadGuardSlot.SetVerticalAlignment
 // 0x0001 (0x0001 - 0x0000)
-struct CommonLoadGuard_IsLoading final
+struct LoadGuardSlot_SetVerticalAlignment final
+{
+public:
+	EVerticalAlignment                            InVerticalAlignment;                               // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_LoadGuardSlot_SetVerticalAlignment;
+
+// Function CommonUI.CommonNumericTextBlock.InterpolateToValue
+// 0x0010 (0x0010 - 0x0000)
+struct CommonNumericTextBlock_InterpolateToValue final
+{
+public:
+	float                                         TargetValue;                                       // 0x0000(0x0004)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaximumInterpolationDuration;                      // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MinimumChangeRate;                                 // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         OutroOffset;                                       // 0x000C(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonNumericTextBlock_InterpolateToValue;
+
+// Function CommonUI.CommonNumericTextBlock.SetCurrentValue
+// 0x0004 (0x0004 - 0x0000)
+struct CommonNumericTextBlock_SetCurrentValue final
+{
+public:
+	float                                         NewValue;                                          // 0x0000(0x0004)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonNumericTextBlock_SetCurrentValue;
+
+// Function CommonUI.CommonNumericTextBlock.SetNumericType
+// 0x0001 (0x0001 - 0x0000)
+struct CommonNumericTextBlock_SetNumericType final
+{
+public:
+	ECommonNumericType                            InNumericType;                                     // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonNumericTextBlock_SetNumericType;
+
+// Function CommonUI.CommonNumericTextBlock.GetTargetValue
+// 0x0004 (0x0004 - 0x0000)
+struct CommonNumericTextBlock_GetTargetValue final
+{
+public:
+	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonNumericTextBlock_GetTargetValue;
+
+// Function CommonUI.CommonNumericTextBlock.IsInterpolatingNumericValue
+// 0x0001 (0x0001 - 0x0000)
+struct CommonNumericTextBlock_IsInterpolatingNumericValue final
 {
 public:
 	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CommonLoadGuard_IsLoading;
+DUMPER7_ASSERTS_CommonNumericTextBlock_IsInterpolatingNumericValue;
 
 // Function CommonUI.CommonRichTextBlock.SetScrollingEnabled
 // 0x0001 (0x0001 - 0x0000)
@@ -1955,36 +1959,32 @@ public:
 };
 DUMPER7_ASSERTS_CommonWidgetCarousel_GetWidgetAtIndex;
 
-// Function CommonUI.CommonWidgetCarouselNavBar.HandleButtonClicked
-// 0x0010 (0x0010 - 0x0000)
-struct CommonWidgetCarouselNavBar_HandleButtonClicked final
-{
-public:
-	class UCommonButtonBase*                      AssociatedButton;                                  // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ButtonIndex;                                       // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CommonWidgetCarouselNavBar_HandleButtonClicked;
-
-// Function CommonUI.CommonWidgetCarouselNavBar.HandlePageChanged
-// 0x0010 (0x0010 - 0x0000)
-struct CommonWidgetCarouselNavBar_HandlePageChanged final
-{
-public:
-	class UCommonWidgetCarousel*                  CommonCarousel;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         PageIndex;                                         // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CommonWidgetCarouselNavBar_HandlePageChanged;
-
-// Function CommonUI.CommonWidgetCarouselNavBar.SetLinkedCarousel
+// Function CommonUI.CommonWidgetGroupBase.AddWidget
 // 0x0008 (0x0008 - 0x0000)
-struct CommonWidgetCarouselNavBar_SetLinkedCarousel final
+struct CommonWidgetGroupBase_AddWidget final
 {
 public:
-	class UCommonWidgetCarousel*                  CommonCarousel;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UWidget*                                InWidget;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CommonWidgetCarouselNavBar_SetLinkedCarousel;
+DUMPER7_ASSERTS_CommonWidgetGroupBase_AddWidget;
+
+// Function CommonUI.CommonWidgetGroupBase.AddWidgets
+// 0x0010 (0x0010 - 0x0000)
+struct CommonWidgetGroupBase_AddWidgets final
+{
+public:
+	TArray<class UWidget*>                        Widgets;                                           // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonWidgetGroupBase_AddWidgets;
+
+// Function CommonUI.CommonWidgetGroupBase.RemoveWidget
+// 0x0008 (0x0008 - 0x0000)
+struct CommonWidgetGroupBase_RemoveWidget final
+{
+public:
+	class UWidget*                                InWidget;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CommonWidgetGroupBase_RemoveWidget;
 
 // Function CommonUI.CommonButtonGroupBase.OnButtonBaseHovered
 // 0x0008 (0x0008 - 0x0000)

@@ -17,6 +17,15 @@
 namespace SDK::Params
 {
 
+// Function IKRig.IKGoalCreatorInterface.AddIKGoals
+// 0x0050 (0x0050 - 0x0000)
+struct IKGoalCreatorInterface_AddIKGoals final
+{
+public:
+	TMap<class FName, struct FIKRigGoal>          OutGoals;                                          // 0x0000(0x0050)(Parm, OutParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_IKGoalCreatorInterface_AddIKGoals;
+
 // Function IKRig.IKRigComponent.SetIKRigGoal
 // 0x00A0 (0x00A0 - 0x0000)
 struct IKRigComponent_SetIKRigGoal final
@@ -53,33 +62,6 @@ public:
 	uint8                                         Pad_78[0x8];                                       // 0x0078(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_IKRigComponent_SetIKRigGoalTransform;
-
-// Function IKRig.IKRigFBIKSolver.GetBoneSettings
-// 0x0010 (0x0010 - 0x0000)
-struct IKRigFBIKSolver_GetBoneSettings final
-{
-public:
-	TArray<class UIKRig_FBIKBoneSettings*>        ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_IKRigFBIKSolver_GetBoneSettings;
-
-// Function IKRig.IKRigFBIKSolver.GetEffectors
-// 0x0010 (0x0010 - 0x0000)
-struct IKRigFBIKSolver_GetEffectors final
-{
-public:
-	TArray<class UIKRig_FBIKEffector*>            ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_IKRigFBIKSolver_GetEffectors;
-
-// Function IKRig.IKGoalCreatorInterface.AddIKGoals
-// 0x0050 (0x0050 - 0x0000)
-struct IKGoalCreatorInterface_AddIKGoals final
-{
-public:
-	TMap<class FName, struct FIKRigGoal>          OutGoals;                                          // 0x0000(0x0050)(Parm, OutParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_IKGoalCreatorInterface_AddIKGoals;
 
 // Function IKRig.IKRetargeter.GetChainSettingsFromRetargetAsset
 // 0x00C8 (0x00C8 - 0x0000)
@@ -242,6 +224,24 @@ public:
 	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_IKRetargeter_HasTargetIKRig;
+
+// Function IKRig.IKRigFBIKSolver.GetBoneSettings
+// 0x0010 (0x0010 - 0x0000)
+struct IKRigFBIKSolver_GetBoneSettings final
+{
+public:
+	TArray<class UIKRig_FBIKBoneSettings*>        ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_IKRigFBIKSolver_GetBoneSettings;
+
+// Function IKRig.IKRigFBIKSolver.GetEffectors
+// 0x0010 (0x0010 - 0x0000)
+struct IKRigFBIKSolver_GetEffectors final
+{
+public:
+	TArray<class UIKRig_FBIKEffector*>            ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_IKRigFBIKSolver_GetEffectors;
 
 }
 

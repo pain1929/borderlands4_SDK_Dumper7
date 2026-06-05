@@ -60,6 +60,26 @@ public:
 };
 DUMPER7_ASSERTS_UGbxDebugMenuImGuiCategory;
 
+// Class GbxDebugMenu.DebugMenuCategory_ActorParts
+// 0x0000 (0x0040 - 0x0040)
+class UDebugMenuCategory_ActorParts final : public UGbxDebugMenuImGuiCategory
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("DebugMenuCategory_ActorParts")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"DebugMenuCategory_ActorParts")
+	}
+	static class UDebugMenuCategory_ActorParts* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UDebugMenuCategory_ActorParts>();
+	}
+};
+DUMPER7_ASSERTS_UDebugMenuCategory_ActorParts;
+
 // Class GbxDebugMenu.DebugMenuCategory_Essentials
 // 0x0000 (0x0040 - 0x0040)
 class UDebugMenuCategory_Essentials final : public UGbxDebugMenuImGuiCategory

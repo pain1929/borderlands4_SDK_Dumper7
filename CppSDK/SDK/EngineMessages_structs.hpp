@@ -16,6 +16,15 @@
 namespace SDK
 {
 
+// ScriptStruct EngineMessages.TraceControlStatusPing
+// 0x0001 (0x0001 - 0x0000)
+struct FTraceControlStatusPing final
+{
+public:
+	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FTraceControlStatusPing;
+
 // ScriptStruct EngineMessages.EngineServicePing
 // 0x0001 (0x0001 - 0x0000)
 struct FEngineServicePing final
@@ -90,15 +99,6 @@ public:
 	double                                        TimeSeconds;                                       // 0x0010(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FEngineServiceNotification;
-
-// ScriptStruct EngineMessages.TraceControlStatusPing
-// 0x0001 (0x0001 - 0x0000)
-struct FTraceControlStatusPing final
-{
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FTraceControlStatusPing;
 
 // ScriptStruct EngineMessages.TraceControlStatus
 // 0x0068 (0x0068 - 0x0000)

@@ -11,10 +11,10 @@
 #include "Basic.hpp"
 
 #include "DeveloperSettings_classes.hpp"
-#include "OnlineSubsystemUtils_structs.hpp"
 #include "Engine_classes.hpp"
-#include "OnlineSubsystem_structs.hpp"
 #include "CoreUObject_classes.hpp"
+#include "OnlineSubsystem_structs.hpp"
+#include "OnlineSubsystemUtils_structs.hpp"
 #include "AudioMixer_classes.hpp"
 
 
@@ -562,6 +562,34 @@ public:
 };
 DUMPER7_ASSERTS_UJoinSessionCallbackProxy;
 
+// Class OnlineSubsystemUtils.QuitMatchCallbackProxy
+// 0x0048 (0x0078 - 0x0030)
+class UQuitMatchCallbackProxy final : public UOnlineBlueprintCallProxyBase
+{
+public:
+	TMulticastInlineDelegate<void()>              OnSuccess;                                         // 0x0030(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void()>              OnFailure;                                         // 0x0040(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_50[0x28];                                      // 0x0050(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UQuitMatchCallbackProxy* QuitMatch(class UObject* WorldContextObject, class APlayerController* PlayerController, const class FString& MatchID, EMPMatchOutcome Outcome, int32 TurnTimeoutInSeconds);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("QuitMatchCallbackProxy")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"QuitMatchCallbackProxy")
+	}
+	static class UQuitMatchCallbackProxy* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UQuitMatchCallbackProxy>();
+	}
+};
+DUMPER7_ASSERTS_UQuitMatchCallbackProxy;
+
 // Class OnlineSubsystemUtils.LeaderboardBlueprintLibrary
 // 0x0000 (0x0028 - 0x0028)
 class ULeaderboardBlueprintLibrary final : public UBlueprintFunctionLibrary
@@ -612,6 +640,31 @@ public:
 	}
 };
 DUMPER7_ASSERTS_ULeaderboardFlushCallbackProxy;
+
+// Class OnlineSubsystemUtils.OnlinePIESettings
+// 0x0018 (0x0050 - 0x0038)
+class UOnlinePIESettings final : public UDeveloperSettings
+{
+public:
+	bool                                          bOnlinePIEEnabled;                                 // 0x0038(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FOnlineAccountStoredCredentials> Logins;                                           // 0x0040(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("OnlinePIESettings")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"OnlinePIESettings")
+	}
+	static class UOnlinePIESettings* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UOnlinePIESettings>();
+	}
+};
+DUMPER7_ASSERTS_UOnlinePIESettings;
 
 // Class OnlineSubsystemUtils.LeaderboardQueryCallbackProxy
 // 0x0078 (0x00A0 - 0x0028)
@@ -668,35 +721,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_ULogoutCallbackProxy;
-
-// Class OnlineSubsystemUtils.SpectatorBeaconState
-// 0x0038 (0x0060 - 0x0028)
-class USpectatorBeaconState final : public UObject
-{
-public:
-	class FName                                   SessionName;                                       // 0x0028(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         NumConsumedReservations;                           // 0x0030(0x0004)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         MaxReservations;                                   // 0x0034(0x0004)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bRestrictCrossConsole;                             // 0x0038(0x0001)(ZeroConstructor, Config, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FSpectatorReservation>          Reservations;                                      // 0x0040(0x0010)(ZeroConstructor, Transient, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_50[0x10];                                      // 0x0050(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SpectatorBeaconState")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SpectatorBeaconState")
-	}
-	static class USpectatorBeaconState* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<USpectatorBeaconState>();
-	}
-};
-DUMPER7_ASSERTS_USpectatorBeaconState;
 
 // Class OnlineSubsystemUtils.OnlineBeacon
 // 0x0030 (0x03C0 - 0x0390)
@@ -868,68 +892,6 @@ public:
 };
 DUMPER7_ASSERTS_UOnlineEngineInterfaceImpl2;
 
-// Class OnlineSubsystemUtils.OnlinePIESettings
-// 0x0018 (0x0050 - 0x0038)
-class UOnlinePIESettings final : public UDeveloperSettings
-{
-public:
-	bool                                          bOnlinePIEEnabled;                                 // 0x0038(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FOnlineAccountStoredCredentials> Logins;                                           // 0x0040(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("OnlinePIESettings")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"OnlinePIESettings")
-	}
-	static class UOnlinePIESettings* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UOnlinePIESettings>();
-	}
-};
-DUMPER7_ASSERTS_UOnlinePIESettings;
-
-// Class OnlineSubsystemUtils.SpectatorBeaconClient
-// 0x00F8 (0x0518 - 0x0420)
-class ASpectatorBeaconClient final : public AOnlineBeaconClient
-{
-public:
-	uint8                                         Pad_420[0x30];                                     // 0x0420(0x0030)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 DestSessionId;                                     // 0x0450(0x0010)(ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FSpectatorReservation                  PendingReservation;                                // 0x0460(0x0088)(Protected, NativeAccessSpecifierProtected)
-	ESpectatorClientRequestType                   RequestType;                                       // 0x04E8(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bPendingReservationSent;                           // 0x04E9(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bCancelReservation;                                // 0x04EA(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_4EB[0x2D];                                     // 0x04EB(0x002D)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void ClientCancelReservationResponse(ESpectatorReservationResult ReservationResponse);
-	void ClientReservationResponse(ESpectatorReservationResult ReservationResponse);
-	void ClientSendReservationFull();
-	void ClientSendReservationUpdates(int32 NumRemainingReservations);
-	void ServerCancelReservationRequest(const struct FUniqueNetIdRepl& Spectator);
-	void ServerReservationRequest(const class FString& SessionId, const struct FSpectatorReservation& Reservation);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SpectatorBeaconClient")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SpectatorBeaconClient")
-	}
-	static class ASpectatorBeaconClient* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ASpectatorBeaconClient>();
-	}
-};
-DUMPER7_ASSERTS_ASpectatorBeaconClient;
-
 // Class OnlineSubsystemUtils.OnlineServicesEngineInterfaceImpl
 // 0x0000 (0x0028 - 0x0028)
 class UOnlineServicesEngineInterfaceImpl final : public UOnlineEngineInterface
@@ -1055,34 +1017,6 @@ public:
 };
 DUMPER7_ASSERTS_UPartyBeaconState;
 
-// Class OnlineSubsystemUtils.QuitMatchCallbackProxy
-// 0x0048 (0x0078 - 0x0030)
-class UQuitMatchCallbackProxy final : public UOnlineBlueprintCallProxyBase
-{
-public:
-	TMulticastInlineDelegate<void()>              OnSuccess;                                         // 0x0030(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void()>              OnFailure;                                         // 0x0040(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_50[0x28];                                      // 0x0050(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UQuitMatchCallbackProxy* QuitMatch(class UObject* WorldContextObject, class APlayerController* PlayerController, const class FString& MatchID, EMPMatchOutcome Outcome, int32 TurnTimeoutInSeconds);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("QuitMatchCallbackProxy")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"QuitMatchCallbackProxy")
-	}
-	static class UQuitMatchCallbackProxy* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UQuitMatchCallbackProxy>();
-	}
-};
-DUMPER7_ASSERTS_UQuitMatchCallbackProxy;
-
 // Class OnlineSubsystemUtils.ShowLoginUICallbackProxy
 // 0x0030 (0x0060 - 0x0030)
 class UShowLoginUICallbackProxy final : public UBlueprintAsyncActionBase
@@ -1110,6 +1044,43 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UShowLoginUICallbackProxy;
+
+// Class OnlineSubsystemUtils.SpectatorBeaconClient
+// 0x00F8 (0x0518 - 0x0420)
+class ASpectatorBeaconClient final : public AOnlineBeaconClient
+{
+public:
+	uint8                                         Pad_420[0x30];                                     // 0x0420(0x0030)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 DestSessionId;                                     // 0x0450(0x0010)(ZeroConstructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FSpectatorReservation                  PendingReservation;                                // 0x0460(0x0088)(Protected, NativeAccessSpecifierProtected)
+	ESpectatorClientRequestType                   RequestType;                                       // 0x04E8(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bPendingReservationSent;                           // 0x04E9(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bCancelReservation;                                // 0x04EA(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_4EB[0x2D];                                     // 0x04EB(0x002D)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void ClientCancelReservationResponse(ESpectatorReservationResult ReservationResponse);
+	void ClientReservationResponse(ESpectatorReservationResult ReservationResponse);
+	void ClientSendReservationFull();
+	void ClientSendReservationUpdates(int32 NumRemainingReservations);
+	void ServerCancelReservationRequest(const struct FUniqueNetIdRepl& Spectator);
+	void ServerReservationRequest(const class FString& SessionId, const struct FSpectatorReservation& Reservation);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SpectatorBeaconClient")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SpectatorBeaconClient")
+	}
+	static class ASpectatorBeaconClient* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ASpectatorBeaconClient>();
+	}
+};
+DUMPER7_ASSERTS_ASpectatorBeaconClient;
 
 // Class OnlineSubsystemUtils.SpectatorBeaconHost
 // 0x0078 (0x0430 - 0x03B8)
@@ -1140,6 +1111,35 @@ public:
 	}
 };
 DUMPER7_ASSERTS_ASpectatorBeaconHost;
+
+// Class OnlineSubsystemUtils.SpectatorBeaconState
+// 0x0038 (0x0060 - 0x0028)
+class USpectatorBeaconState final : public UObject
+{
+public:
+	class FName                                   SessionName;                                       // 0x0028(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         NumConsumedReservations;                           // 0x0030(0x0004)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         MaxReservations;                                   // 0x0034(0x0004)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bRestrictCrossConsole;                             // 0x0038(0x0001)(ZeroConstructor, Config, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FSpectatorReservation>          Reservations;                                      // 0x0040(0x0010)(ZeroConstructor, Transient, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_50[0x10];                                      // 0x0050(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SpectatorBeaconState")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SpectatorBeaconState")
+	}
+	static class USpectatorBeaconState* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<USpectatorBeaconState>();
+	}
+};
+DUMPER7_ASSERTS_USpectatorBeaconState;
 
 // Class OnlineSubsystemUtils.TestBeaconClient
 // 0x0000 (0x0420 - 0x0420)

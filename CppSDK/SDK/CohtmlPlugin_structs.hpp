@@ -334,6 +334,18 @@ enum class ECohtmlInputPropagationBehaviour : uint8
 	ECohtmlInputPropagationBehaviour_MAX     = 4,
 };
 
+// ScriptStruct CohtmlPlugin.ProtocolPathDef
+// 0x0040 (0x0040 - 0x0000)
+struct FProtocolPathDef final
+{
+public:
+	class FString                                 Protocol;                                          // 0x0000(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 RootPath;                                          // 0x0010(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 RelativePrefix;                                    // 0x0020(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 WatcherPrefix;                                     // 0x0030(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FProtocolPathDef;
+
 // ScriptStruct CohtmlPlugin.TextureAtlasMappingInfo
 // 0x0028 (0x0028 - 0x0000)
 struct FTextureAtlasMappingInfo final
@@ -359,6 +371,16 @@ public:
 };
 DUMPER7_ASSERTS_FTextureAtlasMetaData;
 
+// ScriptStruct CohtmlPlugin.WidgetDrawData
+// 0x0048 (0x0048 - 0x0000)
+struct FWidgetDrawData final
+{
+public:
+	class UTexture*                               Texture;                                           // 0x0000(0x0008)(ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_8[0x40];                                       // 0x0008(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FWidgetDrawData;
+
 // ScriptStruct CohtmlPlugin.CohtmlSound
 // 0x0018 (0x0018 - 0x0000)
 struct FCohtmlSound final
@@ -369,6 +391,17 @@ public:
 	uint8                                         Pad_10[0x8];                                       // 0x0010(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FCohtmlSound;
+
+// ScriptStruct CohtmlPlugin.HudCompositorCachedMaterial
+// 0x0050 (0x0050 - 0x0000)
+struct FHudCompositorCachedMaterial final
+{
+public:
+	class UTexture2D*                             Texture;                                           // 0x0000(0x0008)(ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UMaterialInstanceDynamic*               MaterialInstance;                                  // 0x0008(0x0008)(ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_10[0x40];                                      // 0x0010(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FHudCompositorCachedMaterial;
 
 // ScriptStruct CohtmlPlugin.CohtmlPadding
 // 0x0010 (0x0010 - 0x0000)
@@ -381,17 +414,6 @@ public:
 	int32                                         PaddingBottom;                                     // 0x000C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FCohtmlPadding;
-
-// ScriptStruct CohtmlPlugin.HudCompositorCachedMaterial
-// 0x0050 (0x0050 - 0x0000)
-struct FHudCompositorCachedMaterial final
-{
-public:
-	class UTexture2D*                             Texture;                                           // 0x0000(0x0008)(ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UMaterialInstanceDynamic*               MaterialInstance;                                  // 0x0008(0x0008)(ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_10[0x40];                                      // 0x0010(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FHudCompositorCachedMaterial;
 
 // ScriptStruct CohtmlPlugin.SingleFormatFallbacks
 // 0x0018 (0x0018 - 0x0000)
@@ -414,18 +436,6 @@ public:
 };
 DUMPER7_ASSERTS_FResourceHostPair;
 
-// ScriptStruct CohtmlPlugin.ProtocolPathDef
-// 0x0040 (0x0040 - 0x0000)
-struct FProtocolPathDef final
-{
-public:
-	class FString                                 Protocol;                                          // 0x0000(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 RootPath;                                          // 0x0010(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 RelativePrefix;                                    // 0x0020(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 WatcherPrefix;                                     // 0x0030(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FProtocolPathDef;
-
 // ScriptStruct CohtmlPlugin.CohtmlViewSettings
 // 0x0010 (0x0010 - 0x0000)
 struct FCohtmlViewSettings final
@@ -438,16 +448,6 @@ public:
 	float                                         AnimationFrameDefer;                               // 0x000C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FCohtmlViewSettings;
-
-// ScriptStruct CohtmlPlugin.WidgetDrawData
-// 0x0048 (0x0048 - 0x0000)
-struct FWidgetDrawData final
-{
-public:
-	class UTexture*                               Texture;                                           // 0x0000(0x0008)(ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_8[0x40];                                       // 0x0008(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FWidgetDrawData;
 
 // ScriptStruct CohtmlPlugin.CohtmlWidgetTickFunction
 // 0x0008 (0x0030 - 0x0028)

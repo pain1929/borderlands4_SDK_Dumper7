@@ -10,11 +10,11 @@
 
 #include "Basic.hpp"
 
-#include "CoreUObject_structs.hpp"
 #include "GbxAI_structs.hpp"
-#include "Engine_structs.hpp"
-#include "GbxEngine_structs.hpp"
 #include "AIModule_structs.hpp"
+#include "Engine_structs.hpp"
+#include "CoreUObject_structs.hpp"
+#include "GbxEngine_structs.hpp"
 
 
 namespace SDK::Params
@@ -46,6 +46,117 @@ public:
 	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CoverSlotComponent_IsEnabled;
+
+// Function GbxAI.GbxBrainFunctionLibrary.AbortScriptedBrainTask
+// 0x0010 (0x0010 - 0x0000)
+struct GbxBrainFunctionLibrary_AbortScriptedBrainTask final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bStopImmediately;                                  // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AbortScriptedBrainTask;
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIReplaceDefaultTask
+// 0x0010 (0x0010 - 0x0000)
+struct GbxBrainFunctionLibrary_AIReplaceDefaultTask final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UGbxBrainTaskData*                      Task;                                              // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIReplaceDefaultTask;
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIResetDefaultTask
+// 0x0008 (0x0008 - 0x0000)
+struct GbxBrainFunctionLibrary_AIResetDefaultTask final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIResetDefaultTask;
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedLook
+// 0x0030 (0x0030 - 0x0000)
+struct GbxBrainFunctionLibrary_AIScriptedLook final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AActor*                                 TargetActor;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGbxBrainExec                                 Exec;                                              // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLatentActionInfo                      LatentInfo;                                        // 0x0018(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedLook;
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedMove
+// 0x0030 (0x0030 - 0x0000)
+struct GbxBrainFunctionLibrary_AIScriptedMove final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AActor*                                 GoalActor;                                         // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGbxBrainExec                                 Exec;                                              // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLatentActionInfo                      LatentInfo;                                        // 0x0018(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedMove;
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedTask
+// 0x0010 (0x0010 - 0x0000)
+struct GbxBrainFunctionLibrary_AIScriptedTask final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UGbxBrainTaskData*                      Task;                                              // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedTask;
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedTeleport
+// 0x0040 (0x0040 - 0x0000)
+struct GbxBrainFunctionLibrary_AIScriptedTeleport final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                GoalLocation;                                      // 0x0008(0x0018)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGbxBrainExec                                 Exec;                                              // 0x0020(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLatentActionInfo                      LatentInfo;                                        // 0x0028(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedTeleport;
+
+// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedWait
+// 0x0008 (0x0008 - 0x0000)
+struct GbxBrainFunctionLibrary_AIScriptedWait final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedWait;
+
+// Function GbxAI.GbxBrainFunctionLibrary.LockThinking
+// 0x0018 (0x0018 - 0x0000)
+struct GbxBrainFunctionLibrary_LockThinking final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   reason;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          Block;                                             // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bAbort;                                            // 0x0011(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_12[0x6];                                       // 0x0012(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_LockThinking;
+
+// Function GbxAI.GbxBrainFunctionLibrary.UnlockThinking
+// 0x0010 (0x0010 - 0x0000)
+struct GbxBrainFunctionLibrary_UnlockThinking final
+{
+public:
+	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   reason;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxBrainFunctionLibrary_UnlockThinking;
 
 // Function GbxAI.CoverStatics.AIScriptedCover
 // 0x0030 (0x0030 - 0x0000)
@@ -80,14 +191,50 @@ public:
 };
 DUMPER7_ASSERTS_GbxChildActorComponent_GetChildActor;
 
-// Function GbxAI.GbxAIHeldActorComponent.OnHeldActorSpawned
-// 0x0008 (0x0008 - 0x0000)
-struct GbxAIHeldActorComponent_OnHeldActorSpawned final
+// Function GbxAI.GbxAttachableActorLibrary.AttachActorToActor
+// 0x0020 (0x0020 - 0x0000)
+struct GbxAttachableActorLibrary_AttachActorToActor final
 {
 public:
-	class AActor*                                 NewHeldActor;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AActor*                                 ChildActor;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AActor*                                 ParentActor;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   SocketName;                                        // 0x0010(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EAttachmentRule                               LocationRule;                                      // 0x0018(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EAttachmentRule                               RotationRule;                                      // 0x0019(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EAttachmentRule                               ScaleRule;                                         // 0x001A(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bWeldSimulatedBodies;                              // 0x001B(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_GbxAIHeldActorComponent_OnHeldActorSpawned;
+DUMPER7_ASSERTS_GbxAttachableActorLibrary_AttachActorToActor;
+
+// Function GbxAI.GbxAttachableActorLibrary.AttachActorToComponent
+// 0x0020 (0x0020 - 0x0000)
+struct GbxAttachableActorLibrary_AttachActorToComponent final
+{
+public:
+	class AActor*                                 ChildActor;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class USceneComponent*                        Parent;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   SocketName;                                        // 0x0010(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EAttachmentRule                               LocationRule;                                      // 0x0018(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EAttachmentRule                               RotationRule;                                      // 0x0019(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EAttachmentRule                               ScaleRule;                                         // 0x001A(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bWeldSimulatedBodies;                              // 0x001B(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxAttachableActorLibrary_AttachActorToComponent;
+
+// Function GbxAI.GbxAttachableActorLibrary.DetachActor
+// 0x0010 (0x0010 - 0x0000)
+struct GbxAttachableActorLibrary_DetachActor final
+{
+public:
+	class AActor*                                 ChildActor;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EDetachmentRule                               LocationRule;                                      // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EDetachmentRule                               RotationRule;                                      // 0x0009(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EDetachmentRule                               ScaleRule;                                         // 0x000A(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_B[0x5];                                        // 0x000B(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxAttachableActorLibrary_DetachActor;
 
 // Function GbxAI.GbxAIDebugDataReplicator.ServerSetClientListening
 // 0x0010 (0x0010 - 0x0000)
@@ -99,6 +246,15 @@ public:
 	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_GbxAIDebugDataReplicator_ServerSetClientListening;
+
+// Function GbxAI.GbxAIHeldActorComponent.OnHeldActorSpawned
+// 0x0008 (0x0008 - 0x0000)
+struct GbxAIHeldActorComponent_OnHeldActorSpawned final
+{
+public:
+	class AActor*                                 NewHeldActor;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxAIHeldActorComponent_OnHeldActorSpawned;
 
 // Function GbxAI.GbxAIHeldActorFunctionLibrary.AIHeldActor_Destroy
 // 0x0018 (0x0018 - 0x0000)
@@ -240,162 +396,6 @@ public:
 	uint8                                         Pad_75[0x3];                                       // 0x0075(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_GbxAIHeldActorFunctionLibrary_AIHeldActor_ThrowHeldActorAtLocation;
-
-// Function GbxAI.GbxAttachableActorLibrary.AttachActorToActor
-// 0x0020 (0x0020 - 0x0000)
-struct GbxAttachableActorLibrary_AttachActorToActor final
-{
-public:
-	class AActor*                                 ChildActor;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class AActor*                                 ParentActor;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   SocketName;                                        // 0x0010(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EAttachmentRule                               LocationRule;                                      // 0x0018(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EAttachmentRule                               RotationRule;                                      // 0x0019(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EAttachmentRule                               ScaleRule;                                         // 0x001A(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bWeldSimulatedBodies;                              // 0x001B(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxAttachableActorLibrary_AttachActorToActor;
-
-// Function GbxAI.GbxAttachableActorLibrary.AttachActorToComponent
-// 0x0020 (0x0020 - 0x0000)
-struct GbxAttachableActorLibrary_AttachActorToComponent final
-{
-public:
-	class AActor*                                 ChildActor;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class USceneComponent*                        Parent;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   SocketName;                                        // 0x0010(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EAttachmentRule                               LocationRule;                                      // 0x0018(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EAttachmentRule                               RotationRule;                                      // 0x0019(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EAttachmentRule                               ScaleRule;                                         // 0x001A(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bWeldSimulatedBodies;                              // 0x001B(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxAttachableActorLibrary_AttachActorToComponent;
-
-// Function GbxAI.GbxAttachableActorLibrary.DetachActor
-// 0x0010 (0x0010 - 0x0000)
-struct GbxAttachableActorLibrary_DetachActor final
-{
-public:
-	class AActor*                                 ChildActor;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EDetachmentRule                               LocationRule;                                      // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EDetachmentRule                               RotationRule;                                      // 0x0009(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EDetachmentRule                               ScaleRule;                                         // 0x000A(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_B[0x5];                                        // 0x000B(0x0005)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxAttachableActorLibrary_DetachActor;
-
-// Function GbxAI.GbxBrainFunctionLibrary.AbortScriptedBrainTask
-// 0x0010 (0x0010 - 0x0000)
-struct GbxBrainFunctionLibrary_AbortScriptedBrainTask final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bStopImmediately;                                  // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AbortScriptedBrainTask;
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIReplaceDefaultTask
-// 0x0010 (0x0010 - 0x0000)
-struct GbxBrainFunctionLibrary_AIReplaceDefaultTask final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UGbxBrainTaskData*                      Task;                                              // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIReplaceDefaultTask;
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIResetDefaultTask
-// 0x0008 (0x0008 - 0x0000)
-struct GbxBrainFunctionLibrary_AIResetDefaultTask final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIResetDefaultTask;
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedLook
-// 0x0030 (0x0030 - 0x0000)
-struct GbxBrainFunctionLibrary_AIScriptedLook final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class AActor*                                 TargetActor;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGbxBrainExec                                 Exec;                                              // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLatentActionInfo                      LatentInfo;                                        // 0x0018(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedLook;
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedMove
-// 0x0030 (0x0030 - 0x0000)
-struct GbxBrainFunctionLibrary_AIScriptedMove final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class AActor*                                 GoalActor;                                         // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGbxBrainExec                                 Exec;                                              // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLatentActionInfo                      LatentInfo;                                        // 0x0018(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedMove;
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedTask
-// 0x0010 (0x0010 - 0x0000)
-struct GbxBrainFunctionLibrary_AIScriptedTask final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UGbxBrainTaskData*                      Task;                                              // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedTask;
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedTeleport
-// 0x0040 (0x0040 - 0x0000)
-struct GbxBrainFunctionLibrary_AIScriptedTeleport final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                GoalLocation;                                      // 0x0008(0x0018)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGbxBrainExec                                 Exec;                                              // 0x0020(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLatentActionInfo                      LatentInfo;                                        // 0x0028(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedTeleport;
-
-// Function GbxAI.GbxBrainFunctionLibrary.AIScriptedWait
-// 0x0008 (0x0008 - 0x0000)
-struct GbxBrainFunctionLibrary_AIScriptedWait final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_AIScriptedWait;
-
-// Function GbxAI.GbxBrainFunctionLibrary.LockThinking
-// 0x0018 (0x0018 - 0x0000)
-struct GbxBrainFunctionLibrary_LockThinking final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   reason;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          Block;                                             // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bAbort;                                            // 0x0011(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_12[0x6];                                       // 0x0012(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_LockThinking;
-
-// Function GbxAI.GbxBrainFunctionLibrary.UnlockThinking
-// 0x0010 (0x0010 - 0x0000)
-struct GbxBrainFunctionLibrary_UnlockThinking final
-{
-public:
-	class AActor*                                 AIActor;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   reason;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxBrainFunctionLibrary_UnlockThinking;
 
 // Function GbxAI.GbxTargetingFunctionLibrary.AIClearScriptedTarget
 // 0x0008 (0x0008 - 0x0000)
@@ -743,161 +743,161 @@ public:
 DUMPER7_ASSERTS_GbxTerritory_GetTerritory;
 
 // Function GbxAI.GpsBlueprintLibrary.MakeGpsQueryRunData
-// 0x01E8 (0x01E8 - 0x0000)
+// 0x0280 (0x0280 - 0x0000)
 struct GpsBlueprintLibrary_MakeGpsQueryRunData final
 {
 public:
 	class UGpsQueryAsset*                         Query;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       ReturnValue;                                       // 0x0008(0x01E0)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       ReturnValue;                                       // 0x0008(0x0278)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_MakeGpsQueryRunData;
 
 // Function GbxAI.GpsBlueprintLibrary.RunGpsQueryActor
-// 0x0218 (0x0218 - 0x0000)
+// 0x02B0 (0x02B0 - 0x0000)
 struct GpsBlueprintLibrary_RunGpsQueryActor final
 {
 public:
 	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	class AActor*                                 owner;                                             // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       QueryData;                                         // 0x0010(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class AActor*                                 Result;                                            // 0x01F0(0x0008)(Parm, OutParm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGpsExec                                      Exec;                                              // 0x01F8(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1F9[0x7];                                      // 0x01F9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLatentActionInfo                      LatentInfo;                                        // 0x0200(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       QueryData;                                         // 0x0010(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class AActor*                                 Result;                                            // 0x0288(0x0008)(Parm, OutParm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGpsExec                                      Exec;                                              // 0x0290(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_291[0x7];                                      // 0x0291(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLatentActionInfo                      LatentInfo;                                        // 0x0298(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_RunGpsQueryActor;
 
 // Function GbxAI.GpsBlueprintLibrary.RunGpsQueryActorList
-// 0x0228 (0x0228 - 0x0000)
+// 0x02C0 (0x02C0 - 0x0000)
 struct GpsBlueprintLibrary_RunGpsQueryActorList final
 {
 public:
 	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	class AActor*                                 owner;                                             // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       QueryData;                                         // 0x0010(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	TArray<class AActor*>                         Result;                                            // 0x01F0(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
-	EGpsExec                                      Exec;                                              // 0x0200(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_201[0x7];                                      // 0x0201(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLatentActionInfo                      LatentInfo;                                        // 0x0208(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
-	int32                                         NumResults;                                        // 0x0220(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_224[0x4];                                      // 0x0224(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGpsQueryRunData                       QueryData;                                         // 0x0010(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	TArray<class AActor*>                         Result;                                            // 0x0288(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+	EGpsExec                                      Exec;                                              // 0x0298(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_299[0x7];                                      // 0x0299(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLatentActionInfo                      LatentInfo;                                        // 0x02A0(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
+	int32                                         NumResults;                                        // 0x02B8(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2BC[0x4];                                      // 0x02BC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_RunGpsQueryActorList;
 
 // Function GbxAI.GpsBlueprintLibrary.RunGpsQueryVector
-// 0x0228 (0x0228 - 0x0000)
+// 0x02C0 (0x02C0 - 0x0000)
 struct GpsBlueprintLibrary_RunGpsQueryVector final
 {
 public:
 	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	class AActor*                                 owner;                                             // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       QueryData;                                         // 0x0010(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FVector                                Result;                                            // 0x01F0(0x0018)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EGpsExec                                      Exec;                                              // 0x0208(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_209[0x7];                                      // 0x0209(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLatentActionInfo                      LatentInfo;                                        // 0x0210(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       QueryData;                                         // 0x0010(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FVector                                Result;                                            // 0x0288(0x0018)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EGpsExec                                      Exec;                                              // 0x02A0(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2A1[0x7];                                      // 0x02A1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLatentActionInfo                      LatentInfo;                                        // 0x02A8(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_RunGpsQueryVector;
 
 // Function GbxAI.GpsBlueprintLibrary.RunGpsQueryVectorList
-// 0x0228 (0x0228 - 0x0000)
+// 0x02C0 (0x02C0 - 0x0000)
 struct GpsBlueprintLibrary_RunGpsQueryVectorList final
 {
 public:
 	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	class AActor*                                 owner;                                             // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       QueryData;                                         // 0x0010(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	TArray<struct FVector>                        Result;                                            // 0x01F0(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
-	EGpsExec                                      Exec;                                              // 0x0200(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_201[0x7];                                      // 0x0201(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLatentActionInfo                      LatentInfo;                                        // 0x0208(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
-	int32                                         NumResults;                                        // 0x0220(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_224[0x4];                                      // 0x0224(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGpsQueryRunData                       QueryData;                                         // 0x0010(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	TArray<struct FVector>                        Result;                                            // 0x0288(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+	EGpsExec                                      Exec;                                              // 0x0298(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_299[0x7];                                      // 0x0299(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLatentActionInfo                      LatentInfo;                                        // 0x02A0(0x0018)(Parm, NoDestructor, NativeAccessSpecifierPublic)
+	int32                                         NumResults;                                        // 0x02B8(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2BC[0x4];                                      // 0x02BC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_RunGpsQueryVectorList;
 
 // Function GbxAI.GpsBlueprintLibrary.SetGpsName
-// 0x03C8 (0x03C8 - 0x0000)
+// 0x04F8 (0x04F8 - 0x0000)
 struct GpsBlueprintLibrary_SetGpsName final
 {
 public:
-	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       OutData;                                           // 0x01E0(0x01E0)(Parm, OutParm, NativeAccessSpecifierPublic)
-	class FName                                   QueryName;                                         // 0x03C0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       OutData;                                           // 0x0278(0x0278)(Parm, OutParm, NativeAccessSpecifierPublic)
+	class FName                                   QueryName;                                         // 0x04F0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_SetGpsName;
 
 // Function GbxAI.GpsBlueprintLibrary.SetGpsParam_Actor
-// 0x03D0 (0x03D0 - 0x0000)
+// 0x0500 (0x0500 - 0x0000)
 struct GpsBlueprintLibrary_SetGpsParam_Actor final
 {
 public:
-	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       OutData;                                           // 0x01E0(0x01E0)(Parm, OutParm, NativeAccessSpecifierPublic)
-	class FName                                   ParamName;                                         // 0x03C0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class AActor*                                 Value;                                             // 0x03C8(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       OutData;                                           // 0x0278(0x0278)(Parm, OutParm, NativeAccessSpecifierPublic)
+	class FName                                   ParamName;                                         // 0x04F0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AActor*                                 Value;                                             // 0x04F8(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_SetGpsParam_Actor;
 
 // Function GbxAI.GpsBlueprintLibrary.SetGpsParam_Float
-// 0x03D0 (0x03D0 - 0x0000)
+// 0x0500 (0x0500 - 0x0000)
 struct GpsBlueprintLibrary_SetGpsParam_Float final
 {
 public:
-	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       OutData;                                           // 0x01E0(0x01E0)(Parm, OutParm, NativeAccessSpecifierPublic)
-	class FName                                   ParamName;                                         // 0x03C0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Value;                                             // 0x03C8(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3CC[0x4];                                      // 0x03CC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       OutData;                                           // 0x0278(0x0278)(Parm, OutParm, NativeAccessSpecifierPublic)
+	class FName                                   ParamName;                                         // 0x04F0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Value;                                             // 0x04F8(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4FC[0x4];                                      // 0x04FC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_SetGpsParam_Float;
 
 // Function GbxAI.GpsBlueprintLibrary.SetGpsParam_Int
-// 0x03D0 (0x03D0 - 0x0000)
+// 0x0500 (0x0500 - 0x0000)
 struct GpsBlueprintLibrary_SetGpsParam_Int final
 {
 public:
-	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       OutData;                                           // 0x01E0(0x01E0)(Parm, OutParm, NativeAccessSpecifierPublic)
-	class FName                                   ParamName;                                         // 0x03C0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Value;                                             // 0x03C8(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3CC[0x4];                                      // 0x03CC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       OutData;                                           // 0x0278(0x0278)(Parm, OutParm, NativeAccessSpecifierPublic)
+	class FName                                   ParamName;                                         // 0x04F0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Value;                                             // 0x04F8(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4FC[0x4];                                      // 0x04FC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_SetGpsParam_Int;
 
 // Function GbxAI.GpsBlueprintLibrary.SetGpsParam_NumericRange
-// 0x03D0 (0x03D0 - 0x0000)
+// 0x0500 (0x0500 - 0x0000)
 struct GpsBlueprintLibrary_SetGpsParam_NumericRange final
 {
 public:
-	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       OutData;                                           // 0x01E0(0x01E0)(Parm, OutParm, NativeAccessSpecifierPublic)
-	class FName                                   ParamName;                                         // 0x03C0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FNumericRange                          Value;                                             // 0x03C8(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       OutData;                                           // 0x0278(0x0278)(Parm, OutParm, NativeAccessSpecifierPublic)
+	class FName                                   ParamName;                                         // 0x04F0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FNumericRange                          Value;                                             // 0x04F8(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_SetGpsParam_NumericRange;
 
 // Function GbxAI.GpsBlueprintLibrary.SetGpsParam_Rotator
-// 0x03E0 (0x03E0 - 0x0000)
+// 0x0510 (0x0510 - 0x0000)
 struct GpsBlueprintLibrary_SetGpsParam_Rotator final
 {
 public:
-	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       OutData;                                           // 0x01E0(0x01E0)(Parm, OutParm, NativeAccessSpecifierPublic)
-	class FName                                   ParamName;                                         // 0x03C0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FRotator                               Value;                                             // 0x03C8(0x0018)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       OutData;                                           // 0x0278(0x0278)(Parm, OutParm, NativeAccessSpecifierPublic)
+	class FName                                   ParamName;                                         // 0x04F0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FRotator                               Value;                                             // 0x04F8(0x0018)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_SetGpsParam_Rotator;
 
 // Function GbxAI.GpsBlueprintLibrary.SetGpsParam_Vector
-// 0x03E0 (0x03E0 - 0x0000)
+// 0x0510 (0x0510 - 0x0000)
 struct GpsBlueprintLibrary_SetGpsParam_Vector final
 {
 public:
-	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x01E0)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       OutData;                                           // 0x01E0(0x01E0)(Parm, OutParm, NativeAccessSpecifierPublic)
-	class FName                                   ParamName;                                         // 0x03C0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                Value;                                             // 0x03C8(0x0018)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       InData;                                            // 0x0000(0x0278)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       OutData;                                           // 0x0278(0x0278)(Parm, OutParm, NativeAccessSpecifierPublic)
+	class FName                                   ParamName;                                         // 0x04F0(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                Value;                                             // 0x04F8(0x0018)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GpsBlueprintLibrary_SetGpsParam_Vector;
 

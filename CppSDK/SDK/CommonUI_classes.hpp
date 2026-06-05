@@ -10,20 +10,53 @@
 
 #include "Basic.hpp"
 
-#include "CommonInput_structs.hpp"
 #include "SlateCore_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
 #include "UMG_structs.hpp"
 #include "UMG_classes.hpp"
+#include "CommonUI_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
 #include "GameplayTags_structs.hpp"
-#include "CommonUI_structs.hpp"
+#include "CommonInput_structs.hpp"
 
 
 namespace SDK
 {
+
+// Class CommonUI.CommonWidgetCarouselNavBar
+// 0x0048 (0x01B0 - 0x0168)
+class UCommonWidgetCarouselNavBar : public UWidget
+{
+public:
+	TSubclassOf<class UCommonButtonBase>          ButtonWidgetType;                                  // 0x0168(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FMargin                                ButtonPadding;                                     // 0x0170(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_180[0x10];                                     // 0x0180(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCommonWidgetCarousel*                  LinkedCarousel;                                    // 0x0190(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCommonButtonGroupBase*                 ButtonGroup;                                       // 0x0198(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<class UCommonButtonBase*>              Buttons;                                           // 0x01A0(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
+
+public:
+	void HandleButtonClicked(class UCommonButtonBase* AssociatedButton, int32 ButtonIndex);
+	void HandlePageChanged(class UCommonWidgetCarousel* CommonCarousel, int32 PageIndex);
+	void SetLinkedCarousel(class UCommonWidgetCarousel* CommonCarousel);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CommonWidgetCarouselNavBar")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CommonWidgetCarouselNavBar")
+	}
+	static class UCommonWidgetCarouselNavBar* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCommonWidgetCarouselNavBar>();
+	}
+};
+DUMPER7_ASSERTS_UCommonWidgetCarouselNavBar;
 
 // Class CommonUI.CommonBoundActionButtonInterface
 // 0x0000 (0x0000 - 0x0000)
@@ -54,32 +87,6 @@ public:
 };
 DUMPER7_ASSERTS_ICommonBoundActionButtonInterface;
 
-// Class CommonUI.CommonWidgetGroupBase
-// 0x0000 (0x0028 - 0x0028)
-class UCommonWidgetGroupBase : public UObject
-{
-public:
-	void AddWidget(class UWidget* InWidget);
-	void AddWidgets(const TArray<class UWidget*>& Widgets);
-	void RemoveAll();
-	void RemoveWidget(class UWidget* InWidget);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CommonWidgetGroupBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CommonWidgetGroupBase")
-	}
-	static class UCommonWidgetGroupBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCommonWidgetGroupBase>();
-	}
-};
-DUMPER7_ASSERTS_UCommonWidgetGroupBase;
-
 // Class CommonUI.AnalogSlider
 // 0x0020 (0x0680 - 0x0660)
 class UAnalogSlider : public USlider
@@ -103,35 +110,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UAnalogSlider;
-
-// Class CommonUI.CommonActionHandlerInterface
-// 0x0000 (0x0000 - 0x0000)
-class ICommonActionHandlerInterface final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CommonActionHandlerInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CommonActionHandlerInterface")
-	}
-	static class ICommonActionHandlerInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ICommonActionHandlerInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ICommonActionHandlerInterface;
 
 // Class CommonUI.CommonActivatableWidgetContainerBase
 // 0x0128 (0x0290 - 0x0168)
@@ -176,25 +154,58 @@ public:
 };
 DUMPER7_ASSERTS_UCommonActivatableWidgetContainerBase;
 
-// Class CommonUI.CommonActivatableWidgetQueue
-// 0x0000 (0x0290 - 0x0290)
-class UCommonActivatableWidgetQueue : public UCommonActivatableWidgetContainerBase
+// Class CommonUI.CommonActivatableWidgetStack
+// 0x0010 (0x02A0 - 0x0290)
+class UCommonActivatableWidgetStack : public UCommonActivatableWidgetContainerBase
+{
+public:
+	TSubclassOf<class UCommonActivatableWidget>   RootContentWidgetClass;                            // 0x0290(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UCommonActivatableWidget*               RootContentWidget;                                 // 0x0298(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CommonActivatableWidgetStack")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CommonActivatableWidgetStack")
+	}
+	static class UCommonActivatableWidgetStack* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCommonActivatableWidgetStack>();
+	}
+};
+DUMPER7_ASSERTS_UCommonActivatableWidgetStack;
+
+// Class CommonUI.CommonActionHandlerInterface
+// 0x0000 (0x0000 - 0x0000)
+class ICommonActionHandlerInterface final
 {
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CommonActivatableWidgetQueue")
+		STATIC_CLASS_IMPL("CommonActionHandlerInterface")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CommonActivatableWidgetQueue")
+		STATIC_NAME_IMPL(L"CommonActionHandlerInterface")
 	}
-	static class UCommonActivatableWidgetQueue* GetDefaultObj()
+	static class ICommonActionHandlerInterface* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCommonActivatableWidgetQueue>();
+		return GetDefaultObjImpl<ICommonActionHandlerInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
 	}
 };
-DUMPER7_ASSERTS_UCommonActivatableWidgetQueue;
+DUMPER7_ASSERTS_ICommonActionHandlerInterface;
 
 // Class CommonUI.CommonActionWidget
 // 0x02C8 (0x0430 - 0x0168)
@@ -404,6 +415,35 @@ public:
 };
 DUMPER7_ASSERTS_UCommonActivatableWidgetSwitcher;
 
+// Class CommonUI.CommonUIInputSettings
+// 0x0058 (0x0080 - 0x0028)
+class UCommonUIInputSettings final : public UObject
+{
+public:
+	bool                                          bLinkCursorToGamepadFocus;                         // 0x0028(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_29[0x3];                                       // 0x0029(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         UIActionProcessingPriority;                        // 0x002C(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TArray<struct FUIInputAction>                 InputActions;                                      // 0x0030(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPrivate)
+	TArray<struct FUIInputAction>                 ActionOverrides;                                   // 0x0040(0x0010)(ZeroConstructor, Config, NativeAccessSpecifierPrivate)
+	struct FCommonAnalogCursorSettings            AnalogCursorSettings;                              // 0x0050(0x002C)(Edit, Config, NoDestructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_7C[0x4];                                       // 0x007C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CommonUIInputSettings")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CommonUIInputSettings")
+	}
+	static class UCommonUIInputSettings* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCommonUIInputSettings>();
+	}
+};
+DUMPER7_ASSERTS_UCommonUIInputSettings;
+
 // Class CommonUI.CommonBorderStyle
 // 0x00B8 (0x00E0 - 0x0028)
 class UCommonBorderStyle final : public UObject
@@ -430,6 +470,45 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCommonBorderStyle;
+
+// Class CommonUI.CommonLoadGuard
+// 0x0140 (0x02C0 - 0x0180)
+class UCommonLoadGuard : public UContentWidget
+{
+public:
+	struct FSlateBrush                            LoadingBackgroundBrush;                            // 0x0180(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	EHorizontalAlignment                          ThrobberAlignment;                                 // 0x0230(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_231[0x3];                                      // 0x0231(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMargin                                ThrobberPadding;                                   // 0x0234(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_244[0x4];                                      // 0x0244(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   LoadingText;                                       // 0x0248(0x0010)(Edit, NativeAccessSpecifierPrivate)
+	TSubclassOf<class UCommonTextStyle>           TextStyle;                                         // 0x0258(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TMulticastInlineDelegate<void(bool bIsLoading)> BP_OnLoadingStateChanged;                        // 0x0260(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPrivate)
+	struct FSoftObjectPath                        SpinnerMaterialPath;                               // 0x0270(0x0020)(ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_290[0x30];                                     // 0x0290(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void BP_GuardAndLoadAsset(const TSoftObjectPtr<class UObject>& InLazyAsset, const TDelegate<void(class UObject* Object)>& OnAssetLoaded);
+	void SetIsLoading(bool bInIsLoading);
+	void SetLoadingText(const class FText& InLoadingText);
+
+	bool IsLoading() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CommonLoadGuard")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CommonLoadGuard")
+	}
+	static class UCommonLoadGuard* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCommonLoadGuard>();
+	}
+};
+DUMPER7_ASSERTS_UCommonLoadGuard;
 
 // Class CommonUI.CommonBorder
 // 0x0020 (0x0330 - 0x0310)
@@ -462,94 +541,6 @@ public:
 };
 #pragma pack(pop)
 DUMPER7_ASSERTS_UCommonBorder;
-
-// Class CommonUI.CommonTextBlock
-// 0x0020 (0x0350 - 0x0330)
-class UCommonTextBlock : public UTextBlock
-{
-public:
-	float                                         MobileFontSizeMultiplier;                          // 0x0328(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bIsScrollingEnabled;                               // 0x032C(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bDisplayAllCaps;                                   // 0x032D(0x0001)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	bool                                          bAutoCollapseWithEmptyText;                        // 0x032E(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_32F[0x1];                                      // 0x032F(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
-	TSubclassOf<class UCommonTextStyle>           Style;                                             // 0x0330(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, ExposeOnSpawn, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSubclassOf<class UCommonTextScrollStyle>     ScrollStyle;                                       // 0x0338(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, ExposeOnSpawn, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_340[0x10];                                     // 0x0340(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	const struct FMargin GetMargin();
-	void ResetScrollState();
-	void SetApplyLineHeightToBottomLine(bool InApplyLineHeightToBottomLine);
-	void SetLineHeightPercentage(float InLineHeightPercentage);
-	void SetMargin(const struct FMargin& InMargin);
-	void SetMobileFontSizeMultiplier(float InMobileFontSizeMultiplier);
-	void SetScrollingEnabled(bool bInIsScrollingEnabled);
-	void SetStyle(TSubclassOf<class UCommonTextStyle> InStyle);
-	void SetTextCase(bool bUseAllCaps);
-	void SetWrapTextWidth(int32 InWrapTextAt);
-
-	float GetMobileFontSizeMultiplier() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CommonTextBlock")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CommonTextBlock")
-	}
-	static class UCommonTextBlock* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCommonTextBlock>();
-	}
-};
-DUMPER7_ASSERTS_UCommonTextBlock;
-
-// Class CommonUI.CommonNumericTextBlock
-// 0x00A0 (0x03F0 - 0x0350)
-class UCommonNumericTextBlock : public UCommonTextBlock
-{
-public:
-	TMulticastInlineDelegate<void(class UCommonNumericTextBlock* NumericTextBlock)> OnInterpolationStartedEvent; // 0x0350(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(class UCommonNumericTextBlock* NumericTextBlock, float LastValue, float NewValue)> OnInterpolationUpdatedEvent; // 0x0360(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(class UCommonNumericTextBlock* NumericTextBlock)> OnOutroEvent;    // 0x0370(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(class UCommonNumericTextBlock* NumericTextBlock, const bool HadCompleted)> OnInterpolationEndedEvent; // 0x0380(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	float                                         CurrentNumericValue;                               // 0x0390(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ECommonNumericType                            NumericType;                                       // 0x0394(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_395[0x3];                                      // 0x0395(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FCommonNumberFormattingOptions         FormattingSpecification;                           // 0x0398(0x0014)(Edit, BlueprintVisible, BlueprintReadOnly, NoDestructor, NativeAccessSpecifierPublic)
-	float                                         EaseOutInterpolationExponent;                      // 0x03AC(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         InterpolationUpdateInterval;                       // 0x03B0(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         PostInterpolationShrinkDuration;                   // 0x03B4(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          PerformSizeInterpolation;                          // 0x03B8(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          IsPercentage;                                      // 0x03B9(0x0001)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_3BA[0x36];                                     // 0x03BA(0x0036)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void InterpolateToValue(const float TargetValue, float MaximumInterpolationDuration, float MinimumChangeRate, float OutroOffset);
-	void SetCurrentValue(const float NewValue);
-	void SetNumericType(ECommonNumericType InNumericType);
-
-	float GetTargetValue() const;
-	bool IsInterpolatingNumericValue() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CommonNumericTextBlock")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CommonNumericTextBlock")
-	}
-	static class UCommonNumericTextBlock* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCommonNumericTextBlock>();
-	}
-};
-DUMPER7_ASSERTS_UCommonNumericTextBlock;
 
 // Class CommonUI.CommonButtonStyle
 // 0x0688 (0x06B0 - 0x0028)
@@ -615,6 +606,32 @@ public:
 };
 DUMPER7_ASSERTS_UCommonButtonStyle;
 
+// Class CommonUI.CommonHardwareVisibilityBorder
+// 0x0050 (0x0380 - 0x0330)
+class UCommonHardwareVisibilityBorder : public UCommonBorder
+{
+public:
+	struct FGameplayTagQuery                      VisibilityQuery;                                   // 0x0328(0x0048)(Edit, Protected, NativeAccessSpecifierProtected)
+	ESlateVisibility                              VisibleType;                                       // 0x0370(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	ESlateVisibility                              HiddenType;                                        // 0x0371(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_372[0xE];                                      // 0x0372(0x000E)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CommonHardwareVisibilityBorder")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CommonHardwareVisibilityBorder")
+	}
+	static class UCommonHardwareVisibilityBorder* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCommonHardwareVisibilityBorder>();
+	}
+};
+DUMPER7_ASSERTS_UCommonHardwareVisibilityBorder;
+
 // Class CommonUI.CommonButtonInternalBase
 // 0x0070 (0x05F0 - 0x0580)
 class UCommonButtonInternalBase final : public UButton
@@ -644,26 +661,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCommonButtonInternalBase;
-
-// Class CommonUI.CommonHierarchicalScrollBox
-// 0x0000 (0x0B50 - 0x0B50)
-class UCommonHierarchicalScrollBox final : public UScrollBox
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CommonHierarchicalScrollBox")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CommonHierarchicalScrollBox")
-	}
-	static class UCommonHierarchicalScrollBox* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCommonHierarchicalScrollBox>();
-	}
-};
-DUMPER7_ASSERTS_UCommonHierarchicalScrollBox;
 
 // Class CommonUI.CommonButtonBase
 // 0x10B8 (0x13B0 - 0x02F8)
@@ -875,36 +872,72 @@ public:
 };
 DUMPER7_ASSERTS_UCommonCustomNavigation;
 
-// Class CommonUI.LoadGuardSlot
-// 0x0028 (0x0060 - 0x0038)
-class ULoadGuardSlot final : public UPanelSlot
+// Class CommonUI.CommonListView
+// 0x0000 (0x0B40 - 0x0B40)
+class UCommonListView : public UListView
 {
 public:
-	struct FMargin                                Padding;                                           // 0x0038(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
-	EHorizontalAlignment                          HorizontalAlignment;                               // 0x0048(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	EVerticalAlignment                            VerticalAlignment;                                 // 0x0049(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_4A[0x16];                                      // 0x004A(0x0016)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetHorizontalAlignment(EHorizontalAlignment InHorizontalAlignment);
-	void SetPadding(const struct FMargin& InPadding);
-	void SetVerticalAlignment(EVerticalAlignment InVerticalAlignment);
+	void SetEntrySpacing(float InEntrySpacing);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("LoadGuardSlot")
+		STATIC_CLASS_IMPL("CommonListView")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"LoadGuardSlot")
+		STATIC_NAME_IMPL(L"CommonListView")
 	}
-	static class ULoadGuardSlot* GetDefaultObj()
+	static class UCommonListView* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<ULoadGuardSlot>();
+		return GetDefaultObjImpl<UCommonListView>();
 	}
 };
-DUMPER7_ASSERTS_ULoadGuardSlot;
+DUMPER7_ASSERTS_UCommonListView;
+
+// Class CommonUI.CommonTextBlock
+// 0x0020 (0x0350 - 0x0330)
+class UCommonTextBlock : public UTextBlock
+{
+public:
+	float                                         MobileFontSizeMultiplier;                          // 0x0328(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIsScrollingEnabled;                               // 0x032C(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bDisplayAllCaps;                                   // 0x032D(0x0001)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	bool                                          bAutoCollapseWithEmptyText;                        // 0x032E(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_32F[0x1];                                      // 0x032F(0x0001)(Fixing Size After Last Property [ Dumper-7 ])
+	TSubclassOf<class UCommonTextStyle>           Style;                                             // 0x0330(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, ExposeOnSpawn, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSubclassOf<class UCommonTextScrollStyle>     ScrollStyle;                                       // 0x0338(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, ExposeOnSpawn, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_340[0x10];                                     // 0x0340(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	const struct FMargin GetMargin();
+	void ResetScrollState();
+	void SetApplyLineHeightToBottomLine(bool InApplyLineHeightToBottomLine);
+	void SetLineHeightPercentage(float InLineHeightPercentage);
+	void SetMargin(const struct FMargin& InMargin);
+	void SetMobileFontSizeMultiplier(float InMobileFontSizeMultiplier);
+	void SetScrollingEnabled(bool bInIsScrollingEnabled);
+	void SetStyle(TSubclassOf<class UCommonTextStyle> InStyle);
+	void SetTextCase(bool bUseAllCaps);
+	void SetWrapTextWidth(int32 InWrapTextAt);
+
+	float GetMobileFontSizeMultiplier() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CommonTextBlock")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CommonTextBlock")
+	}
+	static class UCommonTextBlock* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCommonTextBlock>();
+	}
+};
+DUMPER7_ASSERTS_UCommonTextBlock;
 
 // Class CommonUI.CommonDateTimeTextBlock
 // 0x0070 (0x03C0 - 0x0350)
@@ -961,31 +994,25 @@ public:
 };
 DUMPER7_ASSERTS_UCommonGameViewportClient;
 
-// Class CommonUI.CommonHardwareVisibilityBorder
-// 0x0050 (0x0380 - 0x0330)
-class UCommonHardwareVisibilityBorder : public UCommonBorder
+// Class CommonUI.CommonHierarchicalScrollBox
+// 0x0000 (0x0B50 - 0x0B50)
+class UCommonHierarchicalScrollBox final : public UScrollBox
 {
-public:
-	struct FGameplayTagQuery                      VisibilityQuery;                                   // 0x0328(0x0048)(Edit, Protected, NativeAccessSpecifierProtected)
-	ESlateVisibility                              VisibleType;                                       // 0x0370(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	ESlateVisibility                              HiddenType;                                        // 0x0371(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_372[0xE];                                      // 0x0372(0x000E)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CommonHardwareVisibilityBorder")
+		STATIC_CLASS_IMPL("CommonHierarchicalScrollBox")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CommonHardwareVisibilityBorder")
+		STATIC_NAME_IMPL(L"CommonHierarchicalScrollBox")
 	}
-	static class UCommonHardwareVisibilityBorder* GetDefaultObj()
+	static class UCommonHierarchicalScrollBox* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCommonHardwareVisibilityBorder>();
+		return GetDefaultObjImpl<UCommonHierarchicalScrollBox>();
 	}
 };
-DUMPER7_ASSERTS_UCommonHardwareVisibilityBorder;
+DUMPER7_ASSERTS_UCommonHierarchicalScrollBox;
 
 // Class CommonUI.CommonLazyImage
 // 0x00F0 (0x03A0 - 0x02B0)
@@ -1055,67 +1082,80 @@ public:
 };
 DUMPER7_ASSERTS_UCommonLazyWidget;
 
-// Class CommonUI.CommonListView
-// 0x0000 (0x0B40 - 0x0B40)
-class UCommonListView : public UListView
+// Class CommonUI.LoadGuardSlot
+// 0x0028 (0x0060 - 0x0038)
+class ULoadGuardSlot final : public UPanelSlot
 {
 public:
-	void SetEntrySpacing(float InEntrySpacing);
+	struct FMargin                                Padding;                                           // 0x0038(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
+	EHorizontalAlignment                          HorizontalAlignment;                               // 0x0048(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	EVerticalAlignment                            VerticalAlignment;                                 // 0x0049(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_4A[0x16];                                      // 0x004A(0x0016)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetHorizontalAlignment(EHorizontalAlignment InHorizontalAlignment);
+	void SetPadding(const struct FMargin& InPadding);
+	void SetVerticalAlignment(EVerticalAlignment InVerticalAlignment);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CommonListView")
+		STATIC_CLASS_IMPL("LoadGuardSlot")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CommonListView")
+		STATIC_NAME_IMPL(L"LoadGuardSlot")
 	}
-	static class UCommonListView* GetDefaultObj()
+	static class ULoadGuardSlot* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCommonListView>();
+		return GetDefaultObjImpl<ULoadGuardSlot>();
 	}
 };
-DUMPER7_ASSERTS_UCommonListView;
+DUMPER7_ASSERTS_ULoadGuardSlot;
 
-// Class CommonUI.CommonLoadGuard
-// 0x0140 (0x02C0 - 0x0180)
-class UCommonLoadGuard : public UContentWidget
+// Class CommonUI.CommonNumericTextBlock
+// 0x00A0 (0x03F0 - 0x0350)
+class UCommonNumericTextBlock : public UCommonTextBlock
 {
 public:
-	struct FSlateBrush                            LoadingBackgroundBrush;                            // 0x0180(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	EHorizontalAlignment                          ThrobberAlignment;                                 // 0x0230(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_231[0x3];                                      // 0x0231(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMargin                                ThrobberPadding;                                   // 0x0234(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_244[0x4];                                      // 0x0244(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class FText                                   LoadingText;                                       // 0x0248(0x0010)(Edit, NativeAccessSpecifierPrivate)
-	TSubclassOf<class UCommonTextStyle>           TextStyle;                                         // 0x0258(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TMulticastInlineDelegate<void(bool bIsLoading)> BP_OnLoadingStateChanged;                        // 0x0260(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPrivate)
-	struct FSoftObjectPath                        SpinnerMaterialPath;                               // 0x0270(0x0020)(ZeroConstructor, Config, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_290[0x30];                                     // 0x0290(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void(class UCommonNumericTextBlock* NumericTextBlock)> OnInterpolationStartedEvent; // 0x0350(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(class UCommonNumericTextBlock* NumericTextBlock, float LastValue, float NewValue)> OnInterpolationUpdatedEvent; // 0x0360(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(class UCommonNumericTextBlock* NumericTextBlock)> OnOutroEvent;    // 0x0370(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(class UCommonNumericTextBlock* NumericTextBlock, const bool HadCompleted)> OnInterpolationEndedEvent; // 0x0380(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	float                                         CurrentNumericValue;                               // 0x0390(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ECommonNumericType                            NumericType;                                       // 0x0394(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_395[0x3];                                      // 0x0395(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FCommonNumberFormattingOptions         FormattingSpecification;                           // 0x0398(0x0014)(Edit, BlueprintVisible, BlueprintReadOnly, NoDestructor, NativeAccessSpecifierPublic)
+	float                                         EaseOutInterpolationExponent;                      // 0x03AC(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         InterpolationUpdateInterval;                       // 0x03B0(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         PostInterpolationShrinkDuration;                   // 0x03B4(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          PerformSizeInterpolation;                          // 0x03B8(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          IsPercentage;                                      // 0x03B9(0x0001)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_3BA[0x36];                                     // 0x03BA(0x0036)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void BP_GuardAndLoadAsset(const TSoftObjectPtr<class UObject>& InLazyAsset, const TDelegate<void(class UObject* Object)>& OnAssetLoaded);
-	void SetIsLoading(bool bInIsLoading);
-	void SetLoadingText(const class FText& InLoadingText);
+	void InterpolateToValue(const float TargetValue, float MaximumInterpolationDuration, float MinimumChangeRate, float OutroOffset);
+	void SetCurrentValue(const float NewValue);
+	void SetNumericType(ECommonNumericType InNumericType);
 
-	bool IsLoading() const;
+	float GetTargetValue() const;
+	bool IsInterpolatingNumericValue() const;
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CommonLoadGuard")
+		STATIC_CLASS_IMPL("CommonNumericTextBlock")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CommonLoadGuard")
+		STATIC_NAME_IMPL(L"CommonNumericTextBlock")
 	}
-	static class UCommonLoadGuard* GetDefaultObj()
+	static class UCommonNumericTextBlock* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCommonLoadGuard>();
+		return GetDefaultObjImpl<UCommonNumericTextBlock>();
 	}
 };
-DUMPER7_ASSERTS_UCommonLoadGuard;
+DUMPER7_ASSERTS_UCommonNumericTextBlock;
 
 // Class CommonUI.CommonPoolableWidgetInterface
 // 0x0000 (0x0000 - 0x0000)
@@ -1854,38 +1894,31 @@ public:
 };
 DUMPER7_ASSERTS_UCommonWidgetCarousel;
 
-// Class CommonUI.CommonWidgetCarouselNavBar
-// 0x0048 (0x01B0 - 0x0168)
-class UCommonWidgetCarouselNavBar : public UWidget
+// Class CommonUI.CommonWidgetGroupBase
+// 0x0000 (0x0028 - 0x0028)
+class UCommonWidgetGroupBase : public UObject
 {
 public:
-	TSubclassOf<class UCommonButtonBase>          ButtonWidgetType;                                  // 0x0168(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FMargin                                ButtonPadding;                                     // 0x0170(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_180[0x10];                                     // 0x0180(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCommonWidgetCarousel*                  LinkedCarousel;                                    // 0x0190(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCommonButtonGroupBase*                 ButtonGroup;                                       // 0x0198(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<class UCommonButtonBase*>              Buttons;                                           // 0x01A0(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-
-public:
-	void HandleButtonClicked(class UCommonButtonBase* AssociatedButton, int32 ButtonIndex);
-	void HandlePageChanged(class UCommonWidgetCarousel* CommonCarousel, int32 PageIndex);
-	void SetLinkedCarousel(class UCommonWidgetCarousel* CommonCarousel);
+	void AddWidget(class UWidget* InWidget);
+	void AddWidgets(const TArray<class UWidget*>& Widgets);
+	void RemoveAll();
+	void RemoveWidget(class UWidget* InWidget);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CommonWidgetCarouselNavBar")
+		STATIC_CLASS_IMPL("CommonWidgetGroupBase")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CommonWidgetCarouselNavBar")
+		STATIC_NAME_IMPL(L"CommonWidgetGroupBase")
 	}
-	static class UCommonWidgetCarouselNavBar* GetDefaultObj()
+	static class UCommonWidgetGroupBase* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCommonWidgetCarouselNavBar>();
+		return GetDefaultObjImpl<UCommonWidgetGroupBase>();
 	}
 };
-DUMPER7_ASSERTS_UCommonWidgetCarouselNavBar;
+DUMPER7_ASSERTS_UCommonWidgetGroupBase;
 
 // Class CommonUI.CommonButtonGroupBase
 // 0x0138 (0x0160 - 0x0028)
@@ -2070,58 +2103,25 @@ public:
 };
 DUMPER7_ASSERTS_UCommonUIActionRouterBase;
 
-// Class CommonUI.CommonUIInputSettings
-// 0x0058 (0x0080 - 0x0028)
-class UCommonUIInputSettings final : public UObject
+// Class CommonUI.CommonActivatableWidgetQueue
+// 0x0000 (0x0290 - 0x0290)
+class UCommonActivatableWidgetQueue : public UCommonActivatableWidgetContainerBase
 {
-public:
-	bool                                          bLinkCursorToGamepadFocus;                         // 0x0028(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_29[0x3];                                       // 0x0029(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         UIActionProcessingPriority;                        // 0x002C(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TArray<struct FUIInputAction>                 InputActions;                                      // 0x0030(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPrivate)
-	TArray<struct FUIInputAction>                 ActionOverrides;                                   // 0x0040(0x0010)(ZeroConstructor, Config, NativeAccessSpecifierPrivate)
-	struct FCommonAnalogCursorSettings            AnalogCursorSettings;                              // 0x0050(0x002C)(Edit, Config, NoDestructor, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_7C[0x4];                                       // 0x007C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CommonUIInputSettings")
+		STATIC_CLASS_IMPL("CommonActivatableWidgetQueue")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CommonUIInputSettings")
+		STATIC_NAME_IMPL(L"CommonActivatableWidgetQueue")
 	}
-	static class UCommonUIInputSettings* GetDefaultObj()
+	static class UCommonActivatableWidgetQueue* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCommonUIInputSettings>();
+		return GetDefaultObjImpl<UCommonActivatableWidgetQueue>();
 	}
 };
-DUMPER7_ASSERTS_UCommonUIInputSettings;
-
-// Class CommonUI.CommonActivatableWidgetStack
-// 0x0010 (0x02A0 - 0x0290)
-class UCommonActivatableWidgetStack : public UCommonActivatableWidgetContainerBase
-{
-public:
-	TSubclassOf<class UCommonActivatableWidget>   RootContentWidgetClass;                            // 0x0290(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UCommonActivatableWidget*               RootContentWidget;                                 // 0x0298(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CommonActivatableWidgetStack")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CommonActivatableWidgetStack")
-	}
-	static class UCommonActivatableWidgetStack* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCommonActivatableWidgetStack>();
-	}
-};
-DUMPER7_ASSERTS_UCommonActivatableWidgetStack;
+DUMPER7_ASSERTS_UCommonActivatableWidgetQueue;
 
 }
 

@@ -75,12 +75,39 @@ enum class EIndicatorCanvasProjectionMode : uint8
 	EIndicatorCanvasProjectionMode_MAX       = 6,
 };
 
-// ScriptStruct GbxUIUMG.GbxUIDataDef
-// 0x0000 (0x0018 - 0x0018)
-struct FGbxUIDataDef : public FGbxDef
+// ScriptStruct GbxUIUMG.GbxUIColorGameplayTag
+// 0x0008 (0x0008 - 0x0000)
+struct FGbxUIColorGameplayTag final
 {
+public:
+	struct FGameplayTag                           Tag;                                               // 0x0000(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FGbxUIDataDef;
+DUMPER7_ASSERTS_FGbxUIColorGameplayTag;
+
+// ScriptStruct GbxUIUMG.GbxUIColor
+// 0x0048 (0x0050 - 0x0008)
+struct FGbxUIColor final : public FTableRowBase
+{
+public:
+	struct FGbxUIColorGameplayTag                 ColorTag;                                          // 0x0008(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FLinearColor                           DefaultColor;                                      // 0x0010(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FLinearColor                           Protanopia;                                        // 0x0020(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FLinearColor                           Deuteranopia;                                      // 0x0030(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FLinearColor                           Tritanopia;                                        // 0x0040(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxUIColor;
+
+// ScriptStruct GbxUIUMG.RootViewportLayoutInfo
+// 0x0018 (0x0018 - 0x0000)
+struct FRootViewportLayoutInfo final
+{
+public:
+	class ULocalPlayer*                           LocalPlayer;                                       // 0x0000(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UPrimaryGameLayout*                     RootLayout;                                        // 0x0008(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bAddedToViewport;                                  // 0x0010(0x0001)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FRootViewportLayoutInfo;
 
 // ScriptStruct GbxUIUMG.GbxUIUMGAnimPlaybackSettings
 // 0x0014 (0x0014 - 0x0000)
@@ -139,6 +166,17 @@ public:
 };
 DUMPER7_ASSERTS_FGbxUIUMGTickWidgetSettings;
 
+// ScriptStruct GbxUIUMG.GbxUIMarkupImage
+// 0x0108 (0x0120 - 0x0018)
+struct alignas(0x10) FGbxUIMarkupImage final : public FGbxDef
+{
+public:
+	TSoftObjectPtr<class UTexture2D>              Image;                                             // 0x0018(0x0028)(Edit, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FSlateColor                            Tint;                                              // 0x0040(0x0014)(Edit, NativeAccessSpecifierPublic)
+	uint8                                         Pad_54[0xCC];                                      // 0x0054(0x00CC)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxUIMarkupImage;
+
 // ScriptStruct GbxUIUMG.GbxUIUMGTabDescriptor
 // 0x00F0 (0x00F0 - 0x0000)
 struct FGbxUIUMGTabDescriptor final
@@ -156,36 +194,14 @@ public:
 };
 DUMPER7_ASSERTS_FGbxUIUMGTabDescriptor;
 
-// ScriptStruct GbxUIUMG.GbxUIUMGExtensionConfigDef
-// 0x0028 (0x0040 - 0x0018)
-struct FGbxUIUMGExtensionConfigDef final : public FGbxDef
+// ScriptStruct GbxUIUMG.GbxUITextStyleDefPreview
+// 0x0001 (0x0001 - 0x0000)
+struct FGbxUITextStyleDefPreview final
 {
 public:
-	TSoftClassPtr<class UClass>                   ExtensionClass;                                    // 0x0018(0x0028)(Edit, BlueprintVisible, BlueprintReadOnly, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxUIUMGExtensionConfigDef;
-
-// ScriptStruct GbxUIUMG.GbxUIColorGameplayTag
-// 0x0008 (0x0008 - 0x0000)
-struct FGbxUIColorGameplayTag final
-{
-public:
-	struct FGameplayTag                           Tag;                                               // 0x0000(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxUIColorGameplayTag;
-
-// ScriptStruct GbxUIUMG.GbxUIColor
-// 0x0048 (0x0050 - 0x0008)
-struct FGbxUIColor final : public FTableRowBase
-{
-public:
-	struct FGbxUIColorGameplayTag                 ColorTag;                                          // 0x0008(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FLinearColor                           DefaultColor;                                      // 0x0010(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FLinearColor                           Protanopia;                                        // 0x0020(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FLinearColor                           Deuteranopia;                                      // 0x0030(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FLinearColor                           Tritanopia;                                        // 0x0040(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxUIColor;
+DUMPER7_ASSERTS_FGbxUITextStyleDefPreview;
 
 // ScriptStruct GbxUIUMG.GbxUIColorSelect
 // 0x0020 (0x0020 - 0x0000)
@@ -254,34 +270,28 @@ public:
 };
 DUMPER7_ASSERTS_FGbxUITextStylePtr;
 
-// ScriptStruct GbxUIUMG.GbxUITextStyleDefEditor
-// 0x0001 (0x0001 - 0x0000)
-struct FGbxUITextStyleDefEditor final
-{
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxUITextStyleDefEditor;
-
 // ScriptStruct GbxUIUMG.GbxUITextStyleDef
-// 0x00C0 (0x00D8 - 0x0018)
+// 0x0118 (0x0130 - 0x0018)
 struct FGbxUITextStyleDef final : public FGbxDef
 {
 public:
-	struct FGbxUITextStyleDefEditor               TextStyleEditor;                                   // 0x0018(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	struct FGbxUITextStyleDefPreview              Preview;                                           // 0x0018(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
 	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
 	TSoftObjectPtr<class UFont>                   Font;                                              // 0x0020(0x0028)(Edit, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	struct FGbxUIFontOutlineSettings              OutlineSettings;                                   // 0x0048(0x0050)(Edit, NativeAccessSpecifierPublic)
 	class FName                                   TypefaceFontName;                                  // 0x0098(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	float                                         Size;                                              // 0x00A0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ETextTransformPolicy                          TextTransformPolicy;                               // 0x00A4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_A5[0x3];                                       // 0x00A5(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         LineHeightPercentage;                              // 0x00A8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ApplyLineHeightToBottomLine;                       // 0x00AC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_AD[0x3];                                       // 0x00AD(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         LetterSpacing;                                     // 0x00B0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGbxUIColorSelect                      Color;                                             // 0x00B4(0x0020)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_D4[0x4];                                       // 0x00D4(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	float                                         LineHeightPercentage;                              // 0x00A4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ApplyLineHeightToBottomLine;                       // 0x00A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_A9[0x3];                                       // 0x00A9(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         LetterSpacing;                                     // 0x00AC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxUIColorSelect                      Color;                                             // 0x00B0(0x0020)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UObject>                 FontMaterial;                                      // 0x00D0(0x0028)(Edit, BlueprintVisible, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector2D                              ShadowOffset;                                      // 0x00F8(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxUIColorSelect                      ShadowColor;                                       // 0x0108(0x0020)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bForceMonospaced;                                  // 0x0128(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_129[0x3];                                      // 0x0129(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         MonospacedWidth;                                   // 0x012C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxUITextStyleDef;
 
@@ -344,17 +354,14 @@ public:
 };
 DUMPER7_ASSERTS_FGbxUIUMG_EnhanceInputActionRow;
 
-// ScriptStruct GbxUIUMG.RootViewportLayoutInfo
-// 0x0018 (0x0018 - 0x0000)
-struct FRootViewportLayoutInfo final
+// ScriptStruct GbxUIUMG.GbxUIUMGExtensionConfigDef
+// 0x0028 (0x0040 - 0x0018)
+struct FGbxUIUMGExtensionConfigDef final : public FGbxDef
 {
 public:
-	class ULocalPlayer*                           LocalPlayer;                                       // 0x0000(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UPrimaryGameLayout*                     RootLayout;                                        // 0x0008(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bAddedToViewport;                                  // 0x0010(0x0001)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	TSoftClassPtr<class UClass>                   ExtensionClass;                                    // 0x0018(0x0028)(Edit, BlueprintVisible, BlueprintReadOnly, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FRootViewportLayoutInfo;
+DUMPER7_ASSERTS_FGbxUIUMGExtensionConfigDef;
 
 // ScriptStruct GbxUIUMG.GbxUIUMGListView_ItemData
 // 0x0018 (0x0020 - 0x0008)
@@ -408,8 +415,57 @@ public:
 };
 DUMPER7_ASSERTS_FMovieSceneGbxUIColorSelectSectionTemplate;
 
+// ScriptStruct GbxUIUMG.GbxUIDataDef
+// 0x0000 (0x0018 - 0x0018)
+struct FGbxUIDataDef : public FGbxDef
+{
+};
+DUMPER7_ASSERTS_FGbxUIDataDef;
+
+// ScriptStruct GbxUIUMG.GbxUIMarkupTextStyleDefPreview
+// 0x0001 (0x0001 - 0x0000)
+struct FGbxUIMarkupTextStyleDefPreview final
+{
+public:
+	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxUIMarkupTextStyleDefPreview;
+
+// ScriptStruct GbxUIUMG.GbxUIMarkupTextStyleDef
+// 0x00D0 (0x00E8 - 0x0018)
+struct FGbxUIMarkupTextStyleDef final : public FGbxDef
+{
+public:
+	bool                                          bOverrideTypeface;                                 // 0x0018(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x3];                                       // 0x0019(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	class FName                                   TypefaceFontName;                                  // 0x001C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideSize;                                     // 0x0024(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_25[0x3];                                       // 0x0025(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         Size;                                              // 0x0028(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideOutlineSettings;                          // 0x002C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2D[0x3];                                       // 0x002D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FFontOutlineSettings                   OutlineSettings;                                   // 0x0030(0x0020)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideColorAndOpacity;                          // 0x0050(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_51[0x3];                                       // 0x0051(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxUIColorSelect                      Color;                                             // 0x0054(0x0020)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideFontMaterial;                             // 0x0074(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_75[0x3];                                       // 0x0075(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TSoftObjectPtr<class UObject>                 FontMaterial;                                      // 0x0078(0x0028)(Edit, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideLetterSpacing;                            // 0x00A0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_A1[0x3];                                       // 0x00A1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         LetterSpacing;                                     // 0x00A4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideShadowOffset;                             // 0x00A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_A9[0x7];                                       // 0x00A9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector2D                              ShadowOffset;                                      // 0x00B0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideShadowColorAndOpacity;                    // 0x00C0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C1[0x3];                                       // 0x00C1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxUIColorSelect                      ShadowColor;                                       // 0x00C4(0x0020)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_E4[0x4];                                       // 0x00E4(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxUIMarkupTextStyleDef;
+
 // ScriptStruct GbxUIUMG.GbxUIUMGWidgetDef
-// 0x0070 (0x0088 - 0x0018)
+// 0x00C0 (0x00D8 - 0x0018)
 struct FGbxUIUMGWidgetDef final : public FGbxDef
 {
 public:
@@ -417,6 +473,7 @@ public:
 	FGbxDefPtrProperty_                           data;                                              // 0x0030(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	struct FGameplayTagContainer                  RequiredTags;                                      // 0x0048(0x0020)(Edit, NativeAccessSpecifierPublic)
 	struct FGameplayTagContainer                  RejectTags;                                        // 0x0068(0x0020)(Edit, NativeAccessSpecifierPublic)
+	TMap<struct FGameplayTag, FGbxDefPtrProperty_> AudioDefTable;                                    // 0x0088(0x0050)(Edit, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxUIUMGWidgetDef;
 

@@ -17,21 +17,23 @@
 namespace SDK
 {
 
-// Function CommonUI.CommonWidgetGroupBase.AddWidget
-// (Final, Native, Public, BlueprintCallable)
+// Function CommonUI.CommonWidgetCarouselNavBar.HandleButtonClicked
+// (Final, Native, Protected)
 // Parameters:
-// class UWidget*                          InWidget                                               (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UCommonButtonBase*                AssociatedButton                                       (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   ButtonIndex                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCommonWidgetGroupBase::AddWidget(class UWidget* InWidget)
+void UCommonWidgetCarouselNavBar::HandleButtonClicked(class UCommonButtonBase* AssociatedButton, int32 ButtonIndex)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CommonWidgetGroupBase", "AddWidget");
+		Func = Class->GetFunction("CommonWidgetCarouselNavBar", "HandleButtonClicked");
 
-	Params::CommonWidgetGroupBase_AddWidget Parms{};
+	Params::CommonWidgetCarouselNavBar_HandleButtonClicked Parms{};
 
-	Parms.InWidget = InWidget;
+	Parms.AssociatedButton = AssociatedButton;
+	Parms.ButtonIndex = ButtonIndex;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -42,21 +44,23 @@ void UCommonWidgetGroupBase::AddWidget(class UWidget* InWidget)
 }
 
 
-// Function CommonUI.CommonWidgetGroupBase.AddWidgets
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Function CommonUI.CommonWidgetCarouselNavBar.HandlePageChanged
+// (Final, Native, Protected)
 // Parameters:
-// const TArray<class UWidget*>&           Widgets                                                (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+// class UCommonWidgetCarousel*            CommonCarousel                                         (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   PageIndex                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCommonWidgetGroupBase::AddWidgets(const TArray<class UWidget*>& Widgets)
+void UCommonWidgetCarouselNavBar::HandlePageChanged(class UCommonWidgetCarousel* CommonCarousel, int32 PageIndex)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CommonWidgetGroupBase", "AddWidgets");
+		Func = Class->GetFunction("CommonWidgetCarouselNavBar", "HandlePageChanged");
 
-	Params::CommonWidgetGroupBase_AddWidgets Parms{};
+	Params::CommonWidgetCarouselNavBar_HandlePageChanged Parms{};
 
-	Parms.Widgets = std::move(Widgets);
+	Parms.CommonCarousel = CommonCarousel;
+	Parms.PageIndex = PageIndex;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -67,40 +71,21 @@ void UCommonWidgetGroupBase::AddWidgets(const TArray<class UWidget*>& Widgets)
 }
 
 
-// Function CommonUI.CommonWidgetGroupBase.RemoveAll
-// (Final, Native, Public, BlueprintCallable)
-
-void UCommonWidgetGroupBase::RemoveAll()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonWidgetGroupBase", "RemoveAll");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonWidgetGroupBase.RemoveWidget
+// Function CommonUI.CommonWidgetCarouselNavBar.SetLinkedCarousel
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// class UWidget*                          InWidget                                               (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UCommonWidgetCarousel*            CommonCarousel                                         (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCommonWidgetGroupBase::RemoveWidget(class UWidget* InWidget)
+void UCommonWidgetCarouselNavBar::SetLinkedCarousel(class UCommonWidgetCarousel* CommonCarousel)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CommonWidgetGroupBase", "RemoveWidget");
+		Func = Class->GetFunction("CommonWidgetCarouselNavBar", "SetLinkedCarousel");
 
-	Params::CommonWidgetGroupBase_RemoveWidget Parms{};
+	Params::CommonWidgetCarouselNavBar_SetLinkedCarousel Parms{};
 
-	Parms.InWidget = InWidget;
+	Parms.CommonCarousel = CommonCarousel;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -1004,6 +989,108 @@ void UCommonBorderStyle::GetBackgroundBrush(struct FSlateBrush* Brush) const
 }
 
 
+// Function CommonUI.CommonLoadGuard.BP_GuardAndLoadAsset
+// (Final, Native, Private, HasOutParams, BlueprintCallable)
+// Parameters:
+// const TSoftObjectPtr<class UObject>&    InLazyAsset                                            (ConstParm, Parm, OutParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const TDelegate<void(class UObject* Object)>&OnAssetLoaded                                          (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonLoadGuard::BP_GuardAndLoadAsset(const TSoftObjectPtr<class UObject>& InLazyAsset, const TDelegate<void(class UObject* Object)>& OnAssetLoaded)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonLoadGuard", "BP_GuardAndLoadAsset");
+
+	Params::CommonLoadGuard_BP_GuardAndLoadAsset Parms{};
+
+	Parms.InLazyAsset = InLazyAsset;
+	Parms.OnAssetLoaded = OnAssetLoaded;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonLoadGuard.SetIsLoading
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// bool                                    bInIsLoading                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonLoadGuard::SetIsLoading(bool bInIsLoading)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonLoadGuard", "SetIsLoading");
+
+	Params::CommonLoadGuard_SetIsLoading Parms{};
+
+	Parms.bInIsLoading = bInIsLoading;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonLoadGuard.SetLoadingText
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const class FText&                      InLoadingText                                          (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCommonLoadGuard::SetLoadingText(const class FText& InLoadingText)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonLoadGuard", "SetLoadingText");
+
+	Params::CommonLoadGuard_SetLoadingText Parms{};
+
+	Parms.InLoadingText = std::move(InLoadingText);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonLoadGuard.IsLoading
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UCommonLoadGuard::IsLoading() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonLoadGuard", "IsLoading");
+
+	Params::CommonLoadGuard_IsLoading Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
 // Function CommonUI.CommonBorder.SetStyle
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
@@ -1026,406 +1113,6 @@ void UCommonBorder::SetStyle(TSubclassOf<class UCommonBorderStyle> InStyle)
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.GetMargin
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// const struct FMargin                    ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-
-const struct FMargin UCommonTextBlock::GetMargin()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "GetMargin");
-
-	Params::CommonTextBlock_GetMargin Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function CommonUI.CommonTextBlock.ResetScrollState
-// (Final, Native, Public, BlueprintCallable)
-
-void UCommonTextBlock::ResetScrollState()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "ResetScrollState");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.SetApplyLineHeightToBottomLine
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// bool                                    InApplyLineHeightToBottomLine                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonTextBlock::SetApplyLineHeightToBottomLine(bool InApplyLineHeightToBottomLine)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "SetApplyLineHeightToBottomLine");
-
-	Params::CommonTextBlock_SetApplyLineHeightToBottomLine Parms{};
-
-	Parms.InApplyLineHeightToBottomLine = InApplyLineHeightToBottomLine;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.SetLineHeightPercentage
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// float                                   InLineHeightPercentage                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonTextBlock::SetLineHeightPercentage(float InLineHeightPercentage)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "SetLineHeightPercentage");
-
-	Params::CommonTextBlock_SetLineHeightPercentage Parms{};
-
-	Parms.InLineHeightPercentage = InLineHeightPercentage;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.SetMargin
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FMargin&                   InMargin                                               (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-
-void UCommonTextBlock::SetMargin(const struct FMargin& InMargin)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "SetMargin");
-
-	Params::CommonTextBlock_SetMargin Parms{};
-
-	Parms.InMargin = std::move(InMargin);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.SetMobileFontSizeMultiplier
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// float                                   InMobileFontSizeMultiplier                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonTextBlock::SetMobileFontSizeMultiplier(float InMobileFontSizeMultiplier)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "SetMobileFontSizeMultiplier");
-
-	Params::CommonTextBlock_SetMobileFontSizeMultiplier Parms{};
-
-	Parms.InMobileFontSizeMultiplier = InMobileFontSizeMultiplier;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.SetScrollingEnabled
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// bool                                    bInIsScrollingEnabled                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonTextBlock::SetScrollingEnabled(bool bInIsScrollingEnabled)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "SetScrollingEnabled");
-
-	Params::CommonTextBlock_SetScrollingEnabled Parms{};
-
-	Parms.bInIsScrollingEnabled = bInIsScrollingEnabled;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.SetStyle
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// TSubclassOf<class UCommonTextStyle>     InStyle                                                (Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonTextBlock::SetStyle(TSubclassOf<class UCommonTextStyle> InStyle)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "SetStyle");
-
-	Params::CommonTextBlock_SetStyle Parms{};
-
-	Parms.InStyle = InStyle;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.SetTextCase
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// bool                                    bUseAllCaps                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonTextBlock::SetTextCase(bool bUseAllCaps)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "SetTextCase");
-
-	Params::CommonTextBlock_SetTextCase Parms{};
-
-	Parms.bUseAllCaps = bUseAllCaps;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.SetWrapTextWidth
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// int32                                   InWrapTextAt                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonTextBlock::SetWrapTextWidth(int32 InWrapTextAt)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "SetWrapTextWidth");
-
-	Params::CommonTextBlock_SetWrapTextWidth Parms{};
-
-	Parms.InWrapTextAt = InWrapTextAt;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonTextBlock.GetMobileFontSizeMultiplier
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// float                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-float UCommonTextBlock::GetMobileFontSizeMultiplier() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonTextBlock", "GetMobileFontSizeMultiplier");
-
-	Params::CommonTextBlock_GetMobileFontSizeMultiplier Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function CommonUI.CommonNumericTextBlock.InterpolateToValue
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// const float                             TargetValue                                            (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// float                                   MaximumInterpolationDuration                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// float                                   MinimumChangeRate                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// float                                   OutroOffset                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonNumericTextBlock::InterpolateToValue(const float TargetValue, float MaximumInterpolationDuration, float MinimumChangeRate, float OutroOffset)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonNumericTextBlock", "InterpolateToValue");
-
-	Params::CommonNumericTextBlock_InterpolateToValue Parms{};
-
-	Parms.TargetValue = TargetValue;
-	Parms.MaximumInterpolationDuration = MaximumInterpolationDuration;
-	Parms.MinimumChangeRate = MinimumChangeRate;
-	Parms.OutroOffset = OutroOffset;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonNumericTextBlock.SetCurrentValue
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// const float                             NewValue                                               (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonNumericTextBlock::SetCurrentValue(const float NewValue)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonNumericTextBlock", "SetCurrentValue");
-
-	Params::CommonNumericTextBlock_SetCurrentValue Parms{};
-
-	Parms.NewValue = NewValue;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonNumericTextBlock.SetNumericType
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// ECommonNumericType                      InNumericType                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonNumericTextBlock::SetNumericType(ECommonNumericType InNumericType)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonNumericTextBlock", "SetNumericType");
-
-	Params::CommonNumericTextBlock_SetNumericType Parms{};
-
-	Parms.InNumericType = InNumericType;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonNumericTextBlock.GetTargetValue
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// float                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-float UCommonNumericTextBlock::GetTargetValue() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonNumericTextBlock", "GetTargetValue");
-
-	Params::CommonNumericTextBlock_GetTargetValue Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function CommonUI.CommonNumericTextBlock.IsInterpolatingNumericValue
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UCommonNumericTextBlock::IsInterpolatingNumericValue() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonNumericTextBlock", "IsInterpolatingNumericValue");
-
-	Params::CommonNumericTextBlock_IsInterpolatingNumericValue Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
 }
 
 
@@ -3641,21 +3328,21 @@ bool UCommonButtonBase::IsPressed() const
 }
 
 
-// Function CommonUI.LoadGuardSlot.SetHorizontalAlignment
+// Function CommonUI.CommonListView.SetEntrySpacing
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// EHorizontalAlignment                    InHorizontalAlignment                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   InEntrySpacing                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void ULoadGuardSlot::SetHorizontalAlignment(EHorizontalAlignment InHorizontalAlignment)
+void UCommonListView::SetEntrySpacing(float InEntrySpacing)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("LoadGuardSlot", "SetHorizontalAlignment");
+		Func = Class->GetFunction("CommonListView", "SetEntrySpacing");
 
-	Params::LoadGuardSlot_SetHorizontalAlignment Parms{};
+	Params::CommonListView_SetEntrySpacing Parms{};
 
-	Parms.InHorizontalAlignment = InHorizontalAlignment;
+	Parms.InEntrySpacing = InEntrySpacing;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -3666,21 +3353,65 @@ void ULoadGuardSlot::SetHorizontalAlignment(EHorizontalAlignment InHorizontalAli
 }
 
 
-// Function CommonUI.LoadGuardSlot.SetPadding
+// Function CommonUI.CommonTextBlock.GetMargin
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// const struct FMargin&                   InPadding                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+// const struct FMargin                    ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
 
-void ULoadGuardSlot::SetPadding(const struct FMargin& InPadding)
+const struct FMargin UCommonTextBlock::GetMargin()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("LoadGuardSlot", "SetPadding");
+		Func = Class->GetFunction("CommonTextBlock", "GetMargin");
 
-	Params::LoadGuardSlot_SetPadding Parms{};
+	Params::CommonTextBlock_GetMargin Parms{};
 
-	Parms.InPadding = std::move(InPadding);
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function CommonUI.CommonTextBlock.ResetScrollState
+// (Final, Native, Public, BlueprintCallable)
+
+void UCommonTextBlock::ResetScrollState()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonTextBlock", "ResetScrollState");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonTextBlock.SetApplyLineHeightToBottomLine
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// bool                                    InApplyLineHeightToBottomLine                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonTextBlock::SetApplyLineHeightToBottomLine(bool InApplyLineHeightToBottomLine)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonTextBlock", "SetApplyLineHeightToBottomLine");
+
+	Params::CommonTextBlock_SetApplyLineHeightToBottomLine Parms{};
+
+	Parms.InApplyLineHeightToBottomLine = InApplyLineHeightToBottomLine;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -3691,21 +3422,21 @@ void ULoadGuardSlot::SetPadding(const struct FMargin& InPadding)
 }
 
 
-// Function CommonUI.LoadGuardSlot.SetVerticalAlignment
+// Function CommonUI.CommonTextBlock.SetLineHeightPercentage
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// EVerticalAlignment                      InVerticalAlignment                                    (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   InLineHeightPercentage                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void ULoadGuardSlot::SetVerticalAlignment(EVerticalAlignment InVerticalAlignment)
+void UCommonTextBlock::SetLineHeightPercentage(float InLineHeightPercentage)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("LoadGuardSlot", "SetVerticalAlignment");
+		Func = Class->GetFunction("CommonTextBlock", "SetLineHeightPercentage");
 
-	Params::LoadGuardSlot_SetVerticalAlignment Parms{};
+	Params::CommonTextBlock_SetLineHeightPercentage Parms{};
 
-	Parms.InVerticalAlignment = InVerticalAlignment;
+	Parms.InLineHeightPercentage = InLineHeightPercentage;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -3713,6 +3444,181 @@ void ULoadGuardSlot::SetVerticalAlignment(EVerticalAlignment InVerticalAlignment
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonTextBlock.SetMargin
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FMargin&                   InMargin                                               (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+
+void UCommonTextBlock::SetMargin(const struct FMargin& InMargin)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonTextBlock", "SetMargin");
+
+	Params::CommonTextBlock_SetMargin Parms{};
+
+	Parms.InMargin = std::move(InMargin);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonTextBlock.SetMobileFontSizeMultiplier
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// float                                   InMobileFontSizeMultiplier                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonTextBlock::SetMobileFontSizeMultiplier(float InMobileFontSizeMultiplier)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonTextBlock", "SetMobileFontSizeMultiplier");
+
+	Params::CommonTextBlock_SetMobileFontSizeMultiplier Parms{};
+
+	Parms.InMobileFontSizeMultiplier = InMobileFontSizeMultiplier;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonTextBlock.SetScrollingEnabled
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// bool                                    bInIsScrollingEnabled                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonTextBlock::SetScrollingEnabled(bool bInIsScrollingEnabled)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonTextBlock", "SetScrollingEnabled");
+
+	Params::CommonTextBlock_SetScrollingEnabled Parms{};
+
+	Parms.bInIsScrollingEnabled = bInIsScrollingEnabled;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonTextBlock.SetStyle
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// TSubclassOf<class UCommonTextStyle>     InStyle                                                (Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonTextBlock::SetStyle(TSubclassOf<class UCommonTextStyle> InStyle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonTextBlock", "SetStyle");
+
+	Params::CommonTextBlock_SetStyle Parms{};
+
+	Parms.InStyle = InStyle;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonTextBlock.SetTextCase
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// bool                                    bUseAllCaps                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonTextBlock::SetTextCase(bool bUseAllCaps)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonTextBlock", "SetTextCase");
+
+	Params::CommonTextBlock_SetTextCase Parms{};
+
+	Parms.bUseAllCaps = bUseAllCaps;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonTextBlock.SetWrapTextWidth
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// int32                                   InWrapTextAt                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonTextBlock::SetWrapTextWidth(int32 InWrapTextAt)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonTextBlock", "SetWrapTextWidth");
+
+	Params::CommonTextBlock_SetWrapTextWidth Parms{};
+
+	Parms.InWrapTextAt = InWrapTextAt;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonTextBlock.GetMobileFontSizeMultiplier
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// float                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+float UCommonTextBlock::GetMobileFontSizeMultiplier() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonTextBlock", "GetMobileFontSizeMultiplier");
+
+	Params::CommonTextBlock_GetMobileFontSizeMultiplier Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
 }
 
 
@@ -4024,21 +3930,21 @@ bool UCommonLazyWidget::IsLoading() const
 }
 
 
-// Function CommonUI.CommonListView.SetEntrySpacing
+// Function CommonUI.LoadGuardSlot.SetHorizontalAlignment
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// float                                   InEntrySpacing                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EHorizontalAlignment                    InHorizontalAlignment                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCommonListView::SetEntrySpacing(float InEntrySpacing)
+void ULoadGuardSlot::SetHorizontalAlignment(EHorizontalAlignment InHorizontalAlignment)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CommonListView", "SetEntrySpacing");
+		Func = Class->GetFunction("LoadGuardSlot", "SetHorizontalAlignment");
 
-	Params::CommonListView_SetEntrySpacing Parms{};
+	Params::LoadGuardSlot_SetHorizontalAlignment Parms{};
 
-	Parms.InEntrySpacing = InEntrySpacing;
+	Parms.InHorizontalAlignment = InHorizontalAlignment;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -4049,48 +3955,21 @@ void UCommonListView::SetEntrySpacing(float InEntrySpacing)
 }
 
 
-// Function CommonUI.CommonLoadGuard.BP_GuardAndLoadAsset
-// (Final, Native, Private, HasOutParams, BlueprintCallable)
-// Parameters:
-// const TSoftObjectPtr<class UObject>&    InLazyAsset                                            (ConstParm, Parm, OutParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const TDelegate<void(class UObject* Object)>&OnAssetLoaded                                          (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonLoadGuard::BP_GuardAndLoadAsset(const TSoftObjectPtr<class UObject>& InLazyAsset, const TDelegate<void(class UObject* Object)>& OnAssetLoaded)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonLoadGuard", "BP_GuardAndLoadAsset");
-
-	Params::CommonLoadGuard_BP_GuardAndLoadAsset Parms{};
-
-	Parms.InLazyAsset = InLazyAsset;
-	Parms.OnAssetLoaded = OnAssetLoaded;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonLoadGuard.SetIsLoading
+// Function CommonUI.LoadGuardSlot.SetPadding
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// bool                                    bInIsLoading                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FMargin&                   InPadding                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
 
-void UCommonLoadGuard::SetIsLoading(bool bInIsLoading)
+void ULoadGuardSlot::SetPadding(const struct FMargin& InPadding)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CommonLoadGuard", "SetIsLoading");
+		Func = Class->GetFunction("LoadGuardSlot", "SetPadding");
 
-	Params::CommonLoadGuard_SetIsLoading Parms{};
+	Params::LoadGuardSlot_SetPadding Parms{};
 
-	Parms.bInIsLoading = bInIsLoading;
+	Parms.InPadding = std::move(InPadding);
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -4101,21 +3980,21 @@ void UCommonLoadGuard::SetIsLoading(bool bInIsLoading)
 }
 
 
-// Function CommonUI.CommonLoadGuard.SetLoadingText
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Function CommonUI.LoadGuardSlot.SetVerticalAlignment
+// (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// const class FText&                      InLoadingText                                          (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// EVerticalAlignment                      InVerticalAlignment                                    (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCommonLoadGuard::SetLoadingText(const class FText& InLoadingText)
+void ULoadGuardSlot::SetVerticalAlignment(EVerticalAlignment InVerticalAlignment)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CommonLoadGuard", "SetLoadingText");
+		Func = Class->GetFunction("LoadGuardSlot", "SetVerticalAlignment");
 
-	Params::CommonLoadGuard_SetLoadingText Parms{};
+	Params::LoadGuardSlot_SetVerticalAlignment Parms{};
 
-	Parms.InLoadingText = std::move(InLoadingText);
+	Parms.InVerticalAlignment = InVerticalAlignment;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -4126,19 +4005,125 @@ void UCommonLoadGuard::SetLoadingText(const class FText& InLoadingText)
 }
 
 
-// Function CommonUI.CommonLoadGuard.IsLoading
+// Function CommonUI.CommonNumericTextBlock.InterpolateToValue
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const float                             TargetValue                                            (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   MaximumInterpolationDuration                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   MinimumChangeRate                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   OutroOffset                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonNumericTextBlock::InterpolateToValue(const float TargetValue, float MaximumInterpolationDuration, float MinimumChangeRate, float OutroOffset)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonNumericTextBlock", "InterpolateToValue");
+
+	Params::CommonNumericTextBlock_InterpolateToValue Parms{};
+
+	Parms.TargetValue = TargetValue;
+	Parms.MaximumInterpolationDuration = MaximumInterpolationDuration;
+	Parms.MinimumChangeRate = MinimumChangeRate;
+	Parms.OutroOffset = OutroOffset;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonNumericTextBlock.SetCurrentValue
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const float                             NewValue                                               (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonNumericTextBlock::SetCurrentValue(const float NewValue)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonNumericTextBlock", "SetCurrentValue");
+
+	Params::CommonNumericTextBlock_SetCurrentValue Parms{};
+
+	Parms.NewValue = NewValue;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonNumericTextBlock.SetNumericType
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// ECommonNumericType                      InNumericType                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonNumericTextBlock::SetNumericType(ECommonNumericType InNumericType)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonNumericTextBlock", "SetNumericType");
+
+	Params::CommonNumericTextBlock_SetNumericType Parms{};
+
+	Parms.InNumericType = InNumericType;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonNumericTextBlock.GetTargetValue
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// float                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+float UCommonNumericTextBlock::GetTargetValue() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonNumericTextBlock", "GetTargetValue");
+
+	Params::CommonNumericTextBlock_GetTargetValue Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function CommonUI.CommonNumericTextBlock.IsInterpolatingNumericValue
 // (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
 // Parameters:
 // bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-bool UCommonLoadGuard::IsLoading() const
+bool UCommonNumericTextBlock::IsInterpolatingNumericValue() const
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CommonLoadGuard", "IsLoading");
+		Func = Class->GetFunction("CommonNumericTextBlock", "IsInterpolatingNumericValue");
 
-	Params::CommonLoadGuard_IsLoading Parms{};
+	Params::CommonNumericTextBlock_IsInterpolatingNumericValue Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -6169,75 +6154,90 @@ class UWidget* UCommonWidgetCarousel::GetWidgetAtIndex(int32 Index_0) const
 }
 
 
-// Function CommonUI.CommonWidgetCarouselNavBar.HandleButtonClicked
-// (Final, Native, Protected)
-// Parameters:
-// class UCommonButtonBase*                AssociatedButton                                       (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   ButtonIndex                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonWidgetCarouselNavBar::HandleButtonClicked(class UCommonButtonBase* AssociatedButton, int32 ButtonIndex)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonWidgetCarouselNavBar", "HandleButtonClicked");
-
-	Params::CommonWidgetCarouselNavBar_HandleButtonClicked Parms{};
-
-	Parms.AssociatedButton = AssociatedButton;
-	Parms.ButtonIndex = ButtonIndex;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonWidgetCarouselNavBar.HandlePageChanged
-// (Final, Native, Protected)
-// Parameters:
-// class UCommonWidgetCarousel*            CommonCarousel                                         (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   PageIndex                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCommonWidgetCarouselNavBar::HandlePageChanged(class UCommonWidgetCarousel* CommonCarousel, int32 PageIndex)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CommonWidgetCarouselNavBar", "HandlePageChanged");
-
-	Params::CommonWidgetCarouselNavBar_HandlePageChanged Parms{};
-
-	Parms.CommonCarousel = CommonCarousel;
-	Parms.PageIndex = PageIndex;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function CommonUI.CommonWidgetCarouselNavBar.SetLinkedCarousel
+// Function CommonUI.CommonWidgetGroupBase.AddWidget
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// class UCommonWidgetCarousel*            CommonCarousel                                         (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UWidget*                          InWidget                                               (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCommonWidgetCarouselNavBar::SetLinkedCarousel(class UCommonWidgetCarousel* CommonCarousel)
+void UCommonWidgetGroupBase::AddWidget(class UWidget* InWidget)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CommonWidgetCarouselNavBar", "SetLinkedCarousel");
+		Func = Class->GetFunction("CommonWidgetGroupBase", "AddWidget");
 
-	Params::CommonWidgetCarouselNavBar_SetLinkedCarousel Parms{};
+	Params::CommonWidgetGroupBase_AddWidget Parms{};
 
-	Parms.CommonCarousel = CommonCarousel;
+	Parms.InWidget = InWidget;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonWidgetGroupBase.AddWidgets
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const TArray<class UWidget*>&           Widgets                                                (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+
+void UCommonWidgetGroupBase::AddWidgets(const TArray<class UWidget*>& Widgets)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonWidgetGroupBase", "AddWidgets");
+
+	Params::CommonWidgetGroupBase_AddWidgets Parms{};
+
+	Parms.Widgets = std::move(Widgets);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonWidgetGroupBase.RemoveAll
+// (Final, Native, Public, BlueprintCallable)
+
+void UCommonWidgetGroupBase::RemoveAll()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonWidgetGroupBase", "RemoveAll");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function CommonUI.CommonWidgetGroupBase.RemoveWidget
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// class UWidget*                          InWidget                                               (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCommonWidgetGroupBase::RemoveWidget(class UWidget* InWidget)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CommonWidgetGroupBase", "RemoveWidget");
+
+	Params::CommonWidgetGroupBase_RemoveWidget Parms{};
+
+	Parms.InWidget = InWidget;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;

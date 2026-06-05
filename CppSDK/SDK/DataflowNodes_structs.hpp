@@ -37,6 +37,16 @@ public:
 };
 DUMPER7_ASSERTS_FScalarVertexPropertyGroup;
 
+// ScriptStruct DataflowNodes.GetSkeletalMeshDataflowNode
+// 0x0010 (0x01A8 - 0x0198)
+struct FGetSkeletalMeshDataflowNode final : public FDataflowNode
+{
+public:
+	class USkeletalMesh*                          SkeletalMesh;                                      // 0x0198(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   PropertyName;                                      // 0x01A0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGetSkeletalMeshDataflowNode;
+
 // ScriptStruct DataflowNodes.DataflowCollectionAddScalarVertexPropertyNode
 // 0x00F8 (0x0290 - 0x0198)
 struct FDataflowCollectionAddScalarVertexPropertyNode final : public FDataflowNode
@@ -49,6 +59,16 @@ public:
 	struct FScalarVertexPropertyGroup             TargetGroup;                                       // 0x0288(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FDataflowCollectionAddScalarVertexPropertyNode;
+
+// ScriptStruct DataflowNodes.SelectionSetDataflowNode
+// 0x0020 (0x01B8 - 0x0198)
+struct FSelectionSetDataflowNode final : public FDataflowNode
+{
+public:
+	class FString                                 Indices;                                           // 0x0198(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<int32>                                 IndicesOut;                                        // 0x01A8(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FSelectionSetDataflowNode;
 
 // ScriptStruct DataflowNodes.MakeAttributeKeyDataflowNode
 // 0x0040 (0x01D8 - 0x0198)
@@ -83,26 +103,6 @@ public:
 	uint8                                         Pad_1AC[0x4];                                      // 0x01AC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FFloatOverrideDataflowNode;
-
-// ScriptStruct DataflowNodes.SelectionSetDataflowNode
-// 0x0020 (0x01B8 - 0x0198)
-struct FSelectionSetDataflowNode final : public FDataflowNode
-{
-public:
-	class FString                                 Indices;                                           // 0x0198(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<int32>                                 IndicesOut;                                        // 0x01A8(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FSelectionSetDataflowNode;
-
-// ScriptStruct DataflowNodes.GetSkeletalMeshDataflowNode
-// 0x0010 (0x01A8 - 0x0198)
-struct FGetSkeletalMeshDataflowNode final : public FDataflowNode
-{
-public:
-	class USkeletalMesh*                          SkeletalMesh;                                      // 0x0198(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   PropertyName;                                      // 0x01A0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGetSkeletalMeshDataflowNode;
 
 // ScriptStruct DataflowNodes.GetSkeletonDataflowNode
 // 0x0010 (0x01A8 - 0x0198)

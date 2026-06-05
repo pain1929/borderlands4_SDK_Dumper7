@@ -17,6 +17,32 @@
 namespace SDK
 {
 
+// Function IKRig.IKGoalCreatorInterface.AddIKGoals
+// (Native, Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// TMap<class FName, struct FIKRigGoal>*   OutGoals                                               (Parm, OutParm, NativeAccessSpecifierPublic)
+
+void IIKGoalCreatorInterface::AddIKGoals(TMap<class FName, struct FIKRigGoal>* OutGoals)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = AsUObject()->Class->GetFunction("IKGoalCreatorInterface", "AddIKGoals");
+
+	Params::IKGoalCreatorInterface_AddIKGoals Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	AsUObject()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (OutGoals != nullptr)
+		*OutGoals = std::move(Parms.OutGoals);
+}
+
+
 // Function IKRig.IKRigComponent.ClearAllGoals
 // (Final, Native, Public, BlueprintCallable)
 
@@ -122,82 +148,6 @@ void UIKRigComponent::SetIKRigGoalTransform(const class FName GoalName, const st
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
-}
-
-
-// Function IKRig.IKRigFBIKSolver.GetBoneSettings
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// TArray<class UIKRig_FBIKBoneSettings*>  ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-
-TArray<class UIKRig_FBIKBoneSettings*> UIKRigFBIKSolver::GetBoneSettings()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("IKRigFBIKSolver", "GetBoneSettings");
-
-	Params::IKRigFBIKSolver_GetBoneSettings Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function IKRig.IKRigFBIKSolver.GetEffectors
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// TArray<class UIKRig_FBIKEffector*>      ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-
-TArray<class UIKRig_FBIKEffector*> UIKRigFBIKSolver::GetEffectors()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("IKRigFBIKSolver", "GetEffectors");
-
-	Params::IKRigFBIKSolver_GetEffectors Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function IKRig.IKGoalCreatorInterface.AddIKGoals
-// (Native, Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// TMap<class FName, struct FIKRigGoal>*   OutGoals                                               (Parm, OutParm, NativeAccessSpecifierPublic)
-
-void IIKGoalCreatorInterface::AddIKGoals(TMap<class FName, struct FIKRigGoal>* OutGoals)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = AsUObject()->Class->GetFunction("IKGoalCreatorInterface", "AddIKGoals");
-
-	Params::IKGoalCreatorInterface_AddIKGoals Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	AsUObject()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (OutGoals != nullptr)
-		*OutGoals = std::move(Parms.OutGoals);
 }
 
 
@@ -637,6 +587,56 @@ bool UIKRetargeter::HasTargetIKRig() const
 		Func = Class->GetFunction("IKRetargeter", "HasTargetIKRig");
 
 	Params::IKRetargeter_HasTargetIKRig Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function IKRig.IKRigFBIKSolver.GetBoneSettings
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// TArray<class UIKRig_FBIKBoneSettings*>  ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+
+TArray<class UIKRig_FBIKBoneSettings*> UIKRigFBIKSolver::GetBoneSettings()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("IKRigFBIKSolver", "GetBoneSettings");
+
+	Params::IKRigFBIKSolver_GetBoneSettings Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function IKRig.IKRigFBIKSolver.GetEffectors
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// TArray<class UIKRig_FBIKEffector*>      ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+
+TArray<class UIKRig_FBIKEffector*> UIKRigFBIKSolver::GetEffectors()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("IKRigFBIKSolver", "GetEffectors");
+
+	Params::IKRigFBIKSolver_GetEffectors Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;

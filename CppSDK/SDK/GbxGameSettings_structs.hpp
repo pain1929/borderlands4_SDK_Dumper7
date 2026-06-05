@@ -103,6 +103,40 @@ public:
 };
 DUMPER7_ASSERTS_FGbxGameSettingData;
 
+// ScriptStruct GbxGameSettings.GbxGameSettingData_ColorOption
+// 0x0020 (0x0020 - 0x0000)
+struct FGbxGameSettingData_ColorOption final
+{
+public:
+	struct FLinearColor                           Color;                                             // 0x0000(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class FText                                   DisplayName;                                       // 0x0010(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
+};
+DUMPER7_ASSERTS_FGbxGameSettingData_ColorOption;
+
+// ScriptStruct GbxGameSettings.GbxGameSettingData_Value
+// 0x0030 (0x0090 - 0x0060)
+struct FGbxGameSettingData_Value : public FGbxGameSettingData
+{
+public:
+	EGbxGameSettingDataSourceType                 DataSource;                                        // 0x0060(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_61[0x7];                                       // 0x0061(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 DataSourceGetter;                                  // 0x0068(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class FString                                 DataSourceSetter;                                  // 0x0078(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	EGbxGameSettingValuePersistentStorageType     PersistentStorage;                                 // 0x0088(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_89[0x7];                                       // 0x0089(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxGameSettingData_Value;
+
+// ScriptStruct GbxGameSettings.GbxGameSettingData_Color
+// 0x0020 (0x00B0 - 0x0090)
+struct FGbxGameSettingData_Color final : public FGbxGameSettingData_Value
+{
+public:
+	struct FLinearColor                           DefaultValue;                                      // 0x0090(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TArray<struct FGbxGameSettingData_ColorOption> options;                                          // 0x00A0(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FGbxGameSettingData_Color;
+
 // ScriptStruct GbxGameSettings.GbxGameSettingEditConditionResponse
 // 0x0000 (0x0008 - 0x0008)
 struct FGbxGameSettingEditConditionResponse : public FGbxHasStructType
@@ -207,20 +241,6 @@ public:
 };
 DUMPER7_ASSERTS_FGbxGameSettingEditConditionResponse_HideOption;
 
-// ScriptStruct GbxGameSettings.GbxGameSettingData_Value
-// 0x0030 (0x0090 - 0x0060)
-struct FGbxGameSettingData_Value : public FGbxGameSettingData
-{
-public:
-	EGbxGameSettingDataSourceType                 DataSource;                                        // 0x0060(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_61[0x7];                                       // 0x0061(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 DataSourceGetter;                                  // 0x0068(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class FString                                 DataSourceSetter;                                  // 0x0078(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	EGbxGameSettingValuePersistentStorageType     PersistentStorage;                                 // 0x0088(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_89[0x7];                                       // 0x0089(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxGameSettingData_Value;
-
 // ScriptStruct GbxGameSettings.GbxGameSettingData_ScalarLimits
 // 0x0020 (0x0020 - 0x0000)
 struct FGbxGameSettingData_ScalarLimits final
@@ -296,26 +316,6 @@ public:
 	TArray<struct FGbxGameSettingData_EnumOption> options;                                           // 0x00A0(0x0010)(Edit, EditFixedSize, ZeroConstructor, NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FGbxGameSettingData_Enum;
-
-// ScriptStruct GbxGameSettings.GbxGameSettingData_ColorOption
-// 0x0020 (0x0020 - 0x0000)
-struct FGbxGameSettingData_ColorOption final
-{
-public:
-	struct FLinearColor                           Color;                                             // 0x0000(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class FText                                   DisplayName;                                       // 0x0010(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
-};
-DUMPER7_ASSERTS_FGbxGameSettingData_ColorOption;
-
-// ScriptStruct GbxGameSettings.GbxGameSettingData_Color
-// 0x0020 (0x00B0 - 0x0090)
-struct FGbxGameSettingData_Color final : public FGbxGameSettingData_Value
-{
-public:
-	struct FLinearColor                           DefaultValue;                                      // 0x0090(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TArray<struct FGbxGameSettingData_ColorOption> options;                                          // 0x00A0(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FGbxGameSettingData_Color;
 
 // ScriptStruct GbxGameSettings.GbxGameSettingData_Vector2D
 // 0x0010 (0x00A0 - 0x0090)

@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "CoreUObject_structs.hpp"
-#include "CoreUObject_classes.hpp"
 #include "ModelingOperators_structs.hpp"
 #include "InteractiveToolsFramework_classes.hpp"
+#include "CoreUObject_structs.hpp"
+#include "CoreUObject_classes.hpp"
 
 
 namespace SDK
@@ -90,6 +90,31 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUVLayoutProperties;
+
+// Class ModelingOperators.UVLayoutOperatorFactory
+// 0x0168 (0x0190 - 0x0028)
+class alignas(0x10) UUVLayoutOperatorFactory final : public UObject
+{
+public:
+	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class UUVLayoutProperties*                    settings;                                          // 0x0030(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_38[0x158];                                     // 0x0038(0x0158)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("UVLayoutOperatorFactory")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"UVLayoutOperatorFactory")
+	}
+	static class UUVLayoutOperatorFactory* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UUVLayoutOperatorFactory>();
+	}
+};
+DUMPER7_ASSERTS_UUVLayoutOperatorFactory;
 
 // Class ModelingOperators.RecomputeUVsOpFactory
 // 0x0118 (0x0140 - 0x0028)
@@ -171,31 +196,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UUVTexelDensityOperatorFactory;
-
-// Class ModelingOperators.UVLayoutOperatorFactory
-// 0x0168 (0x0190 - 0x0028)
-class alignas(0x10) UUVLayoutOperatorFactory final : public UObject
-{
-public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class UUVLayoutProperties*                    settings;                                          // 0x0030(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_38[0x158];                                     // 0x0038(0x0158)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("UVLayoutOperatorFactory")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"UVLayoutOperatorFactory")
-	}
-	static class UUVLayoutOperatorFactory* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UUVLayoutOperatorFactory>();
-	}
-};
-DUMPER7_ASSERTS_UUVLayoutOperatorFactory;
 
 }
 

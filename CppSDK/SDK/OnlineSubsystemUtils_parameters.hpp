@@ -11,8 +11,8 @@
 #include "Basic.hpp"
 
 #include "OnlineSubsystem_structs.hpp"
-#include "Engine_structs.hpp"
 #include "OnlineSubsystemUtils_structs.hpp"
+#include "Engine_structs.hpp"
 
 
 namespace SDK::Params
@@ -358,6 +358,21 @@ public:
 };
 DUMPER7_ASSERTS_JoinSessionCallbackProxy_JoinSession;
 
+// Function OnlineSubsystemUtils.QuitMatchCallbackProxy.QuitMatch
+// 0x0030 (0x0030 - 0x0000)
+struct QuitMatchCallbackProxy_QuitMatch final
+{
+public:
+	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class APlayerController*                      PlayerController;                                  // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 MatchID;                                           // 0x0010(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EMPMatchOutcome                               Outcome;                                           // 0x0020(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_21[0x3];                                       // 0x0021(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         TurnTimeoutInSeconds;                              // 0x0024(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UQuitMatchCallbackProxy*                ReturnValue;                                       // 0x0028(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_QuitMatchCallbackProxy_QuitMatch;
+
 // Function OnlineSubsystemUtils.LeaderboardBlueprintLibrary.WriteLeaderboardInteger
 // 0x0018 (0x0018 - 0x0000)
 struct LeaderboardBlueprintLibrary_WriteLeaderboardInteger final
@@ -403,52 +418,6 @@ public:
 	class ULogoutCallbackProxy*                   ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_LogoutCallbackProxy_Logout;
-
-// Function OnlineSubsystemUtils.SpectatorBeaconClient.ClientCancelReservationResponse
-// 0x0001 (0x0001 - 0x0000)
-struct SpectatorBeaconClient_ClientCancelReservationResponse final
-{
-public:
-	ESpectatorReservationResult                   ReservationResponse;                               // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_SpectatorBeaconClient_ClientCancelReservationResponse;
-
-// Function OnlineSubsystemUtils.SpectatorBeaconClient.ClientReservationResponse
-// 0x0001 (0x0001 - 0x0000)
-struct SpectatorBeaconClient_ClientReservationResponse final
-{
-public:
-	ESpectatorReservationResult                   ReservationResponse;                               // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_SpectatorBeaconClient_ClientReservationResponse;
-
-// Function OnlineSubsystemUtils.SpectatorBeaconClient.ClientSendReservationUpdates
-// 0x0004 (0x0004 - 0x0000)
-struct SpectatorBeaconClient_ClientSendReservationUpdates final
-{
-public:
-	int32                                         NumRemainingReservations;                          // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_SpectatorBeaconClient_ClientSendReservationUpdates;
-
-// Function OnlineSubsystemUtils.SpectatorBeaconClient.ServerCancelReservationRequest
-// 0x0030 (0x0030 - 0x0000)
-struct SpectatorBeaconClient_ServerCancelReservationRequest final
-{
-public:
-	struct FUniqueNetIdRepl                       Spectator;                                         // 0x0000(0x0030)(ConstParm, Parm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_SpectatorBeaconClient_ServerCancelReservationRequest;
-
-// Function OnlineSubsystemUtils.SpectatorBeaconClient.ServerReservationRequest
-// 0x0098 (0x0098 - 0x0000)
-struct SpectatorBeaconClient_ServerReservationRequest final
-{
-public:
-	class FString                                 SessionId;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FSpectatorReservation                  Reservation;                                       // 0x0010(0x0088)(ConstParm, Parm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_SpectatorBeaconClient_ServerReservationRequest;
 
 // Function OnlineSubsystemUtils.PartyBeaconClient.ClientCancelReservationResponse
 // 0x0001 (0x0001 - 0x0000)
@@ -526,21 +495,6 @@ public:
 };
 DUMPER7_ASSERTS_PartyBeaconClient_ServerUpdateReservationRequest;
 
-// Function OnlineSubsystemUtils.QuitMatchCallbackProxy.QuitMatch
-// 0x0030 (0x0030 - 0x0000)
-struct QuitMatchCallbackProxy_QuitMatch final
-{
-public:
-	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class APlayerController*                      PlayerController;                                  // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 MatchID;                                           // 0x0010(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EMPMatchOutcome                               Outcome;                                           // 0x0020(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21[0x3];                                       // 0x0021(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         TurnTimeoutInSeconds;                              // 0x0024(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UQuitMatchCallbackProxy*                ReturnValue;                                       // 0x0028(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_QuitMatchCallbackProxy_QuitMatch;
-
 // Function OnlineSubsystemUtils.ShowLoginUICallbackProxy.ShowExternalLoginUI
 // 0x0018 (0x0018 - 0x0000)
 struct ShowLoginUICallbackProxy_ShowExternalLoginUI final
@@ -551,6 +505,52 @@ public:
 	class UShowLoginUICallbackProxy*              ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_ShowLoginUICallbackProxy_ShowExternalLoginUI;
+
+// Function OnlineSubsystemUtils.SpectatorBeaconClient.ClientCancelReservationResponse
+// 0x0001 (0x0001 - 0x0000)
+struct SpectatorBeaconClient_ClientCancelReservationResponse final
+{
+public:
+	ESpectatorReservationResult                   ReservationResponse;                               // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_SpectatorBeaconClient_ClientCancelReservationResponse;
+
+// Function OnlineSubsystemUtils.SpectatorBeaconClient.ClientReservationResponse
+// 0x0001 (0x0001 - 0x0000)
+struct SpectatorBeaconClient_ClientReservationResponse final
+{
+public:
+	ESpectatorReservationResult                   ReservationResponse;                               // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_SpectatorBeaconClient_ClientReservationResponse;
+
+// Function OnlineSubsystemUtils.SpectatorBeaconClient.ClientSendReservationUpdates
+// 0x0004 (0x0004 - 0x0000)
+struct SpectatorBeaconClient_ClientSendReservationUpdates final
+{
+public:
+	int32                                         NumRemainingReservations;                          // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_SpectatorBeaconClient_ClientSendReservationUpdates;
+
+// Function OnlineSubsystemUtils.SpectatorBeaconClient.ServerCancelReservationRequest
+// 0x0030 (0x0030 - 0x0000)
+struct SpectatorBeaconClient_ServerCancelReservationRequest final
+{
+public:
+	struct FUniqueNetIdRepl                       Spectator;                                         // 0x0000(0x0030)(ConstParm, Parm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_SpectatorBeaconClient_ServerCancelReservationRequest;
+
+// Function OnlineSubsystemUtils.SpectatorBeaconClient.ServerReservationRequest
+// 0x0098 (0x0098 - 0x0000)
+struct SpectatorBeaconClient_ServerReservationRequest final
+{
+public:
+	class FString                                 SessionId;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FSpectatorReservation                  Reservation;                                       // 0x0010(0x0088)(ConstParm, Parm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_SpectatorBeaconClient_ServerReservationRequest;
 
 // Function OnlineSubsystemUtils.TurnBasedBlueprintLibrary.GetIsMyTurn
 // 0x0028 (0x0028 - 0x0000)

@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
+#include "GameplayDebugger_structs.hpp"
 #include "DeveloperSettings_classes.hpp"
 #include "Engine_classes.hpp"
-#include "GameplayDebugger_structs.hpp"
 #include "CoreUObject_classes.hpp"
 #include "InputCore_structs.hpp"
 

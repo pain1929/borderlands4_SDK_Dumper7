@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "OakGame_structs.hpp"
 #include "Engine_classes.hpp"
+#include "OakGame_structs.hpp"
 
 
 namespace SDK

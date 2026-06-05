@@ -10,13 +10,13 @@
 
 #include "Basic.hpp"
 
-#include "GbxAudio_structs.hpp"
 #include "GbxNexus_structs.hpp"
 #include "GbxEngine_structs.hpp"
-#include "CoreUObject_structs.hpp"
 #include "GbxAI_structs.hpp"
 #include "GbxGame_structs.hpp"
+#include "CoreUObject_structs.hpp"
 #include "GameplayTags_structs.hpp"
+#include "GbxAudio_structs.hpp"
 
 
 namespace SDK
@@ -360,21 +360,27 @@ enum class EWeaponTriggerFeedbackMode : uint8
 	EWeaponTriggerFeedbackMode_MAX           = 5,
 };
 
-// ScriptStruct GbxWeapon.AIWantsToFireWeaponValueResolver
-// 0x0000 (0x0008 - 0x0008)
-struct FAIWantsToFireWeaponValueResolver final : public FAttributeValueResolver
-{
-};
-DUMPER7_ASSERTS_FAIWantsToFireWeaponValueResolver;
-
-// ScriptStruct GbxWeapon.GbxBrainAspect_CanUseWeapon
-// 0x0010 (0x00E8 - 0x00D8)
-struct FGbxBrainAspect_CanUseWeapon final : public FGbxBrainAspect
+// ScriptStruct GbxWeapon.GbxBrainTaskSettings_Hide
+// 0x03B8 (0x0550 - 0x0198)
+struct FGbxBrainTaskSettings_Hide final : public FGbxBrainTaskSettings_CompositeQuery
 {
 public:
-	uint8                                         Pad_D8[0x10];                                      // 0x00D8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGbxParam                              target;                                            // 0x0198(0x0038)(Edit, NativeAccessSpecifierPublic)
+	struct FGpsQueryRunData                       HidingSpotQuery;                                   // 0x01D0(0x0278)(Edit, NativeAccessSpecifierPublic)
+	bool                                          bFaceTargetWhileMoving;                            // 0x0448(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bShootTargetWhileMoving;                           // 0x0449(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bFaceTargetWhileHiding;                            // 0x044A(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_44B[0x5];                                      // 0x044B(0x0005)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxParam                              HideDuration;                                      // 0x0450(0x0038)(Edit, NativeAccessSpecifierPublic)
+	bool                                          bUseHideDuration;                                  // 0x0488(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUseHideAction;                                    // 0x0489(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_48A[0x6];                                      // 0x048A(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxTrickRef                           HideAction;                                        // 0x0490(0x0018)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FGbxParam                              HideActionCooldown;                                // 0x04A8(0x0038)(Edit, NativeAccessSpecifierPublic)
+	struct FGbxParam                              HideActionCount;                                   // 0x04E0(0x0038)(Edit, AdvancedDisplay, NativeAccessSpecifierPublic)
+	struct FGbxParam                              HideActionPlayRate;                                // 0x0518(0x0038)(Edit, AdvancedDisplay, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FGbxBrainAspect_CanUseWeapon;
+DUMPER7_ASSERTS_FGbxBrainTaskSettings_Hide;
 
 // ScriptStruct GbxWeapon.ActiveWeaponSlotData
 // 0x0020 (0x0020 - 0x0000)
@@ -385,6 +391,78 @@ public:
 	FGameDataHandleProperty_                      AccuracyPool;                                      // 0x0008(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FActiveWeaponSlotData;
+
+// ScriptStruct GbxWeapon.CameraWeaponData
+// 0x0138 (0x0138 - 0x0000)
+struct alignas(0x08) FCameraWeaponData final
+{
+public:
+	uint8                                         Pad_0[0x138];                                      // 0x0000(0x0138)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FCameraWeaponData;
+
+// ScriptStruct GbxWeapon.WeaponAttributeContextResolver
+// 0x0030 (0x0038 - 0x0008)
+struct FWeaponAttributeContextResolver : public FAttributeContextResolver
+{
+public:
+	TSoftClassPtr<class UClass>                   BehaviorTypeToFurtherResolveTo;                    // 0x0008(0x0028)(Edit, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint32                                        usemodebitmask;                                    // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_34[0x4];                                       // 0x0034(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FWeaponAttributeContextResolver;
+
+// ScriptStruct GbxWeapon.ActiveWeaponSlot
+// 0x0170 (0x0170 - 0x0000)
+struct FActiveWeaponSlot final
+{
+public:
+	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	class AWeapon*                                Weapon;                                            // 0x0020(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AWeapon*                                PendingWeapon;                                     // 0x0028(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class AWeapon*                                ClientPredictedPendingWeapon;                      // 0x0030(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_38[0x138];                                     // 0x0038(0x0138)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FActiveWeaponSlot;
+
+// ScriptStruct GbxWeapon.ActiveWeaponsState
+// 0x0208 (0x0208 - 0x0000)
+struct FActiveWeaponsState
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void(class AWeapon* EventWeapon, bool bAutoReload)> OnWeaponReloadStarted; // 0x0008(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void(class AWeapon* EventWeapon, bool bCompleted)> OnWeaponReloadEnded; // 0x0030(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_40[0x18];                                      // 0x0040(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void(bool bRestricted)> OnWeaponRestrictionChanged;                     // 0x0058(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_68[0x38];                                      // 0x0068(0x0038)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FActiveWeaponSlot>              Slots;                                             // 0x00A0(0x0010)(ZeroConstructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_B0[0x158];                                     // 0x00B0(0x0158)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FActiveWeaponsState;
+
+// ScriptStruct GbxWeapon.AIWantsToFireWeaponValueResolver
+// 0x0000 (0x0008 - 0x0008)
+struct FAIWantsToFireWeaponValueResolver final : public FAttributeValueResolver
+{
+};
+DUMPER7_ASSERTS_FAIWantsToFireWeaponValueResolver;
+
+// ScriptStruct GbxWeapon.AIWeaponUserState
+// 0x01F0 (0x01F0 - 0x0000)
+struct FAIWeaponUserState final
+{
+public:
+	TMulticastInlineDelegate<void()>              OnWeaponReloadStarted;                             // 0x0000(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_10[0x30];                                      // 0x0010(0x0030)(Fixing Size After Last Property [ Dumper-7 ])
+	class AActor*                                 OwnerActor;                                        // 0x0040(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TScriptInterface<class IAIWeaponUser>         owner;                                             // 0x0048(0x0010)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_58[0x30];                                      // 0x0058(0x0030)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxAITicketUseData                    AIWeaponUseTicket;                                 // 0x0088(0x00B8)(NativeAccessSpecifierPrivate)
+	uint8                                         Pad_140[0xB0];                                     // 0x0140(0x00B0)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAIWeaponUserState;
 
 // ScriptStruct GbxWeapon.AIWeaponUseSettings
 // 0x04C0 (0x04C0 - 0x0000)
@@ -434,134 +512,6 @@ public:
 };
 DUMPER7_ASSERTS_FAIWeaponUseSettings;
 
-// ScriptStruct GbxWeapon.GpsGeneratorSettings_WeaponTargetLocks
-// 0x0008 (0x0048 - 0x0040)
-struct FGpsGeneratorSettings_WeaponTargetLocks final : public FGpsGeneratorSettings
-{
-public:
-	EWeaponTargetLockContext                      SourceContext;                                     // 0x0040(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	EWeaponTargetLockChannel                      SourceChannel;                                     // 0x0041(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_42[0x6];                                       // 0x0042(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGpsGeneratorSettings_WeaponTargetLocks;
-
-// ScriptStruct GbxWeapon.ActiveWeaponSlot
-// 0x0170 (0x0170 - 0x0000)
-struct FActiveWeaponSlot final
-{
-public:
-	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	class AWeapon*                                Weapon;                                            // 0x0020(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class AWeapon*                                PendingWeapon;                                     // 0x0028(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class AWeapon*                                ClientPredictedPendingWeapon;                      // 0x0030(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_38[0x138];                                     // 0x0038(0x0138)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FActiveWeaponSlot;
-
-// ScriptStruct GbxWeapon.ActiveWeaponsState
-// 0x0208 (0x0208 - 0x0000)
-struct FActiveWeaponsState
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TMulticastInlineDelegate<void(class AWeapon* EventWeapon, bool bAutoReload)> OnWeaponReloadStarted; // 0x0008(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_18[0x18];                                      // 0x0018(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	TMulticastInlineDelegate<void(class AWeapon* EventWeapon, bool bCompleted)> OnWeaponReloadEnded; // 0x0030(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_40[0x18];                                      // 0x0040(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	TMulticastInlineDelegate<void(bool bRestricted)> OnWeaponRestrictionChanged;                     // 0x0058(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_68[0x38];                                      // 0x0068(0x0038)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FActiveWeaponSlot>              Slots;                                             // 0x00A0(0x0010)(ZeroConstructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_B0[0x158];                                     // 0x00B0(0x0158)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FActiveWeaponsState;
-
-// ScriptStruct GbxWeapon.WeaponBehaviorDef
-// 0x0028 (0x0030 - 0x0008)
-struct FWeaponBehaviorDef : public FGbxHasStructType
-{
-public:
-	TSoftClassPtr<class UClass>                   BehaviorClass;                                     // 0x0008(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FWeaponBehaviorDef;
-
-// ScriptStruct GbxWeapon.WeaponBehaviorDef_Use
-// 0x0060 (0x0090 - 0x0030)
-struct FWeaponBehaviorDef_Use : public FWeaponBehaviorDef
-{
-public:
-	uint8                                         UsedSwitchModeOption;                              // 0x0030(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         bClearUseInputWhenSwitchingModes : 1;              // 0x0031(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         bSwitchModeAfterEveryUse : 1;                      // 0x0031(0x0001)(BitIndex: 0x01, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         bActivateModeWhenZoomed : 1;                       // 0x0031(0x0001)(BitIndex: 0x02, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         bPlaySwitchAnimationOnEquip : 1;                   // 0x0031(0x0001)(BitIndex: 0x03, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         bUseAnimationSwitchModeTime : 1;                   // 0x0031(0x0001)(BitIndex: 0x04, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         bUseBurstTime : 1;                                 // 0x0031(0x0001)(BitIndex: 0x05, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         bUseWeaponSpread : 1;                              // 0x0031(0x0001)(BitIndex: 0x06, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
-	uint8                                         Pad_32[0x1E];                                      // 0x0032(0x001E)(Fixing Size After Last Property [ Dumper-7 ])
-	FGameDataHandleProperty_                      crosshair;                                         // 0x0050(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	FGameDataHandleProperty_                      ZoomedCrosshair;                                   // 0x0068(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FText                                   UseModeText;                                       // 0x0080(0x0010)(Edit, DisableEditOnInstance, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FWeaponBehaviorDef_Use;
-
-// ScriptStruct GbxWeapon.WeaponBehaviorDef_Fire
-// 0x0248 (0x02D8 - 0x0090)
-struct FWeaponBehaviorDef_Fire : public FWeaponBehaviorDef_Use
-{
-public:
-	int32                                         AutomaticBurstCount;                               // 0x0090(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         BurstFireDelay;                                    // 0x0094(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class FName>                           FireSockets;                                       // 0x0098(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, NativeAccessSpecifierPublic)
-	float                                         MinFireRateScale;                                  // 0x00A8(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MinFireRatePercentToFire;                          // 0x00AC(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSoftObjectPtr<class UCurveFloat>             FireRateCurve;                                     // 0x00B0(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ShotAmmoCost;                                      // 0x00D8(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bConsumeClip;                                      // 0x00DC(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_DD[0x3];                                       // 0x00DD(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         BurstAccuracyImpulseScale;                         // 0x00E0(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_E4[0x4];                                       // 0x00E4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	FGameDataHandleProperty_                      DamageType;                                        // 0x00E8(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FDamageSourceContainer                 DamageSource;                                      // 0x0100(0x0040)(Edit, DisableEditOnInstance, NativeAccessSpecifierPublic)
-	struct FDamageTags                            DamageTags;                                        // 0x0140(0x0020)(Edit, DisableEditOnInstance, NativeAccessSpecifierPublic)
-	FGameDataHandleProperty_                      Recoil;                                            // 0x0160(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FForceSelection                        ImpactForce;                                       // 0x0178(0x0048)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPublic)
-	struct FImpactEffectSelection                 ImpactEffect;                                      // 0x01C0(0x0018)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPublic)
-	TSoftObjectPtr<class UCurveFloat>             ShotStrengthDamageCurve;                           // 0x01D8(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSoftObjectPtr<class UCurveFloat>             ShotStrengthDamageRadiusCurve;                     // 0x0200(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSoftObjectPtr<class UCurveFloat>             ShotStrengthImpactForceCurve;                      // 0x0228(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	FGameDataHandleProperty_                      FireFeedback;                                      // 0x0250(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	FGameDataHandleProperty_                      FireRateFeedback;                                  // 0x0268(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   FeedbackSocket;                                    // 0x0280(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSoftObjectPtr<class UWeaponTriggerFeedback>  ReactiveTriggerSettings;                           // 0x0288(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bAutoBurst;                                        // 0x02B0(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bFullFireSocketCycle;                              // 0x02B1(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bLockOntoTarget;                                   // 0x02B2(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUseShotStrength;                                  // 0x02B3(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bLoopingFireFeedback;                              // 0x02B4(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bPlayFeedbackAtLocation;                           // 0x02B5(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bPlayFeedbackWithFireRate;                         // 0x02B6(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bNoRicochet;                                       // 0x02B7(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bCanSimulateShotsOnClient;                         // 0x02B8(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bForceEmptyReload;                                 // 0x02B9(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2BA[0x1E];                                     // 0x02BA(0x001E)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FWeaponBehaviorDef_Fire;
-
-// ScriptStruct GbxWeapon.AIWeaponUserState
-// 0x01F0 (0x01F0 - 0x0000)
-struct FAIWeaponUserState final
-{
-public:
-	TMulticastInlineDelegate<void()>              OnWeaponReloadStarted;                             // 0x0000(0x0010)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_10[0x30];                                      // 0x0010(0x0030)(Fixing Size After Last Property [ Dumper-7 ])
-	class AActor*                                 OwnerActor;                                        // 0x0040(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TScriptInterface<class IAIWeaponUser>         owner;                                             // 0x0048(0x0010)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_58[0x30];                                      // 0x0058(0x0030)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxAITicketUseData                    AIWeaponUseTicket;                                 // 0x0088(0x00B8)(NativeAccessSpecifierPrivate)
-	uint8                                         Pad_140[0xB0];                                     // 0x0140(0x00B0)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAIWeaponUserState;
-
 // ScriptStruct GbxWeapon.CameraModeBehavior_WeaponLook
 // 0x0008 (0x0098 - 0x0090)
 struct FCameraModeBehavior_WeaponLook : public FCameraModeBehavior_Look
@@ -571,15 +521,6 @@ public:
 	float                                         CurrentPitchSnap;                                  // 0x0094(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FCameraModeBehavior_WeaponLook;
-
-// ScriptStruct GbxWeapon.CameraWeaponData
-// 0x0138 (0x0138 - 0x0000)
-struct alignas(0x08) FCameraWeaponData final
-{
-public:
-	uint8                                         Pad_0[0x138];                                      // 0x0000(0x0138)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FCameraWeaponData;
 
 // ScriptStruct GbxWeapon.CrosshairDef
 // 0x0010 (0x0028 - 0x0018)
@@ -603,6 +544,15 @@ struct FGbxBrainAspectSettings_CanUseWeapon final : public FGbxBrainAspectSettin
 {
 };
 DUMPER7_ASSERTS_FGbxBrainAspectSettings_CanUseWeapon;
+
+// ScriptStruct GbxWeapon.GbxBrainAspect_CanUseWeapon
+// 0x0010 (0x00E8 - 0x00D8)
+struct FGbxBrainAspect_CanUseWeapon final : public FGbxBrainAspect
+{
+public:
+	uint8                                         Pad_D8[0x10];                                      // 0x00D8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxBrainAspect_CanUseWeapon;
 
 // ScriptStruct GbxWeapon.GbxBrainAspectSettings_ReloadWeapon
 // 0x0070 (0x00F0 - 0x0080)
@@ -644,7 +594,7 @@ public:
 DUMPER7_ASSERTS_FGbxBrainAspect_UseWeapon;
 
 // ScriptStruct GbxWeapon.GbxBrainTaskSettings_CoverAttack
-// 0x0358 (0x04F0 - 0x0198)
+// 0x03F0 (0x0588 - 0x0198)
 struct FGbxBrainTaskSettings_CoverAttack final : public FGbxBrainTaskSettings_CompositeQuery
 {
 public:
@@ -657,31 +607,9 @@ public:
 	FGbxDefPtrProperty_                           TakeCoverDialogEvent;                              // 0x02F0(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	EGbxBrainRotationPreset                       RotationWhileMoving;                               // 0x0308(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	uint8                                         Pad_309[0x7];                                      // 0x0309(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGpsQueryRunData                       Query;                                             // 0x0310(0x01E0)(Edit, NativeAccessSpecifierPrivate)
+	struct FGpsQueryRunData                       Query;                                             // 0x0310(0x0278)(Edit, NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FGbxBrainTaskSettings_CoverAttack;
-
-// ScriptStruct GbxWeapon.GbxBrainTaskSettings_Hide
-// 0x0320 (0x04B8 - 0x0198)
-struct FGbxBrainTaskSettings_Hide final : public FGbxBrainTaskSettings_CompositeQuery
-{
-public:
-	struct FGbxParam                              target;                                            // 0x0198(0x0038)(Edit, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       HidingSpotQuery;                                   // 0x01D0(0x01E0)(Edit, NativeAccessSpecifierPublic)
-	bool                                          bFaceTargetWhileMoving;                            // 0x03B0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bShootTargetWhileMoving;                           // 0x03B1(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bFaceTargetWhileHiding;                            // 0x03B2(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3B3[0x5];                                      // 0x03B3(0x0005)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxParam                              HideDuration;                                      // 0x03B8(0x0038)(Edit, NativeAccessSpecifierPublic)
-	bool                                          bUseHideDuration;                                  // 0x03F0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUseHideAction;                                    // 0x03F1(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3F2[0x6];                                      // 0x03F2(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxTrickRef                           HideAction;                                        // 0x03F8(0x0018)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FGbxParam                              HideActionCooldown;                                // 0x0410(0x0038)(Edit, NativeAccessSpecifierPublic)
-	struct FGbxParam                              HideActionCount;                                   // 0x0448(0x0038)(Edit, AdvancedDisplay, NativeAccessSpecifierPublic)
-	struct FGbxParam                              HideActionPlayRate;                                // 0x0480(0x0038)(Edit, AdvancedDisplay, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxBrainTaskSettings_Hide;
 
 // ScriptStruct GbxWeapon.GbxBrainTaskSettings_Wait
 // 0x0550 (0x06E8 - 0x0198)
@@ -705,7 +633,7 @@ public:
 DUMPER7_ASSERTS_FGbxBrainTaskSettings_Wait;
 
 // ScriptStruct GbxWeapon.GbxBrainTaskSettings_WeaponAttack
-// 0x06E0 (0x0878 - 0x0198)
+// 0x0778 (0x0910 - 0x0198)
 struct FGbxBrainTaskSettings_WeaponAttack final : public FGbxBrainTaskSettings_CompositeQuery
 {
 public:
@@ -715,13 +643,13 @@ public:
 	EGbxBrainRotationPreset                       RotationWhileMoving;                               // 0x01D2(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	EGbxBrainRotationPreset                       RotationWhileStill;                                // 0x01D3(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	uint8                                         Pad_1D4[0x4];                                      // 0x01D4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGpsQueryRunData                       Query;                                             // 0x01D8(0x01E0)(Edit, NativeAccessSpecifierPrivate)
-	struct FAIWeaponUseSettings                   AIWeaponOverrides;                                 // 0x03B8(0x04C0)(Edit, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FGpsQueryRunData                       Query;                                             // 0x01D8(0x0278)(Edit, NativeAccessSpecifierPrivate)
+	struct FAIWeaponUseSettings                   AIWeaponOverrides;                                 // 0x0450(0x04C0)(Edit, NoDestructor, NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FGbxBrainTaskSettings_WeaponAttack;
 
 // ScriptStruct GbxWeapon.GbxBrainTaskSettings_WeaponAttack_v2
-// 0x0F48 (0x10E0 - 0x0198)
+// 0x11A8 (0x1340 - 0x0198)
 struct FGbxBrainTaskSettings_WeaponAttack_v2 final : public FGbxBrainTaskSettings_CompositeQuery
 {
 public:
@@ -748,10 +676,10 @@ public:
 	struct FGbxParam                              BackupStartRange;                                  // 0x08B8(0x0038)(Edit, NativeAccessSpecifierPublic)
 	struct FGbxParam                              BackupCooldown;                                    // 0x08F0(0x0038)(Edit, NativeAccessSpecifierPublic)
 	struct FGbxParam                              WaitForTargetTime;                                 // 0x0928(0x0038)(Edit, NativeAccessSpecifierPublic)
-	struct FGpsQueryRunData                       SmthSmartQuery;                                    // 0x0960(0x01E0)(NativeAccessSpecifierPrivate)
-	struct FGpsQueryRunData                       AdjustQuery;                                       // 0x0B40(0x01E0)(NativeAccessSpecifierPrivate)
-	struct FGpsQueryRunData                       BackupQuery;                                       // 0x0D20(0x01E0)(NativeAccessSpecifierPrivate)
-	struct FGpsQueryRunData                       BoundQuery;                                        // 0x0F00(0x01E0)(NativeAccessSpecifierPrivate)
+	struct FGpsQueryRunData                       SmthSmartQuery;                                    // 0x0960(0x0278)(NativeAccessSpecifierPrivate)
+	struct FGpsQueryRunData                       AdjustQuery;                                       // 0x0BD8(0x0278)(NativeAccessSpecifierPrivate)
+	struct FGpsQueryRunData                       BackupQuery;                                       // 0x0E50(0x0278)(NativeAccessSpecifierPrivate)
+	struct FGpsQueryRunData                       BoundQuery;                                        // 0x10C8(0x0278)(NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FGbxBrainTaskSettings_WeaponAttack_v2;
 
@@ -828,6 +756,17 @@ public:
 	uint8                                         Pad_418[0x390];                                    // 0x0418(0x0390)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGpsGenerator_TargetingOwner;
+
+// ScriptStruct GbxWeapon.GpsGeneratorSettings_WeaponTargetLocks
+// 0x0008 (0x0048 - 0x0040)
+struct FGpsGeneratorSettings_WeaponTargetLocks final : public FGpsGeneratorSettings
+{
+public:
+	EWeaponTargetLockContext                      SourceContext;                                     // 0x0040(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	EWeaponTargetLockChannel                      SourceChannel;                                     // 0x0041(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_42[0x6];                                       // 0x0042(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGpsGeneratorSettings_WeaponTargetLocks;
 
 // ScriptStruct GbxWeapon.GpsGenerator_WeaponTargetLocks
 // 0x0390 (0x07A8 - 0x0418)
@@ -944,17 +883,6 @@ public:
 };
 DUMPER7_ASSERTS_FWeaponAmmoChamberBoneControl;
 
-// ScriptStruct GbxWeapon.WeaponAttributeContextResolver
-// 0x0030 (0x0038 - 0x0008)
-struct FWeaponAttributeContextResolver : public FAttributeContextResolver
-{
-public:
-	TSoftClassPtr<class UClass>                   BehaviorTypeToFurtherResolveTo;                    // 0x0008(0x0028)(Edit, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint32                                        usemodebitmask;                                    // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_34[0x4];                                       // 0x0034(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FWeaponAttributeContextResolver;
-
 // ScriptStruct GbxWeapon.UseModeAttributeEffects
 // 0x0018 (0x0018 - 0x0000)
 struct FUseModeAttributeEffects final
@@ -1033,23 +961,6 @@ public:
 };
 DUMPER7_ASSERTS_FWeaponAudioProviderRTPCData;
 
-// ScriptStruct GbxWeapon.WeaponAudioBodyLoop
-// 0x0070 (0x0070 - 0x0000)
-struct alignas(0x08) FWeaponAudioBodyLoop final
-{
-public:
-	int32                                         ActiveStates;                                      // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ModeMask;                                          // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	FGbxDefPtrProperty_                           LoopEvent;                                         // 0x0008(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	FGbxDefPtrProperty_                           StopEvent;                                         // 0x0020(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   socket;                                            // 0x0038(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUseEmitterTag;                                    // 0x0040(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_41[0x3];                                       // 0x0041(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	class FName                                   EmitterTag;                                        // 0x0044(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4C[0x24];                                      // 0x004C(0x0024)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FWeaponAudioBodyLoop;
-
 // ScriptStruct GbxWeapon.WeaponShellCasingAudioParameters
 // 0x0050 (0x0050 - 0x0000)
 struct alignas(0x08) FWeaponShellCasingAudioParameters final
@@ -1080,6 +991,23 @@ public:
 	uint8                                         Pad_48[0x8];                                       // 0x0048(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FWeaponShellCasingAudioParameters;
+
+// ScriptStruct GbxWeapon.WeaponAudioBodyLoop
+// 0x0070 (0x0070 - 0x0000)
+struct alignas(0x08) FWeaponAudioBodyLoop final
+{
+public:
+	int32                                         ActiveStates;                                      // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ModeMask;                                          // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	FGbxDefPtrProperty_                           LoopEvent;                                         // 0x0008(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	FGbxDefPtrProperty_                           StopEvent;                                         // 0x0020(0x0018)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   socket;                                            // 0x0038(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUseEmitterTag;                                    // 0x0040(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_41[0x3];                                       // 0x0041(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	class FName                                   EmitterTag;                                        // 0x0044(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4C[0x24];                                      // 0x004C(0x0024)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FWeaponAudioBodyLoop;
 
 // ScriptStruct GbxWeapon.WeaponAudioHoverParams
 // 0x0048 (0x0048 - 0x0000)
@@ -1172,6 +1100,15 @@ public:
 };
 DUMPER7_ASSERTS_FWeaponAudioProviderDef;
 
+// ScriptStruct GbxWeapon.WeaponBehaviorDef
+// 0x0028 (0x0030 - 0x0008)
+struct FWeaponBehaviorDef : public FGbxHasStructType
+{
+public:
+	TSoftClassPtr<class UClass>                   BehaviorClass;                                     // 0x0008(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FWeaponBehaviorDef;
+
 // ScriptStruct GbxWeapon.WeaponBehaviorDef_Ammo
 // 0x00B0 (0x00E0 - 0x0030)
 struct FWeaponBehaviorDef_Ammo : public FWeaponBehaviorDef
@@ -1199,6 +1136,69 @@ public:
 	TArray<FGameDataHandleProperty_>              Modifiers;                                         // 0x0038(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FWeaponBehaviorDef_DamageModifier;
+
+// ScriptStruct GbxWeapon.WeaponBehaviorDef_Use
+// 0x0060 (0x0090 - 0x0030)
+struct FWeaponBehaviorDef_Use : public FWeaponBehaviorDef
+{
+public:
+	uint8                                         UsedSwitchModeOption;                              // 0x0030(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         bClearUseInputWhenSwitchingModes : 1;              // 0x0031(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         bSwitchModeAfterEveryUse : 1;                      // 0x0031(0x0001)(BitIndex: 0x01, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         bActivateModeWhenZoomed : 1;                       // 0x0031(0x0001)(BitIndex: 0x02, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         bPlaySwitchAnimationOnEquip : 1;                   // 0x0031(0x0001)(BitIndex: 0x03, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         bUseAnimationSwitchModeTime : 1;                   // 0x0031(0x0001)(BitIndex: 0x04, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         bUseBurstTime : 1;                                 // 0x0031(0x0001)(BitIndex: 0x05, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         bUseWeaponSpread : 1;                              // 0x0031(0x0001)(BitIndex: 0x06, PropSize: 0x0001 (Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
+	uint8                                         Pad_32[0x1E];                                      // 0x0032(0x001E)(Fixing Size After Last Property [ Dumper-7 ])
+	FGameDataHandleProperty_                      crosshair;                                         // 0x0050(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	FGameDataHandleProperty_                      ZoomedCrosshair;                                   // 0x0068(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FText                                   UseModeText;                                       // 0x0080(0x0010)(Edit, DisableEditOnInstance, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FWeaponBehaviorDef_Use;
+
+// ScriptStruct GbxWeapon.WeaponBehaviorDef_Fire
+// 0x0248 (0x02D8 - 0x0090)
+struct FWeaponBehaviorDef_Fire : public FWeaponBehaviorDef_Use
+{
+public:
+	int32                                         AutomaticBurstCount;                               // 0x0090(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         BurstFireDelay;                                    // 0x0094(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class FName>                           FireSockets;                                       // 0x0098(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, NativeAccessSpecifierPublic)
+	float                                         MinFireRateScale;                                  // 0x00A8(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MinFireRatePercentToFire;                          // 0x00AC(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UCurveFloat>             FireRateCurve;                                     // 0x00B0(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ShotAmmoCost;                                      // 0x00D8(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bConsumeClip;                                      // 0x00DC(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_DD[0x3];                                       // 0x00DD(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         BurstAccuracyImpulseScale;                         // 0x00E0(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_E4[0x4];                                       // 0x00E4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	FGameDataHandleProperty_                      DamageType;                                        // 0x00E8(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FDamageSourceContainer                 DamageSource;                                      // 0x0100(0x0040)(Edit, DisableEditOnInstance, NativeAccessSpecifierPublic)
+	struct FDamageTags                            DamageTags;                                        // 0x0140(0x0020)(Edit, DisableEditOnInstance, NativeAccessSpecifierPublic)
+	FGameDataHandleProperty_                      Recoil;                                            // 0x0160(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FForceSelection                        ImpactForce;                                       // 0x0178(0x0048)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPublic)
+	struct FImpactEffectSelection                 ImpactEffect;                                      // 0x01C0(0x0018)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UCurveFloat>             ShotStrengthDamageCurve;                           // 0x01D8(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UCurveFloat>             ShotStrengthDamageRadiusCurve;                     // 0x0200(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UCurveFloat>             ShotStrengthImpactForceCurve;                      // 0x0228(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	FGameDataHandleProperty_                      FireFeedback;                                      // 0x0250(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	FGameDataHandleProperty_                      FireRateFeedback;                                  // 0x0268(0x0018)(Edit, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   FeedbackSocket;                                    // 0x0280(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UWeaponTriggerFeedback>  ReactiveTriggerSettings;                           // 0x0288(0x0028)(Edit, DisableEditOnInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bAutoBurst;                                        // 0x02B0(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bFullFireSocketCycle;                              // 0x02B1(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bLockOntoTarget;                                   // 0x02B2(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUseShotStrength;                                  // 0x02B3(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bLoopingFireFeedback;                              // 0x02B4(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bPlayFeedbackAtLocation;                           // 0x02B5(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bPlayFeedbackWithFireRate;                         // 0x02B6(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bNoRicochet;                                       // 0x02B7(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bCanSimulateShotsOnClient;                         // 0x02B8(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bForceEmptyReload;                                 // 0x02B9(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2BA[0x1E];                                     // 0x02BA(0x001E)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FWeaponBehaviorDef_Fire;
 
 // ScriptStruct GbxWeapon.WeaponRecoilDef
 // 0x00A0 (0x00B8 - 0x0018)

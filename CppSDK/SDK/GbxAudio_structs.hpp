@@ -159,158 +159,6 @@ enum class EWwiseValidationSeverity : uint8
 	EWwiseValidationSeverity_MAX             = 3,
 };
 
-// ScriptStruct GbxAudio.GbxAudioEmitterSource
-// 0x0080 (0x0080 - 0x0000)
-struct FGbxAudioEmitterSource final
-{
-public:
-	struct FTransform                             Transform;                                         // 0x0000(0x0060)(Edit, BlueprintVisible, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Gain;                                              // 0x0060(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Radius;                                            // 0x0064(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bScaleRadiusToActor;                               // 0x0068(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bOverrideProviderSocket;                           // 0x0069(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_6A[0x2];                                       // 0x006A(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	class FName                                   socket;                                            // 0x006C(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_74[0xC];                                       // 0x0074(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxAudioEmitterSource;
-
-// ScriptStruct GbxAudio.GbxAudioNodeAspectSettings
-// 0x0000 (0x0038 - 0x0038)
-struct FGbxAudioNodeAspectSettings : public FGbxGraphNodeSettings
-{
-};
-DUMPER7_ASSERTS_FGbxAudioNodeAspectSettings;
-
-// ScriptStruct GbxAudio.GbxAudioNodeAspectSettings_Action
-// 0x0000 (0x0038 - 0x0038)
-struct FGbxAudioNodeAspectSettings_Action : public FGbxAudioNodeAspectSettings
-{
-};
-DUMPER7_ASSERTS_FGbxAudioNodeAspectSettings_Action;
-
-// ScriptStruct GbxAudio.GbxAudioNodeAspectSettings_SpawnEmitter
-// 0x00A8 (0x00E0 - 0x0038)
-struct FGbxAudioNodeAspectSettings_SpawnEmitter final : public FGbxAudioNodeAspectSettings_Action
-{
-public:
-	EAudioGraphEmitterSpawnFrequency              SpawnFrequency;                                    // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   socket;                                            // 0x003C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_44[0xC];                                       // 0x0044(0x000C)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxAudioEmitterSource                 EmitterSource;                                     // 0x0050(0x0080)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	bool                                          bAttached;                                         // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_D1[0xF];                                       // 0x00D1(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxAudioNodeAspectSettings_SpawnEmitter;
-
-// ScriptStruct GbxAudio.WwiseObjectDef
-// 0x0028 (0x0040 - 0x0018)
-struct FWwiseObjectDef : public FGbxDef
-{
-public:
-	class FName                                   WwiseName;                                         // 0x0018(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   WorkUnit;                                          // 0x0020(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGuid                                  Guid;                                              // 0x0028(0x0010)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint32                                        ShortID;                                           // 0x0038(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FWwiseObjectDef;
-
-// ScriptStruct GbxAudio.WwiseEventDef
-// 0x0020 (0x0060 - 0x0040)
-struct FWwiseEventDef final : public FWwiseObjectDef
-{
-public:
-	bool                                          bIsSimple;                                         // 0x0040(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsLooping;                                        // 0x0041(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsVoice;                                          // 0x0042(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bCanEcho;                                          // 0x0043(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FFloatInterval                         DurationRange;                                     // 0x0044(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxAttenuationRadius;                              // 0x004C(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_50[0x10];                                      // 0x0050(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FWwiseEventDef;
-
-// ScriptStruct GbxAudio.GbxAudioNodeAspectState
-// 0x0000 (0x0050 - 0x0050)
-struct FGbxAudioNodeAspectState : public FGbxGraphNodeState
-{
-};
-DUMPER7_ASSERTS_FGbxAudioNodeAspectState;
-
-// ScriptStruct GbxAudio.GbxAudioNodeAspectState_Data
-// 0x0000 (0x0050 - 0x0050)
-struct FGbxAudioNodeAspectState_Data : public FGbxAudioNodeAspectState
-{
-};
-DUMPER7_ASSERTS_FGbxAudioNodeAspectState_Data;
-
-// ScriptStruct GbxAudio.GbxAudioNodeAspectState_SetParam
-// 0x00B0 (0x0100 - 0x0050)
-struct FGbxAudioNodeAspectState_SetParam final : public FGbxAudioNodeAspectState_Data
-{
-public:
-	uint8                                         Pad_50[0xB0];                                      // 0x0050(0x00B0)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxAudioNodeAspectState_SetParam;
-
-// ScriptStruct GbxAudio.GbxAudioAcousticsDataProvider
-// 0x0000 (0x0008 - 0x0008)
-struct FGbxAudioAcousticsDataProvider : public FGbxHasStructType
-{
-};
-DUMPER7_ASSERTS_FGbxAudioAcousticsDataProvider;
-
-// ScriptStruct GbxAudio.GbxAudioNodeSettings
-// 0x0000 (0x0038 - 0x0038)
-struct FGbxAudioNodeSettings : public FGbxGraphNodeSettings
-{
-};
-DUMPER7_ASSERTS_FGbxAudioNodeSettings;
-
-// ScriptStruct GbxAudio.GbxAudioGraphSettings_Sequencer
-// 0x0000 (0x0038 - 0x0038)
-struct FGbxAudioGraphSettings_Sequencer : public FGbxAudioNodeSettings
-{
-};
-DUMPER7_ASSERTS_FGbxAudioGraphSettings_Sequencer;
-
-// ScriptStruct GbxAudio.GbxAudioGraphSettings_Filter
-// 0x0010 (0x0048 - 0x0038)
-struct FGbxAudioGraphSettings_Filter final : public FGbxAudioGraphSettings_Sequencer
-{
-public:
-	class FString                                 Condition;                                         // 0x0038(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxAudioGraphSettings_Filter;
-
-// ScriptStruct GbxAudio.WwiseSwitchDef
-// 0x0010 (0x0050 - 0x0040)
-struct FWwiseSwitchDef final : public FWwiseObjectDef
-{
-public:
-	class FName                                   owner;                                             // 0x0040(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint32                                        OwnerShortID;                                      // 0x0048(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4C[0x4];                                       // 0x004C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FWwiseSwitchDef;
-
-// ScriptStruct GbxAudio.GbxAudioGraphSettings_Merge
-// 0x0000 (0x0038 - 0x0038)
-struct FGbxAudioGraphSettings_Merge final : public FGbxAudioGraphSettings_Sequencer
-{
-};
-DUMPER7_ASSERTS_FGbxAudioGraphSettings_Merge;
-
-// ScriptStruct GbxAudio.WwiseGameParameterDef
-// 0x0008 (0x0048 - 0x0040)
-struct FWwiseGameParameterDef final : public FWwiseObjectDef
-{
-public:
-	struct FFloatInterval                         Range;                                             // 0x0040(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FWwiseGameParameterDef;
-
 // ScriptStruct GbxAudio.GbxAudioZoneEffectProvider
 // 0x0000 (0x0008 - 0x0008)
 struct FGbxAudioZoneEffectProvider : public FGbxHasStructType
@@ -341,6 +189,103 @@ struct FGbxAudioGraphState_Trickle final : public FGbxAudioGraphState_Sequencer
 };
 DUMPER7_ASSERTS_FGbxAudioGraphState_Trickle;
 
+// ScriptStruct GbxAudio.WwiseObjectDef
+// 0x0028 (0x0040 - 0x0018)
+struct FWwiseObjectDef : public FGbxDef
+{
+public:
+	class FName                                   WwiseName;                                         // 0x0018(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   WorkUnit;                                          // 0x0020(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGuid                                  Guid;                                              // 0x0028(0x0010)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint32                                        ShortID;                                           // 0x0038(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FWwiseObjectDef;
+
+// ScriptStruct GbxAudio.GbxAudioAcousticsDataProvider
+// 0x0000 (0x0008 - 0x0008)
+struct FGbxAudioAcousticsDataProvider : public FGbxHasStructType
+{
+};
+DUMPER7_ASSERTS_FGbxAudioAcousticsDataProvider;
+
+// ScriptStruct GbxAudio.GbxAudioNodeSettings
+// 0x0000 (0x0038 - 0x0038)
+struct FGbxAudioNodeSettings : public FGbxGraphNodeSettings
+{
+};
+DUMPER7_ASSERTS_FGbxAudioNodeSettings;
+
+// ScriptStruct GbxAudio.GbxAudioGraphSettings_Sequencer
+// 0x0000 (0x0038 - 0x0038)
+struct FGbxAudioGraphSettings_Sequencer : public FGbxAudioNodeSettings
+{
+};
+DUMPER7_ASSERTS_FGbxAudioGraphSettings_Sequencer;
+
+// ScriptStruct GbxAudio.GbxAudioGraphSettings_Merge
+// 0x0000 (0x0038 - 0x0038)
+struct FGbxAudioGraphSettings_Merge final : public FGbxAudioGraphSettings_Sequencer
+{
+};
+DUMPER7_ASSERTS_FGbxAudioGraphSettings_Merge;
+
+// ScriptStruct GbxAudio.WwiseEventDef
+// 0x0020 (0x0060 - 0x0040)
+struct FWwiseEventDef final : public FWwiseObjectDef
+{
+public:
+	bool                                          bIsSimple;                                         // 0x0040(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsLooping;                                        // 0x0041(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsVoice;                                          // 0x0042(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bCanEcho;                                          // 0x0043(0x0001)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FFloatInterval                         DurationRange;                                     // 0x0044(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxAttenuationRadius;                              // 0x004C(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_50[0x10];                                      // 0x0050(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FWwiseEventDef;
+
+// ScriptStruct GbxAudio.GbxAudioNodeAspectState
+// 0x0000 (0x0050 - 0x0050)
+struct FGbxAudioNodeAspectState : public FGbxGraphNodeState
+{
+};
+DUMPER7_ASSERTS_FGbxAudioNodeAspectState;
+
+// ScriptStruct GbxAudio.WwiseSwitchDef
+// 0x0010 (0x0050 - 0x0040)
+struct FWwiseSwitchDef final : public FWwiseObjectDef
+{
+public:
+	class FName                                   owner;                                             // 0x0040(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint32                                        OwnerShortID;                                      // 0x0048(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4C[0x4];                                       // 0x004C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FWwiseSwitchDef;
+
+// ScriptStruct GbxAudio.GbxAudioNodeAspectState_Action
+// 0x0000 (0x0050 - 0x0050)
+struct FGbxAudioNodeAspectState_Action : public FGbxAudioNodeAspectState
+{
+};
+DUMPER7_ASSERTS_FGbxAudioNodeAspectState_Action;
+
+// ScriptStruct GbxAudio.GbxAudioNodeAspectState_GraphStop
+// 0x0000 (0x0050 - 0x0050)
+struct FGbxAudioNodeAspectState_GraphStop final : public FGbxAudioNodeAspectState_Action
+{
+};
+DUMPER7_ASSERTS_FGbxAudioNodeAspectState_GraphStop;
+
+// ScriptStruct GbxAudio.WwiseGameParameterDef
+// 0x0008 (0x0048 - 0x0040)
+struct FWwiseGameParameterDef final : public FWwiseObjectDef
+{
+public:
+	struct FFloatInterval                         Range;                                             // 0x0040(0x0008)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FWwiseGameParameterDef;
+
 // ScriptStruct GbxAudio.GbxAudioEvent
 // 0x0030 (0x0030 - 0x0000)
 struct alignas(0x08) FGbxAudioEvent final
@@ -354,6 +299,13 @@ public:
 	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxAudioEvent;
+
+// ScriptStruct GbxAudio.GbxAudioNodeAspectSettings
+// 0x0000 (0x0038 - 0x0038)
+struct FGbxAudioNodeAspectSettings : public FGbxGraphNodeSettings
+{
+};
+DUMPER7_ASSERTS_FGbxAudioNodeAspectSettings;
 
 // ScriptStruct GbxAudio.GbxAudioGraphFloatArray
 // 0x0018 (0x0018 - 0x0000)
@@ -391,12 +343,49 @@ struct FGbxAudioNodeAspectSettings_Data : public FGbxAudioNodeAspectSettings
 };
 DUMPER7_ASSERTS_FGbxAudioNodeAspectSettings_Data;
 
-// ScriptStruct GbxAudio.GbxAudioNodeAspectState_Action
+// ScriptStruct GbxAudio.GbxAudioNodeAspectState_Data
 // 0x0000 (0x0050 - 0x0050)
-struct FGbxAudioNodeAspectState_Action : public FGbxAudioNodeAspectState
+struct FGbxAudioNodeAspectState_Data : public FGbxAudioNodeAspectState
 {
 };
-DUMPER7_ASSERTS_FGbxAudioNodeAspectState_Action;
+DUMPER7_ASSERTS_FGbxAudioNodeAspectState_Data;
+
+// ScriptStruct GbxAudio.GbxAudioNodeAspectSettings_Action
+// 0x0000 (0x0038 - 0x0038)
+struct FGbxAudioNodeAspectSettings_Action : public FGbxAudioNodeAspectSettings
+{
+};
+DUMPER7_ASSERTS_FGbxAudioNodeAspectSettings_Action;
+
+// ScriptStruct GbxAudio.GbxAudioEmitterSource
+// 0x0080 (0x0080 - 0x0000)
+struct FGbxAudioEmitterSource final
+{
+public:
+	struct FTransform                             Transform;                                         // 0x0000(0x0060)(Edit, BlueprintVisible, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Gain;                                              // 0x0060(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Radius;                                            // 0x0064(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bScaleRadiusToActor;                               // 0x0068(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverrideProviderSocket;                           // 0x0069(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_6A[0x2];                                       // 0x006A(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	class FName                                   socket;                                            // 0x006C(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_74[0xC];                                       // 0x0074(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxAudioEmitterSource;
+
+// ScriptStruct GbxAudio.GbxAudioNodeAspectSettings_SpawnEmitter
+// 0x00A8 (0x00E0 - 0x0038)
+struct FGbxAudioNodeAspectSettings_SpawnEmitter final : public FGbxAudioNodeAspectSettings_Action
+{
+public:
+	EAudioGraphEmitterSpawnFrequency              SpawnFrequency;                                    // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   socket;                                            // 0x003C(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_44[0xC];                                       // 0x0044(0x000C)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxAudioEmitterSource                 EmitterSource;                                     // 0x0050(0x0080)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          bAttached;                                         // 0x00D0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_D1[0xF];                                       // 0x00D1(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxAudioNodeAspectSettings_SpawnEmitter;
 
 // ScriptStruct GbxAudio.GbxAudioNodeAspectState_SpawnEmitter
 // 0x0008 (0x0058 - 0x0050)
@@ -552,13 +541,6 @@ struct FGbxAudioNodeAspectSettings_GraphStop final : public FGbxAudioNodeAspectS
 };
 DUMPER7_ASSERTS_FGbxAudioNodeAspectSettings_GraphStop;
 
-// ScriptStruct GbxAudio.GbxAudioNodeAspectState_GraphStop
-// 0x0000 (0x0050 - 0x0050)
-struct FGbxAudioNodeAspectState_GraphStop final : public FGbxAudioNodeAspectState_Action
-{
-};
-DUMPER7_ASSERTS_FGbxAudioNodeAspectState_GraphStop;
-
 // ScriptStruct GbxAudio.GbxAudioNodeAspectSettings_Expression
 // 0x0018 (0x0050 - 0x0038)
 struct FGbxAudioNodeAspectSettings_Expression final : public FGbxAudioNodeAspectSettings_Data
@@ -609,6 +591,15 @@ public:
 	class FString                                 ParamExpression;                                   // 0x0040(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxAudioNodeAspectSettings_SetParam;
+
+// ScriptStruct GbxAudio.GbxAudioNodeAspectState_SetParam
+// 0x00B0 (0x0100 - 0x0050)
+struct FGbxAudioNodeAspectState_SetParam final : public FGbxAudioNodeAspectState_Data
+{
+public:
+	uint8                                         Pad_50[0xB0];                                      // 0x0050(0x00B0)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxAudioNodeAspectState_SetParam;
 
 // ScriptStruct GbxAudio.GbxAudioGraphSettings_Data
 // 0x0020 (0x0058 - 0x0038)
@@ -732,6 +723,15 @@ struct FGbxAudioGraphSettings_Trickle final : public FGbxAudioGraphSettings_Sequ
 {
 };
 DUMPER7_ASSERTS_FGbxAudioGraphSettings_Trickle;
+
+// ScriptStruct GbxAudio.GbxAudioGraphSettings_Filter
+// 0x0010 (0x0048 - 0x0038)
+struct FGbxAudioGraphSettings_Filter final : public FGbxAudioGraphSettings_Sequencer
+{
+public:
+	class FString                                 Condition;                                         // 0x0038(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxAudioGraphSettings_Filter;
 
 // ScriptStruct GbxAudio.GbxAudioGraphState_Filter
 // 0x00B0 (0x0228 - 0x0178)

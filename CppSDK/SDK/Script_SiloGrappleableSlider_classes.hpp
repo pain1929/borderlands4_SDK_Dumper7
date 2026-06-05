@@ -12,8 +12,8 @@
 
 #include "GbxGame_classes.hpp"
 #include "Engine_structs.hpp"
-#include "GbxEngine_structs.hpp"
 #include "GbxAudio_structs.hpp"
+#include "GbxEngine_structs.hpp"
 
 
 namespace SDK

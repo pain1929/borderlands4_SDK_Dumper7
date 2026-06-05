@@ -57,23 +57,6 @@ public:
 };
 DUMPER7_ASSERTS_FGbxSplineClutterLayer;
 
-// ScriptStruct GbxSpline.GbxSplineMesh
-// 0x0050 (0x0050 - 0x0000)
-struct FGbxSplineMesh final
-{
-public:
-	class UStaticMesh*                            Mesh;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class UMaterialInterface*>             MaterialOverrides;                                 // 0x0008(0x0010)(Edit, ZeroConstructor, AdvancedDisplay, UObjectWrapper, NativeAccessSpecifierPublic)
-	struct FVector                                scale;                                             // 0x0018(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector2D                              CenterAdjustment;                                  // 0x0030(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ESplineMeshAxis                               ForwardAxis;                                       // 0x0040(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_41[0x3];                                       // 0x0041(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxNavGeometrySettings                NavSettings;                                       // 0x0044(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	bool                                          bOverrideNavSettings;                              // 0x004C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4D[0x3];                                       // 0x004D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGbxSplineMesh;
-
 // ScriptStruct GbxSpline.GbxSplineClutterBasisPoints
 // 0x0060 (0x0060 - 0x0000)
 struct FGbxSplineClutterBasisPoints final
@@ -85,18 +68,6 @@ public:
 	struct FVector                                AnchorLocation;                                    // 0x0048(0x0018)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxSplineClutterBasisPoints;
-
-// ScriptStruct GbxSpline.GbxSplineClutterObjectExclusionParameters
-// 0x0008 (0x0008 - 0x0000)
-struct FGbxSplineClutterObjectExclusionParameters final
-{
-public:
-	bool                                          bPreventOverlappingPlacement;                      // 0x0000(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bSampleLandscapeExclusionLayer;                    // 0x0001(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2[0x2];                                        // 0x0002(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         LandscapeExclusionLayerWeightThreshold;            // 0x0004(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxSplineClutterObjectExclusionParameters;
 
 // ScriptStruct GbxSpline.GbxSplineClutterLandscapeInteractionParameters
 // 0x0014 (0x0014 - 0x0000)
@@ -113,6 +84,18 @@ public:
 	float                                         MaxOrientationAdjustmentDegrees;                   // 0x0010(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FGbxSplineClutterLandscapeInteractionParameters;
+
+// ScriptStruct GbxSpline.GbxSplineClutterObjectExclusionParameters
+// 0x0008 (0x0008 - 0x0000)
+struct FGbxSplineClutterObjectExclusionParameters final
+{
+public:
+	bool                                          bPreventOverlappingPlacement;                      // 0x0000(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bSampleLandscapeExclusionLayer;                    // 0x0001(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2[0x2];                                        // 0x0002(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         LandscapeExclusionLayerWeightThreshold;            // 0x0004(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxSplineClutterObjectExclusionParameters;
 
 // ScriptStruct GbxSpline.GbxSplineClutterEntryCreationParams
 // 0x00A0 (0x00A0 - 0x0000)
@@ -156,6 +139,23 @@ public:
 	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FGbxSplineLanesShoulderEntry;
+
+// ScriptStruct GbxSpline.GbxSplineMesh
+// 0x0050 (0x0050 - 0x0000)
+struct FGbxSplineMesh final
+{
+public:
+	class UStaticMesh*                            Mesh;                                              // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class UMaterialInterface*>             MaterialOverrides;                                 // 0x0008(0x0010)(Edit, ZeroConstructor, AdvancedDisplay, UObjectWrapper, NativeAccessSpecifierPublic)
+	struct FVector                                scale;                                             // 0x0018(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector2D                              CenterAdjustment;                                  // 0x0030(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ESplineMeshAxis                               ForwardAxis;                                       // 0x0040(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_41[0x3];                                       // 0x0041(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxNavGeometrySettings                NavSettings;                                       // 0x0044(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          bOverrideNavSettings;                              // 0x004C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4D[0x3];                                       // 0x004D(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGbxSplineMesh;
 
 // ScriptStruct GbxSpline.GbxLandscapeSplineLanesSegmentConfigs
 // 0x0060 (0x0060 - 0x0000)

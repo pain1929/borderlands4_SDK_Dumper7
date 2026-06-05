@@ -19,11 +19,11 @@ namespace SDK
 struct FStruct_Balance_Rarity final
 {
 public:
-	double                                        stat_scale_2_59f6d7fa40f2d4447260d8b092001558;     // 0x0000(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	double                                        damage_scale_level_5_b5e010d645d41f3ab144e186723bc617; // 0x0008(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	double                                        growth_exponent_7_b6c170a3461fc939f7ce9980dfb5a036; // 0x0010(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	double                                        base_weight_9_91e4d12b4319d280c56851907ad21674;    // 0x0018(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	FGbxDefPtrProperty_                           local_modifier_18_4aec023c4018ef4cad6836b20f0d2557; // 0x0020(0x0018)(Edit, BlueprintVisible, NoDestructor, HasGetValueTypeHash)
+	double                                        Stat_Scale_2_59F6D7FA40F2D4447260D8B092001558;     // 0x0000(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	double                                        Damage_Scale_Level_5_B5E010D645D41F3AB144E186723BC617; // 0x0008(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	double                                        Growth_Exponent_7_B6C170A3461FC939F7CE9980DFB5A036; // 0x0010(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	double                                        Base_Weight_9_91E4D12B4319D280C56851907AD21674;    // 0x0018(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	FGbxDefPtrProperty_                           Local_Modifier_18_4AEC023C4018EF4CAD6836B20F0D2557; // 0x0020(0x0018)(Edit, BlueprintVisible, NoDestructor, HasGetValueTypeHash)
 };
 DUMPER7_ASSERTS_FStruct_Balance_Rarity;
 

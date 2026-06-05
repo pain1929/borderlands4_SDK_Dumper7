@@ -278,9 +278,9 @@ public:
 };
 DUMPER7_ASSERTS_ATimeOfDayVolume;
 
-// Class GbxTimeOfDay.TimeOfDayWeatherOverrideVolume
+// Class GbxTimeOfDay.BasicTimeOfDayWeatherOverrideVolume
 // 0x0018 (0x03E0 - 0x03C8)
-class ATimeOfDayWeatherOverrideVolume final : public AVolume
+class ABasicTimeOfDayWeatherOverrideVolume : public AVolume
 {
 public:
 	float                                         TransitionTime;                                    // 0x03C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -295,6 +295,26 @@ public:
 public:
 	void OnBrushComponentPhysicsStateChanged(class UPrimitiveComponent* ChangedComponent, EComponentPhysicsStateChange StateChange);
 
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("BasicTimeOfDayWeatherOverrideVolume")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"BasicTimeOfDayWeatherOverrideVolume")
+	}
+	static class ABasicTimeOfDayWeatherOverrideVolume* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ABasicTimeOfDayWeatherOverrideVolume>();
+	}
+};
+DUMPER7_ASSERTS_ABasicTimeOfDayWeatherOverrideVolume;
+
+// Class GbxTimeOfDay.TimeOfDayWeatherOverrideVolume
+// 0x0000 (0x03E0 - 0x03E0)
+class ATimeOfDayWeatherOverrideVolume final : public ABasicTimeOfDayWeatherOverrideVolume
+{
 public:
 	static class UClass* StaticClass()
 	{

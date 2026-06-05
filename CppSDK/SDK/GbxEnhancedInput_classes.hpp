@@ -11,13 +11,13 @@
 #include "Basic.hpp"
 
 #include "GameplayTags_structs.hpp"
+#include "DeveloperSettings_classes.hpp"
+#include "Engine_classes.hpp"
 #include "EnhancedInput_classes.hpp"
-#include "GbxEnhancedInput_structs.hpp"
 #include "InputCore_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
-#include "DeveloperSettings_classes.hpp"
-#include "Engine_classes.hpp"
+#include "GbxEnhancedInput_structs.hpp"
 
 
 namespace SDK

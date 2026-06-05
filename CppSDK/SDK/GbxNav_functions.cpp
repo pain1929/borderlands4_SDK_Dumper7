@@ -17,6 +17,238 @@
 namespace SDK
 {
 
+// Function GbxNav.GbxStanceBlueprintLibrary.CurrentStanceHasTag
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FGameplayTag&              Tag                                                    (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxStanceBlueprintLibrary::CurrentStanceHasTag(const struct FGameplayTag& Tag, class UObject* OwnerContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "CurrentStanceHasTag");
+
+	Params::GbxStanceBlueprintLibrary_CurrentStanceHasTag Parms{};
+
+	Parms.Tag = std::move(Tag);
+	Parms.OwnerContext = OwnerContext;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxNav.GbxStanceBlueprintLibrary.CurrentStanceQueryTags
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FGameplayTagQuery&         Query                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxStanceBlueprintLibrary::CurrentStanceQueryTags(const struct FGameplayTagQuery& Query, class UObject* OwnerContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "CurrentStanceQueryTags");
+
+	Params::GbxStanceBlueprintLibrary_CurrentStanceQueryTags Parms{};
+
+	Parms.Query = std::move(Query);
+	Parms.OwnerContext = OwnerContext;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxNav.GbxStanceBlueprintLibrary.GetCurrentStance
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// FGameDataHandleProperty_                ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+FGameDataHandleProperty_ UGbxStanceBlueprintLibrary::GetCurrentStance(class UObject* OwnerContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "GetCurrentStance");
+
+	Params::GbxStanceBlueprintLibrary_GetCurrentStance Parms{};
+
+	Parms.OwnerContext = OwnerContext;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxNav.GbxStanceBlueprintLibrary.GetStanceForTag
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FGameplayTag&              Tag                                                    (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// FGameDataHandleProperty_                ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+FGameDataHandleProperty_ UGbxStanceBlueprintLibrary::GetStanceForTag(const struct FGameplayTag& Tag, class UObject* OwnerContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "GetStanceForTag");
+
+	Params::GbxStanceBlueprintLibrary_GetStanceForTag Parms{};
+
+	Parms.Tag = std::move(Tag);
+	Parms.OwnerContext = OwnerContext;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxNav.GbxStanceBlueprintLibrary.LockStance
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class FName                             reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxStanceBlueprintLibrary::LockStance(class FName reason, class UObject* OwnerContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "LockStance");
+
+	Params::GbxStanceBlueprintLibrary_LockStance Parms{};
+
+	Parms.reason = reason;
+	Parms.OwnerContext = OwnerContext;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GbxNav.GbxStanceBlueprintLibrary.StanceHasTag
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const FGameDataHandleProperty_&         StanceDef                                              (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FGameplayTag&              Tag                                                    (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxStanceBlueprintLibrary::StanceHasTag(const FGameDataHandleProperty_& StanceDef, const struct FGameplayTag& Tag)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "StanceHasTag");
+
+	Params::GbxStanceBlueprintLibrary_StanceHasTag Parms{};
+
+	Parms.StanceDef = StanceDef;
+	Parms.Tag = std::move(Tag);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxNav.GbxStanceBlueprintLibrary.StanceQueryTags
+// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const FGameDataHandleProperty_&         StanceDef                                              (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FGameplayTagQuery&         Query                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UGbxStanceBlueprintLibrary::StanceQueryTags(const FGameDataHandleProperty_& StanceDef, const struct FGameplayTagQuery& Query)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "StanceQueryTags");
+
+	Params::GbxStanceBlueprintLibrary_StanceQueryTags Parms{};
+
+	Parms.StanceDef = StanceDef;
+	Parms.Query = std::move(Query);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function GbxNav.GbxStanceBlueprintLibrary.UnlockStance
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// class FName                             reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGbxStanceBlueprintLibrary::UnlockStance(class FName reason, class UObject* OwnerContext)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "UnlockStance");
+
+	Params::GbxStanceBlueprintLibrary_UnlockStance Parms{};
+
+	Parms.reason = reason;
+	Parms.OwnerContext = OwnerContext;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function GbxNav.GbxFlightNav.BuildFlightNav
 // (Final, Native, Public, BlueprintCallable)
 
@@ -950,238 +1182,6 @@ void AGbxNavWorldSettings::RemoveAutoNavigation()
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxNav.GbxStanceBlueprintLibrary.CurrentStanceHasTag
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FGameplayTag&              Tag                                                    (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxStanceBlueprintLibrary::CurrentStanceHasTag(const struct FGameplayTag& Tag, class UObject* OwnerContext)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "CurrentStanceHasTag");
-
-	Params::GbxStanceBlueprintLibrary_CurrentStanceHasTag Parms{};
-
-	Parms.Tag = std::move(Tag);
-	Parms.OwnerContext = OwnerContext;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxNav.GbxStanceBlueprintLibrary.CurrentStanceQueryTags
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FGameplayTagQuery&         Query                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxStanceBlueprintLibrary::CurrentStanceQueryTags(const struct FGameplayTagQuery& Query, class UObject* OwnerContext)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "CurrentStanceQueryTags");
-
-	Params::GbxStanceBlueprintLibrary_CurrentStanceQueryTags Parms{};
-
-	Parms.Query = std::move(Query);
-	Parms.OwnerContext = OwnerContext;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxNav.GbxStanceBlueprintLibrary.GetCurrentStance
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// FGameDataHandleProperty_                ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-FGameDataHandleProperty_ UGbxStanceBlueprintLibrary::GetCurrentStance(class UObject* OwnerContext)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "GetCurrentStance");
-
-	Params::GbxStanceBlueprintLibrary_GetCurrentStance Parms{};
-
-	Parms.OwnerContext = OwnerContext;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxNav.GbxStanceBlueprintLibrary.GetStanceForTag
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FGameplayTag&              Tag                                                    (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// FGameDataHandleProperty_                ReturnValue                                            (Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-FGameDataHandleProperty_ UGbxStanceBlueprintLibrary::GetStanceForTag(const struct FGameplayTag& Tag, class UObject* OwnerContext)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "GetStanceForTag");
-
-	Params::GbxStanceBlueprintLibrary_GetStanceForTag Parms{};
-
-	Parms.Tag = std::move(Tag);
-	Parms.OwnerContext = OwnerContext;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxNav.GbxStanceBlueprintLibrary.LockStance
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class FName                             reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxStanceBlueprintLibrary::LockStance(class FName reason, class UObject* OwnerContext)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "LockStance");
-
-	Params::GbxStanceBlueprintLibrary_LockStance Parms{};
-
-	Parms.reason = reason;
-	Parms.OwnerContext = OwnerContext;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GbxNav.GbxStanceBlueprintLibrary.StanceHasTag
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const FGameDataHandleProperty_&         StanceDef                                              (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FGameplayTag&              Tag                                                    (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxStanceBlueprintLibrary::StanceHasTag(const FGameDataHandleProperty_& StanceDef, const struct FGameplayTag& Tag)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "StanceHasTag");
-
-	Params::GbxStanceBlueprintLibrary_StanceHasTag Parms{};
-
-	Parms.StanceDef = StanceDef;
-	Parms.Tag = std::move(Tag);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxNav.GbxStanceBlueprintLibrary.StanceQueryTags
-// (Final, Native, Static, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const FGameDataHandleProperty_&         StanceDef                                              (ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FGameplayTagQuery&         Query                                                  (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UGbxStanceBlueprintLibrary::StanceQueryTags(const FGameDataHandleProperty_& StanceDef, const struct FGameplayTagQuery& Query)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "StanceQueryTags");
-
-	Params::GbxStanceBlueprintLibrary_StanceQueryTags Parms{};
-
-	Parms.StanceDef = StanceDef;
-	Parms.Query = std::move(Query);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function GbxNav.GbxStanceBlueprintLibrary.UnlockStance
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// class FName                             reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UObject*                          OwnerContext                                           (Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGbxStanceBlueprintLibrary::UnlockStance(class FName reason, class UObject* OwnerContext)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("GbxStanceBlueprintLibrary", "UnlockStance");
-
-	Params::GbxStanceBlueprintLibrary_UnlockStance Parms{};
-
-	Parms.reason = reason;
-	Parms.OwnerContext = OwnerContext;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }

@@ -11,9 +11,9 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
+#include "E_Blockout_Shape_structs.hpp"
 #include "E_Blockout_SizeTemplate_structs.hpp"
 #include "CoreUObject_structs.hpp"
-#include "E_Blockout_Shape_structs.hpp"
 #include "GbxDecorator_classes.hpp"
 
 

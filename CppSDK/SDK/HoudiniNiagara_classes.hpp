@@ -11,8 +11,8 @@
 #include "Basic.hpp"
 
 #include "HoudiniNiagara_structs.hpp"
-#include "Niagara_classes.hpp"
 #include "CoreUObject_classes.hpp"
+#include "Niagara_classes.hpp"
 
 
 namespace SDK

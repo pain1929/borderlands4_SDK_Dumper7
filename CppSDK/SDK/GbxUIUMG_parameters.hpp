@@ -10,45 +10,19 @@
 
 #include "Basic.hpp"
 
+#include "CommonInput_structs.hpp"
 #include "GameplayTags_structs.hpp"
 #include "InputCore_structs.hpp"
 #include "SlateCore_structs.hpp"
 #include "CoreUObject_structs.hpp"
-#include "CommonInput_structs.hpp"
-#include "GbxUIUMG_structs.hpp"
-#include "Engine_structs.hpp"
+#include "GbxAudio_structs.hpp"
 #include "GbxGame_structs.hpp"
+#include "Engine_structs.hpp"
+#include "GbxUIUMG_structs.hpp"
 
 
 namespace SDK::Params
 {
-
-// Function GbxUIUMG.GbxUIUMGButtonBase.SetButtonText
-// 0x0010 (0x0010 - 0x0000)
-struct GbxUIUMGButtonBase_SetButtonText final
-{
-public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGButtonBase_SetButtonText;
-
-// Function GbxUIUMG.GbxUIUMGButtonBase.UpdateButtonText
-// 0x0010 (0x0010 - 0x0000)
-struct GbxUIUMGButtonBase_UpdateButtonText final
-{
-public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGButtonBase_UpdateButtonText;
-
-// Function GbxUIUMG.GbxUIUMGTabButtonBase.SetTabLabelInfo_Implementation
-// 0x00F0 (0x00F0 - 0x0000)
-struct GbxUIUMGTabButtonBase_SetTabLabelInfo_Implementation final
-{
-public:
-	struct FGbxUIUMGTabDescriptor                 TabLabelInfo;                                      // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGTabButtonBase_SetTabLabelInfo_Implementation;
 
 // Function GbxUIUMG.AsyncAction_CreateWidgetAsync.CreateWidgetAsync
 // 0x0048 (0x0048 - 0x0000)
@@ -174,6 +148,25 @@ public:
 };
 DUMPER7_ASSERTS_CommonUIExtensions_SuspendInputForPlayer;
 
+// Function GbxUIUMG.GbxUIUMGTabButtonInterface.SetTabLabelInfo
+// 0x00F0 (0x00F0 - 0x0000)
+struct GbxUIUMGTabButtonInterface_SetTabLabelInfo final
+{
+public:
+	struct FGbxUIUMGTabDescriptor                 TabDescriptor;                                     // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTabButtonInterface_SetTabLabelInfo;
+
+// Function GbxUIUMG.GbxUIFunctionLibrary.Conv_TextToUIDisplayText
+// 0x0048 (0x0048 - 0x0000)
+struct GbxUIFunctionLibrary_Conv_TextToUIDisplayText final
+{
+public:
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FGbxUIDisplayText                      ReturnValue;                                       // 0x0010(0x0038)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIFunctionLibrary_Conv_TextToUIDisplayText;
+
 // Function GbxUIUMG.GbxUIFunctionLibrary.GetColorFromColorBlindMode
 // 0x0068 (0x0068 - 0x0000)
 struct GbxUIFunctionLibrary_GetColorFromColorBlindMode final
@@ -186,6 +179,114 @@ public:
 	uint8                                         Pad_64[0x4];                                       // 0x0064(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_GbxUIFunctionLibrary_GetColorFromColorBlindMode;
+
+// Function GbxUIUMG.GbxUIFunctionLibrary.GetWidgetDef
+// 0x0020 (0x0020 - 0x0000)
+struct GbxUIFunctionLibrary_GetWidgetDef final
+{
+public:
+	const class UUserWidget*                      Widget;                                            // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	FGbxDefPtrProperty_                           ReturnValue;                                       // 0x0008(0x0018)(Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIFunctionLibrary_GetWidgetDef;
+
+// Function GbxUIUMG.GbxUIFunctionLibrary.PostUIAudioEvent
+// 0x0070 (0x0070 - 0x0000)
+struct GbxUIFunctionLibrary_PostUIAudioEvent final
+{
+public:
+	class UObject*                                WorldContextObject;                                // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTag                           EventTag;                                          // 0x0008(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	FGbxDefPtrProperty_                           WidgetDef;                                         // 0x0010(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	const class UWidget*                          TargetElement;                                     // 0x0028(0x0008)(ConstParm, Parm, ZeroConstructor, InstancedReference, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector2D                              position;                                          // 0x0030(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bOverridePosition;                                 // 0x0040(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_41[0x7];                                       // 0x0041(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 DebugName;                                         // 0x0048(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGbxAudioPlaybackInstance              ReturnValue;                                       // 0x0058(0x0018)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIFunctionLibrary_PostUIAudioEvent;
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.SetGbxStyle
+// 0x0018 (0x0018 - 0x0000)
+struct GbxUIUMGTextBlock_SetGbxStyle final
+{
+public:
+	FGbxDefPtrProperty_                           InGbxStyle;                                        // 0x0000(0x0018)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTextBlock_SetGbxStyle;
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.SetTextColor
+// 0x0020 (0x0020 - 0x0000)
+struct GbxUIUMGTextBlock_SetTextColor final
+{
+public:
+	struct FGbxUIColorSelect                      InColorSelect;                                     // 0x0000(0x0020)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTextBlock_SetTextColor;
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.SetTextOutlineColor
+// 0x0020 (0x0020 - 0x0000)
+struct GbxUIUMGTextBlock_SetTextOutlineColor final
+{
+public:
+	struct FGbxUIColorSelect                      InColorSelect;                                     // 0x0000(0x0020)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTextBlock_SetTextOutlineColor;
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.SetTextOutlineSize
+// 0x0004 (0x0004 - 0x0000)
+struct GbxUIUMGTextBlock_SetTextOutlineSize final
+{
+public:
+	int32                                         InOutlineSize;                                     // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTextBlock_SetTextOutlineSize;
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.GetTextColor
+// 0x0020 (0x0020 - 0x0000)
+struct GbxUIUMGTextBlock_GetTextColor final
+{
+public:
+	struct FGbxUIColorSelect                      ReturnValue;                                       // 0x0000(0x0020)(Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTextBlock_GetTextColor;
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.GetTextOutlineColor
+// 0x0020 (0x0020 - 0x0000)
+struct GbxUIUMGTextBlock_GetTextOutlineColor final
+{
+public:
+	struct FGbxUIColorSelect                      ReturnValue;                                       // 0x0000(0x0020)(Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTextBlock_GetTextOutlineColor;
+
+// Function GbxUIUMG.GbxUIUMGTextBlock.GetTextOutlineSize
+// 0x0004 (0x0004 - 0x0000)
+struct GbxUIUMGTextBlock_GetTextOutlineSize final
+{
+public:
+	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTextBlock_GetTextOutlineSize;
+
+// Function GbxUIUMG.GbxUIUMGButtonBase.SetButtonText
+// 0x0010 (0x0010 - 0x0000)
+struct GbxUIUMGButtonBase_SetButtonText final
+{
+public:
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGButtonBase_SetButtonText;
+
+// Function GbxUIUMG.GbxUIUMGButtonBase.UpdateButtonText
+// 0x0010 (0x0010 - 0x0000)
+struct GbxUIUMGButtonBase_UpdateButtonText final
+{
+public:
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGButtonBase_UpdateButtonText;
 
 // Function GbxUIUMG.GbxUIUMGButtonRemapping.SetButtonKey
 // 0x0018 (0x0018 - 0x0000)
@@ -207,25 +308,91 @@ public:
 };
 DUMPER7_ASSERTS_GbxUIUMGButtonRemapping_UpdateButtonKeyBrush;
 
-// Function GbxUIUMG.UIExtensionHandleFunctions.IsValid
-// 0x0020 (0x0020 - 0x0000)
-struct UIExtensionHandleFunctions_IsValid final
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsData
+// 0x0030 (0x0030 - 0x0000)
+struct UIExtensionSubsystem_K2_RegisterExtensionAsData final
 {
 public:
-	struct FUIExtensionHandle                     Handle;                                            // 0x0000(0x0018)(Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0018(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UObject*                                data;                                              // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         priority;                                          // 0x0010(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FUIExtensionHandle                     ReturnValue;                                       // 0x0018(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_UIExtensionHandleFunctions_IsValid;
+DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionAsData;
 
-// Function GbxUIUMG.UIExtensionHandleFunctions.Unregister
-// 0x0018 (0x0018 - 0x0000)
-struct UIExtensionHandleFunctions_Unregister final
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsDataForContext
+// 0x0038 (0x0038 - 0x0000)
+struct UIExtensionSubsystem_K2_RegisterExtensionAsDataForContext final
 {
 public:
-	struct FUIExtensionHandle                     Handle;                                            // 0x0000(0x0018)(Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UObject*                                ContextObject;                                     // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UObject*                                data;                                              // 0x0010(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         priority;                                          // 0x0018(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FUIExtensionHandle                     ReturnValue;                                       // 0x0020(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_UIExtensionHandleFunctions_Unregister;
+DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionAsDataForContext;
+
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsWidget
+// 0x0030 (0x0030 - 0x0000)
+struct UIExtensionSubsystem_K2_RegisterExtensionAsWidget final
+{
+public:
+	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UUserWidget>                WidgetClass;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         priority;                                          // 0x0010(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FUIExtensionHandle                     ReturnValue;                                       // 0x0018(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionAsWidget;
+
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsWidgetForContext
+// 0x0038 (0x0038 - 0x0000)
+struct UIExtensionSubsystem_K2_RegisterExtensionAsWidgetForContext final
+{
+public:
+	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UUserWidget>                WidgetClass;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UObject*                                ContextObject;                                     // 0x0010(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         priority;                                          // 0x0018(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FUIExtensionHandle                     ReturnValue;                                       // 0x0020(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionAsWidgetForContext;
+
+// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionPoint
+// 0x0048 (0x0048 - 0x0000)
+struct UIExtensionSubsystem_K2_RegisterExtensionPoint final
+{
+public:
+	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EUIExtensionPointMatch                        ExtensionPointTagMatchType;                        // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class UClass*>                         AllowedDataClasses;                                // 0x0010(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+	TDelegate<void(EUIExtensionAction Action, const struct FUIExtensionRequest& ExtensionRequest)> ExtensionCallback; // 0x0020(0x0010)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FUIExtensionPointHandle                ReturnValue;                                       // 0x0030(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionPoint;
+
+// Function GbxUIUMG.UIExtensionSubsystem.UnregisterExtension
+// 0x0018 (0x0018 - 0x0000)
+struct UIExtensionSubsystem_UnregisterExtension final
+{
+public:
+	struct FUIExtensionHandle                     ExtensionHandle;                                   // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_UIExtensionSubsystem_UnregisterExtension;
+
+// Function GbxUIUMG.UIExtensionSubsystem.UnregisterExtensionPoint
+// 0x0018 (0x0018 - 0x0000)
+struct UIExtensionSubsystem_UnregisterExtensionPoint final
+{
+public:
+	struct FUIExtensionPointHandle                ExtensionPointHandle;                              // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_UIExtensionSubsystem_UnregisterExtensionPoint;
 
 // Function GbxUIUMG.GbxUIUMGEnhancedInput_ActionWidget.SetForceShowHoldFeedback
 // 0x0001 (0x0001 - 0x0000)
@@ -364,6 +531,17 @@ public:
 };
 DUMPER7_ASSERTS_GbxUIUMGExtensionPointWidgetInterface_IsExtensionPointWidgetEnabled;
 
+// Function GbxUIUMG.GbxUIUMGRichTextInlineWidget_Base.BP_OnWidgetSetSize
+// 0x000C (0x000C - 0x0000)
+struct GbxUIUMGRichTextInlineWidget_Base_BP_OnWidgetSetSize final
+{
+public:
+	float                                         WantedSize;                                        // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         WidthOverride;                                     // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         HeightOverride;                                    // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGRichTextInlineWidget_Base_BP_OnWidgetSetSize;
+
 // Function GbxUIUMG.GbxUIUMGIndicatorManager.AddIndicator
 // 0x0008 (0x0008 - 0x0000)
 struct GbxUIUMGIndicatorManager_AddIndicator final
@@ -399,6 +577,353 @@ public:
 	const class UGbxUIUMGIndicatorDescriptor*     Indicator;                                         // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GbxUIUMGIndicatorWidget_BP_UnbindIndicator;
+
+// Function GbxUIUMG.UIExtensionPointHandleFunctions.IsValid
+// 0x0020 (0x0020 - 0x0000)
+struct UIExtensionPointHandleFunctions_IsValid final
+{
+public:
+	struct FUIExtensionPointHandle                Handle;                                            // 0x0000(0x0018)(Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0018(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_UIExtensionPointHandleFunctions_IsValid;
+
+// Function GbxUIUMG.UIExtensionPointHandleFunctions.Unregister
+// 0x0018 (0x0018 - 0x0000)
+struct UIExtensionPointHandleFunctions_Unregister final
+{
+public:
+	struct FUIExtensionPointHandle                Handle;                                            // 0x0000(0x0018)(Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_UIExtensionPointHandleFunctions_Unregister;
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.AddUIPrototypeWidgetToPlayer
+// 0x0018 (0x0018 - 0x0000)
+struct GbxUIUMGPlayerSubsystem_AddUIPrototypeWidgetToPlayer final
+{
+public:
+	const class UObject*                          WorldContextObject;                                // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UUserWidget*                            Widget;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	const class ULocalPlayer*                     LocalPlayerIn;                                     // 0x0010(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_AddUIPrototypeWidgetToPlayer;
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.AddUIStateToPlayer
+// 0x0018 (0x0018 - 0x0000)
+struct GbxUIUMGPlayerSubsystem_AddUIStateToPlayer final
+{
+public:
+	const class UObject*                          WorldContextObject;                                // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTag                           InState;                                           // 0x0008(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	const class ULocalPlayer*                     LocalPlayerIn;                                     // 0x0010(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_AddUIStateToPlayer;
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RemoveUIPrototypeWidgetToPlayer
+// 0x0018 (0x0018 - 0x0000)
+struct GbxUIUMGPlayerSubsystem_RemoveUIPrototypeWidgetToPlayer final
+{
+public:
+	const class UObject*                          WorldContextObject;                                // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UUserWidget*                            Widget;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	const class ULocalPlayer*                     LocalPlayerIn;                                     // 0x0010(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RemoveUIPrototypeWidgetToPlayer;
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RemoveUIStateToPlayer
+// 0x0018 (0x0018 - 0x0000)
+struct GbxUIUMGPlayerSubsystem_RemoveUIStateToPlayer final
+{
+public:
+	const class UObject*                          WorldContextObject;                                // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTag                           InState;                                           // 0x0008(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	const class ULocalPlayer*                     LocalPlayerIn;                                     // 0x0010(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RemoveUIStateToPlayer;
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.GetUIPrototypeContainerWidget
+// 0x0008 (0x0008 - 0x0000)
+struct GbxUIUMGPlayerSubsystem_GetUIPrototypeContainerWidget final
+{
+public:
+	class UGbxUIUMGPrototypeContainerWidget*      ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_GetUIPrototypeContainerWidget;
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.HasUIState
+// 0x000C (0x000C - 0x0000)
+struct GbxUIUMGPlayerSubsystem_HasUIState final
+{
+public:
+	struct FGameplayTag                           InState;                                           // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_HasUIState;
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateAdd
+// 0x0008 (0x0008 - 0x0000)
+struct GbxUIUMGPlayerSubsystem_RequestStateAdd final
+{
+public:
+	struct FGameplayTag                           InState;                                           // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RequestStateAdd;
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateRemove
+// 0x0008 (0x0008 - 0x0000)
+struct GbxUIUMGPlayerSubsystem_RequestStateRemove final
+{
+public:
+	struct FGameplayTag                           InState;                                           // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RequestStateRemove;
+
+// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateToggle
+// 0x0008 (0x0008 - 0x0000)
+struct GbxUIUMGPlayerSubsystem_RequestStateToggle final
+{
+public:
+	struct FGameplayTag                           InState;                                           // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RequestStateToggle;
+
+// Function GbxUIUMG.GbxUIUMGRotator.BP_OnDefaultOptionSpecified
+// 0x0004 (0x0004 - 0x0000)
+struct GbxUIUMGRotator_BP_OnDefaultOptionSpecified final
+{
+public:
+	int32                                         DefaultOptionIndex;                                // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGRotator_BP_OnDefaultOptionSpecified;
+
+// Function GbxUIUMG.GbxUIUMGTabButtonBase.SetTabLabelInfo_Implementation
+// 0x00F0 (0x00F0 - 0x0000)
+struct GbxUIUMGTabButtonBase_SetTabLabelInfo_Implementation final
+{
+public:
+	struct FGbxUIUMGTabDescriptor                 TabLabelInfo;                                      // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTabButtonBase_SetTabLabelInfo_Implementation;
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.GetVisibleTabCount
+// 0x0004 (0x0004 - 0x0000)
+struct GbxUIUMGTabListWidgetBase_GetVisibleTabCount final
+{
+public:
+	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_GetVisibleTabCount;
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsTabVisible
+// 0x000C (0x000C - 0x0000)
+struct GbxUIUMGTabListWidgetBase_IsTabVisible final
+{
+public:
+	class FName                                   TabId;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_IsTabVisible;
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.RegisterDynamicTab
+// 0x0100 (0x0100 - 0x0000)
+struct GbxUIUMGTabListWidgetBase_RegisterDynamicTab final
+{
+public:
+	struct FGbxUIUMGTabDescriptor                 TabDescriptor;                                     // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x00F0(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_F1[0xF];                                       // 0x00F1(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_RegisterDynamicTab;
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.SetTabHiddenState
+// 0x000C (0x000C - 0x0000)
+struct GbxUIUMGTabListWidgetBase_SetTabHiddenState final
+{
+public:
+	class FName                                   TabNameID;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bHidden;                                           // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_SetTabHiddenState;
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.GetPreregisteredTabInfo
+// 0x0110 (0x0110 - 0x0000)
+struct GbxUIUMGTabListWidgetBase_GetPreregisteredTabInfo final
+{
+public:
+	class FName                                   TabNameID;                                         // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_8[0x8];                                        // 0x0008(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGbxUIUMGTabDescriptor                 OutTabInfo;                                        // 0x0010(0x00F0)(Parm, OutParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0100(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_101[0xF];                                      // 0x0101(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_GetPreregisteredTabInfo;
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsFirstTabActive
+// 0x0001 (0x0001 - 0x0000)
+struct GbxUIUMGTabListWidgetBase_IsFirstTabActive final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_IsFirstTabActive;
+
+// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsLastTabActive
+// 0x0001 (0x0001 - 0x0000)
+struct GbxUIUMGTabListWidgetBase_IsLastTabActive final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_IsLastTabActive;
+
+// Function GbxUIUMG.GbxUIUMGTickWidget.BP_TickWidget
+// 0x0004 (0x0004 - 0x0000)
+struct GbxUIUMGTickWidget_BP_TickWidget final
+{
+public:
+	float                                         DeltaTime;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGTickWidget_BP_TickWidget;
+
+// Function GbxUIUMG.GbxUIUMGViewModelWidget.CreateAndRegisterViewModel
+// 0x0010 (0x0010 - 0x0000)
+struct GbxUIUMGViewModelWidget_CreateAndRegisterViewModel final
+{
+public:
+	TSubclassOf<class UGbxUIUMGViewModel>         ViewModelClass;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UGbxUIUMGViewModel*                     ViewModel;                                         // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGViewModelWidget_CreateAndRegisterViewModel;
+
+// Function GbxUIUMG.GbxUIUMGViewModelWidget.RegisterViewModel
+// 0x0008 (0x0008 - 0x0000)
+struct GbxUIUMGViewModelWidget_RegisterViewModel final
+{
+public:
+	class UGbxUIUMGViewModel*                     ViewModel;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGViewModelWidget_RegisterViewModel;
+
+// Function GbxUIUMG.GbxUIUMGWidgetFactory.FindWidgetClassForData
+// 0x0010 (0x0010 - 0x0000)
+struct GbxUIUMGWidgetFactory_FindWidgetClassForData final
+{
+public:
+	const class UObject*                          data;                                              // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UUserWidget>                ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGWidgetFactory_FindWidgetClassForData;
+
+// Function GbxUIUMG.GbxUIUMGWidgetFactory.FindWidgetClassForSoftClassPtr
+// 0x0030 (0x0030 - 0x0000)
+struct GbxUIUMGWidgetFactory_FindWidgetClassForSoftClassPtr final
+{
+public:
+	TSoftClassPtr<class UClass>                   SoftClassPtr;                                      // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UUserWidget>                ReturnValue;                                       // 0x0028(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGWidgetFactory_FindWidgetClassForSoftClassPtr;
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.AttemptToPopNavigation
+// 0x0001 (0x0001 - 0x0000)
+struct GbxUIUMGWidget_Settings_AttemptToPopNavigation final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_AttemptToPopNavigation;
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.GetSettingCollection
+// 0x0018 (0x0018 - 0x0000)
+struct GbxUIUMGWidget_Settings_GetSettingCollection final
+{
+public:
+	class FName                                   SettingDevName;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          HasAnySettings;                                    // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UGameSettingCollection*                 ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_GetSettingCollection;
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.NavigateToSetting
+// 0x0008 (0x0008 - 0x0000)
+struct GbxUIUMGWidget_Settings_NavigateToSetting final
+{
+public:
+	class FName                                   SettingDevName;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_NavigateToSetting;
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.NavigateToSettings
+// 0x0010 (0x0010 - 0x0000)
+struct GbxUIUMGWidget_Settings_NavigateToSettings final
+{
+public:
+	TArray<class FName>                           SettingDevNames;                                   // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_NavigateToSettings;
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.OnSettingsDirtyStateChanged
+// 0x0001 (0x0001 - 0x0000)
+struct GbxUIUMGWidget_Settings_OnSettingsDirtyStateChanged final
+{
+public:
+	bool                                          bSettingsDirty;                                    // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_OnSettingsDirtyStateChanged;
+
+// Function GbxUIUMG.GbxUIUMGWidget_Settings.HaveSettingsBeenChanged
+// 0x0001 (0x0001 - 0x0000)
+struct GbxUIUMGWidget_Settings_HaveSettingsBeenChanged final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_HaveSettingsBeenChanged;
+
+// Function GbxUIUMG.NexusConfigStoreUITextStyles.GetTypeFaceNames
+// 0x0018 (0x0018 - 0x0000)
+struct NexusConfigStoreUITextStyles_GetTypeFaceNames final
+{
+public:
+	class UObject*                                EditObject;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class FName>                           OutNames;                                          // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_NexusConfigStoreUITextStyles_GetTypeFaceNames;
+
+// Function GbxUIUMG.PrimaryGameLayout.RegisterLayer
+// 0x0010 (0x0010 - 0x0000)
+struct PrimaryGameLayout_RegisterLayer final
+{
+public:
+	struct FGameplayTag                           LayerTag;                                          // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UCommonActivatableWidgetContainerBase*  LayerWidget;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_PrimaryGameLayout_RegisterLayer;
+
+// Function GbxUIUMG.UIExtensionHandleFunctions.IsValid
+// 0x0020 (0x0020 - 0x0000)
+struct UIExtensionHandleFunctions_IsValid final
+{
+public:
+	struct FUIExtensionHandle                     Handle;                                            // 0x0000(0x0018)(Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0018(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_UIExtensionHandleFunctions_IsValid;
+
+// Function GbxUIUMG.UIExtensionHandleFunctions.Unregister
+// 0x0018 (0x0018 - 0x0000)
+struct UIExtensionHandleFunctions_Unregister final
+{
+public:
+	struct FUIExtensionHandle                     Handle;                                            // 0x0000(0x0018)(Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_UIExtensionHandleFunctions_Unregister;
 
 // Function GbxUIUMG.GbxUIUMGIndicatorDescriptor.SetAutoRemoveWhenIndicatorComponentIsNull
 // 0x0001 (0x0001 - 0x0000)
@@ -795,502 +1320,6 @@ public:
 	struct FVector                                ReturnValue;                                       // 0x0000(0x0018)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GbxUIUMGIndicatorDescriptor_GetWorldPositionOffset;
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.AddUIPrototypeWidgetToPlayer
-// 0x0018 (0x0018 - 0x0000)
-struct GbxUIUMGPlayerSubsystem_AddUIPrototypeWidgetToPlayer final
-{
-public:
-	const class UObject*                          WorldContextObject;                                // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UUserWidget*                            Widget;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	const class ULocalPlayer*                     LocalPlayerIn;                                     // 0x0010(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_AddUIPrototypeWidgetToPlayer;
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.AddUIStateToPlayer
-// 0x0018 (0x0018 - 0x0000)
-struct GbxUIUMGPlayerSubsystem_AddUIStateToPlayer final
-{
-public:
-	const class UObject*                          WorldContextObject;                                // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGameplayTag                           InState;                                           // 0x0008(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	const class ULocalPlayer*                     LocalPlayerIn;                                     // 0x0010(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_AddUIStateToPlayer;
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RemoveUIPrototypeWidgetToPlayer
-// 0x0018 (0x0018 - 0x0000)
-struct GbxUIUMGPlayerSubsystem_RemoveUIPrototypeWidgetToPlayer final
-{
-public:
-	const class UObject*                          WorldContextObject;                                // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UUserWidget*                            Widget;                                            // 0x0008(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	const class ULocalPlayer*                     LocalPlayerIn;                                     // 0x0010(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RemoveUIPrototypeWidgetToPlayer;
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RemoveUIStateToPlayer
-// 0x0018 (0x0018 - 0x0000)
-struct GbxUIUMGPlayerSubsystem_RemoveUIStateToPlayer final
-{
-public:
-	const class UObject*                          WorldContextObject;                                // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGameplayTag                           InState;                                           // 0x0008(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	const class ULocalPlayer*                     LocalPlayerIn;                                     // 0x0010(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RemoveUIStateToPlayer;
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.GetUIPrototypeContainerWidget
-// 0x0008 (0x0008 - 0x0000)
-struct GbxUIUMGPlayerSubsystem_GetUIPrototypeContainerWidget final
-{
-public:
-	class UGbxUIUMGPrototypeContainerWidget*      ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_GetUIPrototypeContainerWidget;
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.HasUIState
-// 0x000C (0x000C - 0x0000)
-struct GbxUIUMGPlayerSubsystem_HasUIState final
-{
-public:
-	struct FGameplayTag                           InState;                                           // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_HasUIState;
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateAdd
-// 0x0008 (0x0008 - 0x0000)
-struct GbxUIUMGPlayerSubsystem_RequestStateAdd final
-{
-public:
-	struct FGameplayTag                           InState;                                           // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RequestStateAdd;
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateRemove
-// 0x0008 (0x0008 - 0x0000)
-struct GbxUIUMGPlayerSubsystem_RequestStateRemove final
-{
-public:
-	struct FGameplayTag                           InState;                                           // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RequestStateRemove;
-
-// Function GbxUIUMG.GbxUIUMGPlayerSubsystem.RequestStateToggle
-// 0x0008 (0x0008 - 0x0000)
-struct GbxUIUMGPlayerSubsystem_RequestStateToggle final
-{
-public:
-	struct FGameplayTag                           InState;                                           // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGPlayerSubsystem_RequestStateToggle;
-
-// Function GbxUIUMG.GbxUIUMGRichTextInlineWidget_Base.BP_OnWidgetSetSize
-// 0x000C (0x000C - 0x0000)
-struct GbxUIUMGRichTextInlineWidget_Base_BP_OnWidgetSetSize final
-{
-public:
-	float                                         WantedSize;                                        // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         WidthOverride;                                     // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         HeightOverride;                                    // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGRichTextInlineWidget_Base_BP_OnWidgetSetSize;
-
-// Function GbxUIUMG.GbxUIUMGRotator.BP_OnDefaultOptionSpecified
-// 0x0004 (0x0004 - 0x0000)
-struct GbxUIUMGRotator_BP_OnDefaultOptionSpecified final
-{
-public:
-	int32                                         DefaultOptionIndex;                                // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGRotator_BP_OnDefaultOptionSpecified;
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.SetTextColor
-// 0x0020 (0x0020 - 0x0000)
-struct GbxUIUMGStyledTextBlock_SetTextColor final
-{
-public:
-	struct FGbxUIColorSelect                      InColorSelect;                                     // 0x0000(0x0020)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGStyledTextBlock_SetTextColor;
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.SetTextOutlineColor
-// 0x0020 (0x0020 - 0x0000)
-struct GbxUIUMGStyledTextBlock_SetTextOutlineColor final
-{
-public:
-	struct FGbxUIColorSelect                      InColorSelect;                                     // 0x0000(0x0020)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGStyledTextBlock_SetTextOutlineColor;
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.SetTextOutlineSize
-// 0x0008 (0x0008 - 0x0000)
-struct GbxUIUMGStyledTextBlock_SetTextOutlineSize final
-{
-public:
-	struct FGbxUINullableInt                      InOutlineSize;                                     // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGStyledTextBlock_SetTextOutlineSize;
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.SetUIText
-// 0x0038 (0x0038 - 0x0000)
-struct GbxUIUMGStyledTextBlock_SetUIText final
-{
-public:
-	struct FGbxUIDisplayText                      InText;                                            // 0x0000(0x0038)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGStyledTextBlock_SetUIText;
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.GetTextColor
-// 0x0020 (0x0020 - 0x0000)
-struct GbxUIUMGStyledTextBlock_GetTextColor final
-{
-public:
-	struct FGbxUIColorSelect                      ReturnValue;                                       // 0x0000(0x0020)(Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGStyledTextBlock_GetTextColor;
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.GetTextOutlineColor
-// 0x0020 (0x0020 - 0x0000)
-struct GbxUIUMGStyledTextBlock_GetTextOutlineColor final
-{
-public:
-	struct FGbxUIColorSelect                      ReturnValue;                                       // 0x0000(0x0020)(Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGStyledTextBlock_GetTextOutlineColor;
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.GetTextOutlineSize
-// 0x0008 (0x0008 - 0x0000)
-struct GbxUIUMGStyledTextBlock_GetTextOutlineSize final
-{
-public:
-	struct FGbxUINullableInt                      ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ReturnParm, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGStyledTextBlock_GetTextOutlineSize;
-
-// Function GbxUIUMG.GbxUIUMGStyledTextBlock.GetUIText
-// 0x0038 (0x0038 - 0x0000)
-struct GbxUIUMGStyledTextBlock_GetUIText final
-{
-public:
-	struct FGbxUIDisplayText                      ReturnValue;                                       // 0x0000(0x0038)(ConstParm, Parm, OutParm, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGStyledTextBlock_GetUIText;
-
-// Function GbxUIUMG.GbxUIUMGTabButtonInterface.SetTabLabelInfo
-// 0x00F0 (0x00F0 - 0x0000)
-struct GbxUIUMGTabButtonInterface_SetTabLabelInfo final
-{
-public:
-	struct FGbxUIUMGTabDescriptor                 TabDescriptor;                                     // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGTabButtonInterface_SetTabLabelInfo;
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.GetVisibleTabCount
-// 0x0004 (0x0004 - 0x0000)
-struct GbxUIUMGTabListWidgetBase_GetVisibleTabCount final
-{
-public:
-	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_GetVisibleTabCount;
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsTabVisible
-// 0x000C (0x000C - 0x0000)
-struct GbxUIUMGTabListWidgetBase_IsTabVisible final
-{
-public:
-	class FName                                   TabId;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_IsTabVisible;
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.RegisterDynamicTab
-// 0x0100 (0x0100 - 0x0000)
-struct GbxUIUMGTabListWidgetBase_RegisterDynamicTab final
-{
-public:
-	struct FGbxUIUMGTabDescriptor                 TabDescriptor;                                     // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x00F0(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_F1[0xF];                                       // 0x00F1(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_RegisterDynamicTab;
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.SetTabHiddenState
-// 0x000C (0x000C - 0x0000)
-struct GbxUIUMGTabListWidgetBase_SetTabHiddenState final
-{
-public:
-	class FName                                   TabNameID;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bHidden;                                           // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_SetTabHiddenState;
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.GetPreregisteredTabInfo
-// 0x0110 (0x0110 - 0x0000)
-struct GbxUIUMGTabListWidgetBase_GetPreregisteredTabInfo final
-{
-public:
-	class FName                                   TabNameID;                                         // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_8[0x8];                                        // 0x0008(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGbxUIUMGTabDescriptor                 OutTabInfo;                                        // 0x0010(0x00F0)(Parm, OutParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0100(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_101[0xF];                                      // 0x0101(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_GetPreregisteredTabInfo;
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsFirstTabActive
-// 0x0001 (0x0001 - 0x0000)
-struct GbxUIUMGTabListWidgetBase_IsFirstTabActive final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_IsFirstTabActive;
-
-// Function GbxUIUMG.GbxUIUMGTabListWidgetBase.IsLastTabActive
-// 0x0001 (0x0001 - 0x0000)
-struct GbxUIUMGTabListWidgetBase_IsLastTabActive final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGTabListWidgetBase_IsLastTabActive;
-
-// Function GbxUIUMG.GbxUIUMGTickWidget.BP_TickWidget
-// 0x0004 (0x0004 - 0x0000)
-struct GbxUIUMGTickWidget_BP_TickWidget final
-{
-public:
-	float                                         DeltaTime;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGTickWidget_BP_TickWidget;
-
-// Function GbxUIUMG.GbxUIUMGViewModelWidget.CreateAndRegisterViewModel
-// 0x0010 (0x0010 - 0x0000)
-struct GbxUIUMGViewModelWidget_CreateAndRegisterViewModel final
-{
-public:
-	TSubclassOf<class UGbxUIUMGViewModel>         ViewModelClass;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UGbxUIUMGViewModel*                     ViewModel;                                         // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGViewModelWidget_CreateAndRegisterViewModel;
-
-// Function GbxUIUMG.GbxUIUMGViewModelWidget.RegisterViewModel
-// 0x0008 (0x0008 - 0x0000)
-struct GbxUIUMGViewModelWidget_RegisterViewModel final
-{
-public:
-	class UGbxUIUMGViewModel*                     ViewModel;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGViewModelWidget_RegisterViewModel;
-
-// Function GbxUIUMG.GbxUIUMGWidgetFactory.FindWidgetClassForData
-// 0x0010 (0x0010 - 0x0000)
-struct GbxUIUMGWidgetFactory_FindWidgetClassForData final
-{
-public:
-	const class UObject*                          data;                                              // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UUserWidget>                ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGWidgetFactory_FindWidgetClassForData;
-
-// Function GbxUIUMG.GbxUIUMGWidgetFactory.FindWidgetClassForSoftClassPtr
-// 0x0030 (0x0030 - 0x0000)
-struct GbxUIUMGWidgetFactory_FindWidgetClassForSoftClassPtr final
-{
-public:
-	TSoftClassPtr<class UClass>                   SoftClassPtr;                                      // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UUserWidget>                ReturnValue;                                       // 0x0028(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGWidgetFactory_FindWidgetClassForSoftClassPtr;
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.AttemptToPopNavigation
-// 0x0001 (0x0001 - 0x0000)
-struct GbxUIUMGWidget_Settings_AttemptToPopNavigation final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_AttemptToPopNavigation;
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.GetSettingCollection
-// 0x0018 (0x0018 - 0x0000)
-struct GbxUIUMGWidget_Settings_GetSettingCollection final
-{
-public:
-	class FName                                   SettingDevName;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          HasAnySettings;                                    // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UGameSettingCollection*                 ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_GetSettingCollection;
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.NavigateToSetting
-// 0x0008 (0x0008 - 0x0000)
-struct GbxUIUMGWidget_Settings_NavigateToSetting final
-{
-public:
-	class FName                                   SettingDevName;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_NavigateToSetting;
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.NavigateToSettings
-// 0x0010 (0x0010 - 0x0000)
-struct GbxUIUMGWidget_Settings_NavigateToSettings final
-{
-public:
-	TArray<class FName>                           SettingDevNames;                                   // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_NavigateToSettings;
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.OnSettingsDirtyStateChanged
-// 0x0001 (0x0001 - 0x0000)
-struct GbxUIUMGWidget_Settings_OnSettingsDirtyStateChanged final
-{
-public:
-	bool                                          bSettingsDirty;                                    // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_OnSettingsDirtyStateChanged;
-
-// Function GbxUIUMG.GbxUIUMGWidget_Settings.HaveSettingsBeenChanged
-// 0x0001 (0x0001 - 0x0000)
-struct GbxUIUMGWidget_Settings_HaveSettingsBeenChanged final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxUIUMGWidget_Settings_HaveSettingsBeenChanged;
-
-// Function GbxUIUMG.NexusConfigStoreUITextStyles.GetTypeFaceNames
-// 0x0018 (0x0018 - 0x0000)
-struct NexusConfigStoreUITextStyles_GetTypeFaceNames final
-{
-public:
-	class UObject*                                EditObject;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class FName>                           OutNames;                                          // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_NexusConfigStoreUITextStyles_GetTypeFaceNames;
-
-// Function GbxUIUMG.PrimaryGameLayout.RegisterLayer
-// 0x0010 (0x0010 - 0x0000)
-struct PrimaryGameLayout_RegisterLayer final
-{
-public:
-	struct FGameplayTag                           LayerTag;                                          // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UCommonActivatableWidgetContainerBase*  LayerWidget;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_PrimaryGameLayout_RegisterLayer;
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsData
-// 0x0030 (0x0030 - 0x0000)
-struct UIExtensionSubsystem_K2_RegisterExtensionAsData final
-{
-public:
-	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UObject*                                data;                                              // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         priority;                                          // 0x0010(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FUIExtensionHandle                     ReturnValue;                                       // 0x0018(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionAsData;
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsDataForContext
-// 0x0038 (0x0038 - 0x0000)
-struct UIExtensionSubsystem_K2_RegisterExtensionAsDataForContext final
-{
-public:
-	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UObject*                                ContextObject;                                     // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UObject*                                data;                                              // 0x0010(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         priority;                                          // 0x0018(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FUIExtensionHandle                     ReturnValue;                                       // 0x0020(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionAsDataForContext;
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsWidget
-// 0x0030 (0x0030 - 0x0000)
-struct UIExtensionSubsystem_K2_RegisterExtensionAsWidget final
-{
-public:
-	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UUserWidget>                WidgetClass;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         priority;                                          // 0x0010(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FUIExtensionHandle                     ReturnValue;                                       // 0x0018(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionAsWidget;
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionAsWidgetForContext
-// 0x0038 (0x0038 - 0x0000)
-struct UIExtensionSubsystem_K2_RegisterExtensionAsWidgetForContext final
-{
-public:
-	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UUserWidget>                WidgetClass;                                       // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UObject*                                ContextObject;                                     // 0x0010(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         priority;                                          // 0x0018(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FUIExtensionHandle                     ReturnValue;                                       // 0x0020(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionAsWidgetForContext;
-
-// Function GbxUIUMG.UIExtensionSubsystem.K2_RegisterExtensionPoint
-// 0x0048 (0x0048 - 0x0000)
-struct UIExtensionSubsystem_K2_RegisterExtensionPoint final
-{
-public:
-	struct FGameplayTag                           ExtensionPointTag;                                 // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EUIExtensionPointMatch                        ExtensionPointTagMatchType;                        // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class UClass*>                         AllowedDataClasses;                                // 0x0010(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-	TDelegate<void(EUIExtensionAction Action, const struct FUIExtensionRequest& ExtensionRequest)> ExtensionCallback; // 0x0020(0x0010)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FUIExtensionPointHandle                ReturnValue;                                       // 0x0030(0x0018)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_UIExtensionSubsystem_K2_RegisterExtensionPoint;
-
-// Function GbxUIUMG.UIExtensionSubsystem.UnregisterExtension
-// 0x0018 (0x0018 - 0x0000)
-struct UIExtensionSubsystem_UnregisterExtension final
-{
-public:
-	struct FUIExtensionHandle                     ExtensionHandle;                                   // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_UIExtensionSubsystem_UnregisterExtension;
-
-// Function GbxUIUMG.UIExtensionSubsystem.UnregisterExtensionPoint
-// 0x0018 (0x0018 - 0x0000)
-struct UIExtensionSubsystem_UnregisterExtensionPoint final
-{
-public:
-	struct FUIExtensionPointHandle                ExtensionPointHandle;                              // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_UIExtensionSubsystem_UnregisterExtensionPoint;
-
-// Function GbxUIUMG.UIExtensionPointHandleFunctions.IsValid
-// 0x0020 (0x0020 - 0x0000)
-struct UIExtensionPointHandleFunctions_IsValid final
-{
-public:
-	struct FUIExtensionPointHandle                Handle;                                            // 0x0000(0x0018)(Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0018(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_UIExtensionPointHandleFunctions_IsValid;
-
-// Function GbxUIUMG.UIExtensionPointHandleFunctions.Unregister
-// 0x0018 (0x0018 - 0x0000)
-struct UIExtensionPointHandleFunctions_Unregister final
-{
-public:
-	struct FUIExtensionPointHandle                Handle;                                            // 0x0000(0x0018)(Parm, OutParm, ReferenceParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_UIExtensionPointHandleFunctions_Unregister;
 
 }
 

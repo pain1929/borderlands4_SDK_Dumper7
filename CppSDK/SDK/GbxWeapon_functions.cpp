@@ -36,6 +36,25 @@ void UGbxAIHeldWeaponComponent::SpawnWeaponDelayed()
 }
 
 
+// Function GbxWeapon.GbxAIHeldWeaponComponent.SpawnWeaponNextFrame
+// (Final, Native, Protected)
+
+void UGbxAIHeldWeaponComponent::SpawnWeaponNextFrame()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GbxAIHeldWeaponComponent", "SpawnWeaponNextFrame");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function GbxWeapon.GbxWeaponHeldActorFunctionLibrary.AIHeldWeapon_Destroy
 // (Final, Native, Static, Public, BlueprintCallable)
 // Parameters:

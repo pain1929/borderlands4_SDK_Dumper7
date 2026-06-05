@@ -27,23 +27,14 @@ enum class ENexusBitSetOperator : uint8
 	ENexusBitSetOperator_MAX                 = 3,
 };
 
-// ScriptStruct GbxNexus.NexusBitSet
-// 0x0020 (0x0020 - 0x0000)
-struct alignas(0x08) FNexusBitSet
+// ScriptStruct GbxNexus.GbxDef
+// 0x0010 (0x0018 - 0x0008)
+struct FGbxDef : public FGbxHasStructType
 {
 public:
-	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_8[0x10];                                       // 0x0008(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FNexusBitSet;
-
-// ScriptStruct GbxNexus.GbxNexusMetaData
-// 0x0050 (0x0050 - 0x0000)
-struct FGbxNexusMetaData final
-{
-public:
-	TMap<class FName, class FString>              MetaData;                                          // 0x0000(0x0050)(NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FGbxNexusMetaData;
+DUMPER7_ASSERTS_FGbxDef;
 
 // ScriptStruct GbxNexus.NexusSerializeTest_BasicTypes
 // 0x01D0 (0x01D8 - 0x0008)
@@ -81,14 +72,14 @@ public:
 };
 DUMPER7_ASSERTS_FNexusSerializeTest_BasicTypes;
 
-// ScriptStruct GbxNexus.GbxDef
-// 0x0010 (0x0018 - 0x0008)
-struct FGbxDef : public FGbxHasStructType
+// ScriptStruct GbxNexus.NexusBitSet
+// 0x0020 (0x0020 - 0x0000)
+struct alignas(0x08) FNexusBitSet
 {
 public:
-	uint8                                         Pad_8[0x10];                                       // 0x0008(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FGbxDef;
+DUMPER7_ASSERTS_FNexusBitSet;
 
 // ScriptStruct GbxNexus.GbxMetaDataRule
 // 0x0000 (0x0008 - 0x0008)
@@ -97,14 +88,12 @@ struct FGbxMetaDataRule : public FGbxHasStructType
 };
 DUMPER7_ASSERTS_FGbxMetaDataRule;
 
-// ScriptStruct GbxNexus.NexusConfigDataBP
-// 0x0010 (0x0010 - 0x0000)
-struct alignas(0x08) FNexusConfigDataBP final
+// ScriptStruct GbxNexus.GbxMetaDataPropertyRule
+// 0x0000 (0x0008 - 0x0008)
+struct FGbxMetaDataPropertyRule : public FGbxMetaDataRule
 {
-public:
-	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FNexusConfigDataBP;
+DUMPER7_ASSERTS_FGbxMetaDataPropertyRule;
 
 // ScriptStruct GbxNexus.NexusBitSingleTag
 // 0x0010 (0x0010 - 0x0000)
@@ -133,19 +122,21 @@ public:
 };
 DUMPER7_ASSERTS_FGbxGlobalDef;
 
+// ScriptStruct GbxNexus.GbxNexusMetaData
+// 0x0050 (0x0050 - 0x0000)
+struct FGbxNexusMetaData final
+{
+public:
+	TMap<class FName, class FString>              MetaData;                                          // 0x0000(0x0050)(NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FGbxNexusMetaData;
+
 // ScriptStruct GbxNexus.GbxMetaDataStructRule
 // 0x0000 (0x0008 - 0x0008)
 struct FGbxMetaDataStructRule : public FGbxMetaDataRule
 {
 };
 DUMPER7_ASSERTS_FGbxMetaDataStructRule;
-
-// ScriptStruct GbxNexus.GbxMetaDataPropertyRule
-// 0x0000 (0x0008 - 0x0008)
-struct FGbxMetaDataPropertyRule : public FGbxMetaDataRule
-{
-};
-DUMPER7_ASSERTS_FGbxMetaDataPropertyRule;
 
 // ScriptStruct GbxNexus.GbxMetaDataFilterData
 // 0x0028 (0x0028 - 0x0000)
@@ -198,6 +189,15 @@ public:
 	uint8                                         Pad_20[0x50];                                      // 0x0020(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FNexusWeightedBitsInstance;
+
+// ScriptStruct GbxNexus.NexusConfigDataBP
+// 0x0010 (0x0010 - 0x0000)
+struct alignas(0x08) FNexusConfigDataBP final
+{
+public:
+	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FNexusConfigDataBP;
 
 // ScriptStruct GbxNexus.GbxUICreditsQuery
 // 0x0030 (0x0030 - 0x0000)

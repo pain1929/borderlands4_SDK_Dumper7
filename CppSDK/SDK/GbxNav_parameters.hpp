@@ -18,6 +18,95 @@
 namespace SDK::Params
 {
 
+// Function GbxNav.GbxStanceBlueprintLibrary.CurrentStanceHasTag
+// 0x0018 (0x0018 - 0x0000)
+struct GbxStanceBlueprintLibrary_CurrentStanceHasTag final
+{
+public:
+	struct FGameplayTag                           Tag;                                               // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UObject*                                OwnerContext;                                      // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_CurrentStanceHasTag;
+
+// Function GbxNav.GbxStanceBlueprintLibrary.CurrentStanceQueryTags
+// 0x0058 (0x0058 - 0x0000)
+struct GbxStanceBlueprintLibrary_CurrentStanceQueryTags final
+{
+public:
+	struct FGameplayTagQuery                      Query;                                             // 0x0000(0x0048)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class UObject*                                OwnerContext;                                      // 0x0048(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0050(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_51[0x7];                                       // 0x0051(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_CurrentStanceQueryTags;
+
+// Function GbxNav.GbxStanceBlueprintLibrary.GetCurrentStance
+// 0x0020 (0x0020 - 0x0000)
+struct GbxStanceBlueprintLibrary_GetCurrentStance final
+{
+public:
+	class UObject*                                OwnerContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	FGameDataHandleProperty_                      ReturnValue;                                       // 0x0008(0x0018)(Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_GetCurrentStance;
+
+// Function GbxNav.GbxStanceBlueprintLibrary.GetStanceForTag
+// 0x0028 (0x0028 - 0x0000)
+struct GbxStanceBlueprintLibrary_GetStanceForTag final
+{
+public:
+	struct FGameplayTag                           Tag;                                               // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UObject*                                OwnerContext;                                      // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	FGameDataHandleProperty_                      ReturnValue;                                       // 0x0010(0x0018)(Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_GetStanceForTag;
+
+// Function GbxNav.GbxStanceBlueprintLibrary.LockStance
+// 0x0010 (0x0010 - 0x0000)
+struct GbxStanceBlueprintLibrary_LockStance final
+{
+public:
+	class FName                                   reason;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UObject*                                OwnerContext;                                      // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_LockStance;
+
+// Function GbxNav.GbxStanceBlueprintLibrary.StanceHasTag
+// 0x0028 (0x0028 - 0x0000)
+struct GbxStanceBlueprintLibrary_StanceHasTag final
+{
+public:
+	FGameDataHandleProperty_                      StanceDef;                                         // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTag                           Tag;                                               // 0x0018(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0020(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_StanceHasTag;
+
+// Function GbxNav.GbxStanceBlueprintLibrary.StanceQueryTags
+// 0x0068 (0x0068 - 0x0000)
+struct GbxStanceBlueprintLibrary_StanceQueryTags final
+{
+public:
+	FGameDataHandleProperty_                      StanceDef;                                         // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTagQuery                      Query;                                             // 0x0018(0x0048)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0060(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_61[0x7];                                       // 0x0061(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_StanceQueryTags;
+
+// Function GbxNav.GbxStanceBlueprintLibrary.UnlockStance
+// 0x0010 (0x0010 - 0x0000)
+struct GbxStanceBlueprintLibrary_UnlockStance final
+{
+public:
+	class FName                                   reason;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UObject*                                OwnerContext;                                      // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_UnlockStance;
+
 // Function GbxNav.GbxNavAnimData.GetMoveAnims
 // 0x0010 (0x0010 - 0x0000)
 struct GbxNavAnimData_GetMoveAnims final
@@ -287,95 +376,6 @@ public:
 	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GbxNavPainterComponent_IsPainterEnabled;
-
-// Function GbxNav.GbxStanceBlueprintLibrary.CurrentStanceHasTag
-// 0x0018 (0x0018 - 0x0000)
-struct GbxStanceBlueprintLibrary_CurrentStanceHasTag final
-{
-public:
-	struct FGameplayTag                           Tag;                                               // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UObject*                                OwnerContext;                                      // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0010(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_CurrentStanceHasTag;
-
-// Function GbxNav.GbxStanceBlueprintLibrary.CurrentStanceQueryTags
-// 0x0058 (0x0058 - 0x0000)
-struct GbxStanceBlueprintLibrary_CurrentStanceQueryTags final
-{
-public:
-	struct FGameplayTagQuery                      Query;                                             // 0x0000(0x0048)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class UObject*                                OwnerContext;                                      // 0x0048(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0050(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_51[0x7];                                       // 0x0051(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_CurrentStanceQueryTags;
-
-// Function GbxNav.GbxStanceBlueprintLibrary.GetCurrentStance
-// 0x0020 (0x0020 - 0x0000)
-struct GbxStanceBlueprintLibrary_GetCurrentStance final
-{
-public:
-	class UObject*                                OwnerContext;                                      // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	FGameDataHandleProperty_                      ReturnValue;                                       // 0x0008(0x0018)(Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_GetCurrentStance;
-
-// Function GbxNav.GbxStanceBlueprintLibrary.GetStanceForTag
-// 0x0028 (0x0028 - 0x0000)
-struct GbxStanceBlueprintLibrary_GetStanceForTag final
-{
-public:
-	struct FGameplayTag                           Tag;                                               // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UObject*                                OwnerContext;                                      // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	FGameDataHandleProperty_                      ReturnValue;                                       // 0x0010(0x0018)(Parm, OutParm, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_GetStanceForTag;
-
-// Function GbxNav.GbxStanceBlueprintLibrary.LockStance
-// 0x0010 (0x0010 - 0x0000)
-struct GbxStanceBlueprintLibrary_LockStance final
-{
-public:
-	class FName                                   reason;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UObject*                                OwnerContext;                                      // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_LockStance;
-
-// Function GbxNav.GbxStanceBlueprintLibrary.StanceHasTag
-// 0x0028 (0x0028 - 0x0000)
-struct GbxStanceBlueprintLibrary_StanceHasTag final
-{
-public:
-	FGameDataHandleProperty_                      StanceDef;                                         // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGameplayTag                           Tag;                                               // 0x0018(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0020(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_StanceHasTag;
-
-// Function GbxNav.GbxStanceBlueprintLibrary.StanceQueryTags
-// 0x0068 (0x0068 - 0x0000)
-struct GbxStanceBlueprintLibrary_StanceQueryTags final
-{
-public:
-	FGameDataHandleProperty_                      StanceDef;                                         // 0x0000(0x0018)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGameplayTagQuery                      Query;                                             // 0x0018(0x0048)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0060(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_61[0x7];                                       // 0x0061(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_StanceQueryTags;
-
-// Function GbxNav.GbxStanceBlueprintLibrary.UnlockStance
-// 0x0010 (0x0010 - 0x0000)
-struct GbxStanceBlueprintLibrary_UnlockStance final
-{
-public:
-	class FName                                   reason;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UObject*                                OwnerContext;                                      // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GbxStanceBlueprintLibrary_UnlockStance;
 
 }
 
